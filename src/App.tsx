@@ -187,16 +187,16 @@ function AboutVenn({ lang }: { lang: Lang }) {
       : { a: "Branding", b: "Marketing", c: "Awesomeness" }
   return (
     <div role="img" aria-label={`${labels.a}, ${labels.b}, ${labels.c}`} className="rv relative mx-auto aspect-square w-full max-w-md">
-      <div aria-hidden className="absolute start-[4%] top-[6%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#c4b5fd]/80 mix-blend-multiply dark:mix-blend-screen">
-        <span className="-translate-y-8 -rotate-6 font-display text-lg font-bold text-[#2a1650] sm:text-xl">{labels.a}</span>
+      <div aria-hidden className="absolute start-[4%] top-[6%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#a78bfa]/85 mix-blend-multiply dark:mix-blend-screen">
+        <span className="-translate-x-10 -translate-y-12 font-display text-lg font-bold text-white sm:text-xl">{labels.a}</span>
       </div>
       <div aria-hidden className="absolute end-[4%] top-[6%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#8b5cf6]/75 mix-blend-multiply dark:mix-blend-screen">
-        <span className="-translate-y-8 rotate-3 font-display text-lg font-bold text-white sm:text-xl">{labels.b}</span>
+        <span className="translate-x-10 -translate-y-12 font-display text-lg font-bold text-white sm:text-xl">{labels.b}</span>
       </div>
       <div aria-hidden className="absolute bottom-[2%] start-[21%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#6d28d9]/70 mix-blend-multiply dark:mix-blend-screen">
-        <span className="translate-y-10 -rotate-6 font-display text-lg font-bold text-white sm:text-xl">{labels.c}</span>
+        <span className="translate-y-14 font-display text-lg font-bold text-white sm:text-xl">{labels.c}</span>
       </div>
-      <span className="absolute left-1/2 top-[46%] grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-[#120e1d] text-white shadow-[0_18px_50px_rgba(109,40,217,.45)] ring-1 ring-white/40">
+      <span className="absolute left-1/2 top-[46%] grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-white text-[#7c3aed] shadow-[0_18px_50px_rgba(109,40,217,.45)] ring-1 ring-white/40">
         <Camera className="h-10 w-10" aria-hidden />
       </span>
     </div>
