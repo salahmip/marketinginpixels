@@ -1297,7 +1297,7 @@ export default function App() {
   )
   const [menu, setMenu] = useState(false)
   const [route, setRoute] = useState<string>(() => parseRoute())
-  const [progress, setProgress] = useState(0)
+  const progressRef = useRef<HTMLDivElement>(null)
   const [showTop, setShowTop] = useState(false)
   const t: T = (v) => v[lang]
 
@@ -1351,8 +1351,8 @@ export default function App() {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight
-        setProgress(max > 0 ? window.scrollY / max : 0)
-        setShowTop(window.scrollY > 600)
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
+        setShowTop((v) => { const next = window.scrollY > 600; return v === next ? v : next })
       })
     }
     onScroll()
@@ -1389,10 +1389,10 @@ export default function App() {
       <button type="button" onClick={() => document.getElementById("main")?.focus()} className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[70] focus:min-h-11 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
         {t(UI.skip)}
       </button>
-      <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-brand rtl:origin-right" style={{ transform: `scaleX(${progress})` }} />
+      <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-brand rtl:origin-right" ref={progressRef} style={{ transform: "scaleX(0)" }} />
 
       <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-border bg-background/85 py-2 pe-2 ps-4 shadow-lg shadow-black/10 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-border bg-background/95 py-2 pe-2 ps-4 shadow-lg shadow-black/10">
           <a href="#/" aria-label="Marketing in Pixels" className="flex min-h-11 shrink-0 items-center">
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto sm:h-9" />
           </a>
@@ -1473,7 +1473,7 @@ export default function App() {
           </div>
         </div>
         {menu ? (
-          <nav aria-label="Menu" className="mx-auto mt-2 max-h-[78svh] max-w-6xl overflow-y-auto rounded-3xl border border-border bg-background/95 p-3 shadow-xl backdrop-blur-md lg:hidden">
+          <nav aria-label="Menu" className="mx-auto mt-2 max-h-[78svh] max-w-6xl overflow-y-auto rounded-3xl border border-border bg-background p-3 shadow-xl lg:hidden">
             {navLinks.map(([r, label]) => (
               <a key={r || "home"} href={r === "" ? "#/" : `#/${r}`} className={cn("block rounded-2xl px-4 py-3 font-display text-lg font-semibold transition hover:bg-surface", isActive(r) && "text-accent")}>
                 {t(label)}
