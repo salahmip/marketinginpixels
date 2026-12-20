@@ -181,22 +181,11 @@ function BlurImg({
 }
 
 function AboutVenn({ lang }: { lang: Lang }) {
-  const labels =
-    lang === "ar"
-      ? { a: "الهوية", b: "التسويق", c: "الإبداع" }
-      : { a: "Branding", b: "Marketing", c: "Awesomeness" }
-  const label = "absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-base font-bold text-white sm:text-lg"
+  const alt = lang === "ar" ? "الهوية، التسويق، الإبداع" : "Branding, Marketing, Awesomeness"
   return (
-    <div role="img" aria-label={`${labels.a}, ${labels.b}, ${labels.c}`} className="rv relative mx-auto aspect-square w-full max-w-md">
-      <div aria-hidden className="absolute left-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#a78bfa]/85 mix-blend-multiply dark:mix-blend-screen" />
-      <div aria-hidden className="absolute right-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#8b5cf6]/75 mix-blend-multiply dark:mix-blend-screen" />
-      <div aria-hidden className="absolute bottom-[2%] left-[21%] h-[58%] w-[58%] rounded-full bg-[#6d28d9]/70 mix-blend-multiply dark:mix-blend-screen" />
-      <span className={label} style={{ left: "33%", top: "35%" }}>{labels.a}</span>
-      <span className={label} style={{ left: "67%", top: "35%" }}>{labels.b}</span>
-      <span className={label} style={{ left: "50%", top: "69%" }}>{labels.c}</span>
-      <span className="absolute left-1/2 top-[46%] z-10 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-white text-[#7c3aed] shadow-[0_18px_50px_rgba(109,40,217,.45)] ring-1 ring-white/40">
-        <Camera className="h-8 w-8" aria-hidden />
-      </span>
+    <div className="rv relative mx-auto w-full max-w-md">
+      <img src="/marketinginpixels/images/venn.webp" alt={alt} loading="lazy" className="w-full dark:hidden" />
+      <img src="/marketinginpixels/images/venn-dark.webp" alt={alt} loading="lazy" className="hidden w-full dark:block" />
     </div>
   )
 }
