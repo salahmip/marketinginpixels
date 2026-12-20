@@ -215,7 +215,7 @@ function Section({
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
       <div className="rv mb-10 max-w-2xl">
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+        <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{title}</h2>
         {sub ? <p className="mt-3 text-base text-muted-foreground sm:text-lg">{sub}</p> : null}
       </div>
       {children}
@@ -239,7 +239,7 @@ function PageHero({
   crumb: string
 }) {
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-36 sm:pt-44">
+    <section className="relative overflow-hidden px-5 pb-12 pt-32 sm:pb-16 sm:pt-44">
       <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
       <div className="relative mx-auto max-w-3xl text-center">
@@ -247,7 +247,7 @@ function PageHero({
           <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
           {crumb}
         </p>
-        <h1 className="hero-rv mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl" style={{ "--d": "80ms" } as React.CSSProperties}>
+        <h1 className="hero-rv mt-6 font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl" style={{ "--d": "80ms" } as React.CSSProperties}>
           {title}
         </h1>
         {sub ? (
@@ -270,7 +270,7 @@ function CtaBand({ lang, t }: { lang: Lang; t: T }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 pb-20">
       <div className="rv relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-center text-white sm:px-12">
-        <h2 className="relative font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h2 className="relative font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
           {lang === "ar" ? "لنصنع شيئاً استثنائياً." : "Let's create something extraordinary."}
         </h2>
         <p className="relative mx-auto mt-3 max-w-xl text-white/85">{t(UI.contactSub)}</p>
@@ -402,7 +402,7 @@ function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
                 value={s.value}
                 prefix={"prefix" in s ? (s.prefix as string) : ""}
                 suffix={s.suffix}
-                className="font-display text-4xl font-extrabold text-accent sm:text-5xl"
+                className="font-display text-3xl font-extrabold text-accent sm:text-4xl lg:text-5xl"
               />
             </dd>
             <dt className="mt-1 text-sm text-muted-foreground">{t(s.label)}</dt>
@@ -468,9 +468,9 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-20">
+    <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
       <div className="rv mx-auto max-w-2xl text-center">
-        <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
+        <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl lg:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
                 <p className="mt-5 text-lg text-muted-foreground">
           {lang === "ar"
             ? "لدينا سجل يفوق 85% من العملاء العائدين. نقاط تميزنا تضعنا في المقدمة في سوق دائم النمو."
@@ -510,7 +510,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
             {t(UI.heroBadge)}
           </p>
-          <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl" aria-label={t(UI.heroTitle)}>
+          <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-7xl" aria-label={t(UI.heroTitle)}>
             {(lang === "ar" ? ["نحوّل"] : ["We", "bring", "your"]).map((w, i) => (
               <span key={w} aria-hidden className="h1-word me-[0.28em]" style={{ animationDelay: `${80 + i * 110}ms` }}>{w}</span>
             ))}
@@ -568,7 +568,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <AboutVenn lang={lang} />
           <div className="rv">
-            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{t(UI.aboutTitle)}</h2>
+            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.aboutTitle)}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t(UI.aboutSub)}</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {VALUES.slice(0, 3).map((v) => (
@@ -600,7 +600,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
               <BlurImg src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
-                <p className="mt-3 font-display text-6xl font-extrabold tracking-tight">
+                <p className="mt-3 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
                   <Counter value={parseInt(c.metric, 10)} suffix="x" />
                   <span className="ms-3 align-middle font-display text-xl font-semibold text-muted-foreground">{t(c.result)}</span>
                 </p>
@@ -620,7 +620,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
 
       <section className="py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
         <div className="mx-auto w-full max-w-6xl px-5">
-          <h2 className="rv mb-10 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">{t(UI.testimonialsTitle)}</h2>
+          <h2 className="rv mb-10 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.testimonialsTitle)}</h2>
         </div>
         <Testimonials lang={lang} />
       </section>
@@ -681,7 +681,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <div className="rv">
-            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
               {lang === "ar" ? "لا نتوقف حتى نحقق الأهداف." : "We do not stop until we achieve the goals."}
             </h2>
             <div className="mt-6 space-y-5">
@@ -786,7 +786,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
               <Icon className="h-6 w-6" aria-hidden />
             </span>
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight">
+            <h2 className="mt-5 font-display text-2xl font-bold tracking-tight sm:text-3xl">
               {lang === "ar" ? "ماذا تحصل عليه" : "What you get"}
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -909,7 +909,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
       />
       {REEL_SECTIONS.map((sec) => (
         <section key={sec.title} className="mx-auto w-full max-w-6xl px-5 pb-14">
-          <h2 className="rv mb-6 font-display text-3xl font-extrabold tracking-tight">{sec.title}</h2>
+          <h2 className="rv mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{sec.title}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {sec.videos.map((src) => (
               <ReelVideo key={src} src={src} />
@@ -919,7 +919,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
       ))}
 
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
-        <h2 className="rv mb-6 font-display text-3xl font-extrabold tracking-tight">{lang === "ar" ? "تصميم الشعار" : "Logo design"}</h2>
+        <h2 className="rv mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{lang === "ar" ? "تصميم الشعار" : "Logo design"}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" key={cat}>
           {shown.map((item, i) => (
             <button
@@ -951,7 +951,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
               <BlurImg src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
-                <p className="mt-3 font-display text-6xl font-extrabold tracking-tight">
+                <p className="mt-3 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
                   <Counter value={parseInt(c.metric, 10)} suffix="x" />
                   <span className="ms-3 align-middle font-display text-xl font-semibold text-muted-foreground">{t(c.result)}</span>
                 </p>
@@ -1071,7 +1071,7 @@ function ContactPage({ lang, t }: { lang: Lang; t: T }) {
       </section>
       <section className="py-6" aria-label={t(UI.testimonialsTitle)}>
         <div className="mx-auto w-full max-w-6xl px-5">
-          <h2 className="rv mb-10 font-display text-3xl font-bold tracking-tight sm:text-4xl">{t(UI.testimonialsTitle)}</h2>
+          <h2 className="rv mb-10 font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.testimonialsTitle)}</h2>
         </div>
         <Testimonials lang={lang} />
       </section>
