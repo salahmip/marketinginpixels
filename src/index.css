@@ -117,7 +117,7 @@ input,select,textarea{font:inherit}
 
 /* RTL mobile scroll ghosting fix: no transform reveal, no smooth scroll */
 @media (max-width:768px){
-  [dir=rtl] .rv-on .rv{transform:none;transition:opacity .3s ease}
+  html[dir=rtl].rv-on .rv{transform:none;transition:opacity .3s ease}
   [dir=rtl] .hero-rv{animation:none}
   html[dir=rtl]{scroll-behavior:auto}
 }
