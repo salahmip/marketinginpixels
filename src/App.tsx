@@ -966,13 +966,6 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
   )
 }
 
-function readingTime(a: (typeof ARTICLES)[number], lang: Lang) {
-  const minutes = Math.max(1, Math.round((lang === "ar" ? a.bodyAr : a.body).join(" ").split(/\s+/).length / 180))
-  if (lang !== "ar") return `${minutes} min read`
-  if (minutes === 1) return "دقيقة قراءة واحدة"
-  if (minutes === 2) return "دقيقتا قراءة"
-  return `${minutes} دقائق قراءة`
-}
 
 function BlogPage({ lang, t }: { lang: Lang; t: T }) {
   return (
@@ -997,7 +990,7 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
                 <h2 className="font-display text-xl font-bold leading-snug">
                   <a href={`#/blog/${a.slug}`} className="transition hover:text-accent">{t(a.title)}</a>
                 </h2>
-                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent">{t(a.category)} · {readingTime(a, lang)}</p>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent">{t(a.category)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(a.excerpt)}</p>
                 <a href={`#/blog/${a.slug}`} className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-accent transition hover:brightness-125">
                   {lang === "ar" ? "اقرأ المقال" : "Read article"}
@@ -1024,7 +1017,7 @@ function ArticlePage({ slug, lang, t }: { slug: string; lang: Lang; t: T }) {
             {para}
           </p>
         ))}
-        <p className="mt-10 text-sm font-semibold uppercase tracking-wide text-accent">{t(a.category)} · {readingTime(a, lang)}</p>
+        <p className="mt-10 text-sm font-semibold uppercase tracking-wide text-accent">{t(a.category)}</p>
         <h2 className="mt-12 font-display text-2xl font-bold">{lang === "ar" ? "مقالات ذات صلة" : "Related articles"}</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {ARTICLES.filter((x) => x.slug !== a.slug).map((x) => (
