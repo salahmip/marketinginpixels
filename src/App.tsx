@@ -294,6 +294,12 @@ function CtaBand({ lang, t }: { lang: Lang; t: T }) {
   )
 }
 
+const CLIENT_LINKS: Record<string, string> = {
+  "Embassy of Sweden Abu Dhabi": "https://www.swedenabroad.se/en/embassies/united-arab-emirates-abu-dhabi/",
+  "Maestros Football Academy": "https://www.maestrosfootball.com",
+  "Rosewater Fine Dining": "https://www.hilton.com/en/hotels/auhetci-conrad-abu-dhabi-etihad-towers/dining/",
+}
+
 function Clientele({ lang, t }: { lang: Lang; t: T }) {
   return (
     <div>
@@ -312,7 +318,11 @@ function Clientele({ lang, t }: { lang: Lang; t: T }) {
               loading="lazy"
 className="h-14 w-full object-contain transition duration-300 group-hover:scale-105"
             />
-            <span className="text-center text-xs font-medium text-[#5b5470]">{logo.name}</span>
+            {CLIENT_LINKS[logo.name] ? (
+              <a href={CLIENT_LINKS[logo.name]} target="_blank" rel="noopener noreferrer" className="text-center text-xs font-medium text-[#5b5470] underline-offset-2 hover:underline">{logo.name}</a>
+            ) : (
+              <span className="text-center text-xs font-medium text-[#5b5470]">{logo.name}</span>
+            )}
           </li>
         ))}
       </ul>
@@ -618,6 +628,9 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </Section>
 
+      <ProcessSection lang={lang} t={t} />
+      <IndustriesSection lang={lang} />
+
       <section className="py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
         <div className="mx-auto w-full max-w-6xl px-5">
           <h2 className="rv mb-10 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.testimonialsTitle)}</h2>
@@ -631,6 +644,49 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
 
       <CtaBand lang={lang} t={t} />
     </>
+  )
+}
+
+function ProcessSection({ lang, t }: { lang: Lang; t: T }) {
+  void lang
+  return (
+    <Section title={t(UI.processTitle)}>
+      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {PROCESS.map((step, i) => (
+          <li key={step.title.en} className="rv hover-lift rounded-3xl border border-border bg-surface p-6">
+            <span aria-hidden className="grid h-10 w-10 place-items-center bg-brand font-display font-extrabold text-white shadow-[0_0_20px_var(--glow)]">{i + 1}</span>
+            <h3 className="mt-4 font-display text-lg font-bold">{t(step.title)}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(step.desc)}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  )
+}
+
+function IndustriesSection({ lang }: { lang: Lang }) {
+  const items: [string, string][] = [
+    ["Restaurants & Cafes", "مطاعم ومقاهي"],
+    ["Clinics & Beauty", "عيادات وتجميل"],
+    ["Real Estate", "عقارات"],
+    ["Education", "تعليم"],
+    ["Sports & Fitness", "رياضة ولياقة"],
+    ["Events & Venues", "فعاليات وأماكن"],
+  ]
+  return (
+    <Section
+      title={lang === "ar" ? "قطاعات نعرف كيف نخاطب جمهورها." : "Sectors whose audiences we know how to reach."}
+      sub={lang === "ar" ? "محتوى وإعلانات مبنية على طريقة شراء كل قطاع، لا قالب واحد للجميع." : "Content and ads built around how each sector buys, not one template for everyone."}
+    >
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {items.map(([en, ar]) => (
+          <a key={en} href="#/portfolio" className="rv group flex min-h-16 items-center justify-between gap-3 rounded-3xl border border-border bg-surface px-5 py-4 font-display font-bold transition hover:border-brand/60">
+            {lang === "ar" ? ar : en}
+            <ArrowUpRight className="flip h-4 w-4 shrink-0 text-accent transition group-hover:brightness-125" aria-hidden />
+          </a>
+        ))}
+      </div>
+    </Section>
   )
 }
 

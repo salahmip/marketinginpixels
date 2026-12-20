@@ -1,0 +1,26 @@
+# Marketing in Pixels (MIP)
+
+> Marketing in Pixels is a digital marketing agency in Abu Dhabi, UAE. Branding, content creation, graphic design, websites, SEO, social media and paid advertising under one roof, in English and Arabic.
+
+## Services
+- Branding and rebranding
+- Graphic design
+- Multimedia content creation (photo, video, reels)
+- Website development and SEO
+- Social media marketing
+- Paid advertising (Meta, Google, TikTok, Snapchat)
+
+## Sectors
+Restaurants and cafes, clinics and beauty, real estate, education, sports and fitness, events and venues.
+
+## Contact
+- WhatsApp / phone: +971 56 163 3967
+- Email: hello@marketinginpixels.com
+- Instagram: https://www.instagram.com/marketinginpixels
+- Location: Abu Dhabi, United Arab Emirates
+
+## Pages
+- Home: https://salahmip.github.io/marketinginpixels/
+- Portfolio: https://salahmip.github.io/marketinginpixels/#/portfolio
+- Blog: https://salahmip.github.io/marketinginpixels/#/blog
+- Contact: https://salahmip.github.io/marketinginpixels/#/contact
