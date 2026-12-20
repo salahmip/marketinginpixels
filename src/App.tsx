@@ -240,7 +240,7 @@ function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden px-5 pb-16 pt-36 sm:pt-44">
-      <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
+      <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
       <div className="relative mx-auto max-w-3xl text-center">
         <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent backdrop-blur">
           <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
@@ -502,7 +502,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
   return (
     <>
       <section className="relative flex h-[100svh] items-center justify-center overflow-hidden px-5 pb-16 pt-28">
-          <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px", maskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)", WebkitMaskImage: "radial-gradient(circle at 50% 42%, black 0%, transparent 68%)" }} />
+          <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
         <div className="relative mx-auto max-w-3xl text-center">
           <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium backdrop-blur">
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
@@ -1385,7 +1385,7 @@ export default function App() {
   else page = <HomePage lang={lang} t={t} />
 
   return (
-    <div className="relative min-h-svh text-foreground">
+    <div className="relative min-h-svh overflow-x-clip bg-background text-foreground">
       <button type="button" onClick={() => document.getElementById("main")?.focus()} className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[70] focus:min-h-11 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
         {t(UI.skip)}
       </button>

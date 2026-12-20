@@ -14,7 +14,7 @@
 }
 
 html{scroll-behavior:smooth} /* section anchor offset: scroll-mt-24 on Section (fixed nav is 68px tall); no html scroll-padding, the two would stack */
-html,body{overflow-x:clip}img{max-width:100%}html{background:var(--background)}body{background:transparent;color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%}html{background:var(--background)}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 [dir=rtl] body{font-family:"IBM Plex Sans Arabic","Geist",system-ui,sans-serif}
 ::selection{background:var(--brand);color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.5rem}
@@ -29,11 +29,11 @@ html,body{overflow-x:clip}img{max-width:100%}html{background:var(--background)}b
 
 /* Bulletproof marquees: plain CSS, exempt from .no-fx, no hover pause */
 .mq-viewport{overflow:hidden}
-.mq-track{display:flex;width:max-content;animation:mq-scroll var(--mq-duration,22s) linear infinite;will-change:transform}
+.mq-track{display:flex;width:max-content;animation:mq-scroll var(--mq-duration,22s) linear infinite}
 .mq-half{display:flex;align-items:center}
 @keyframes mq-scroll{to{transform:translateX(-50%)}}
 .no-fx .mq-track{animation:mq-scroll var(--mq-duration,22s) linear infinite!important}
-.tst-track{display:flex;width:max-content;will-change:transform}
+.tst-track{display:flex;width:max-content}
 .tst-viewport{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .tst-viewport.tst-dragging{cursor:grabbing}
 .tst-viewport img{-webkit-user-drag:none}
@@ -53,7 +53,7 @@ html,body{overflow-x:clip}img{max-width:100%}html{background:var(--background)}b
 .no-fx .rv{opacity:1!important;transform:none!important;filter:none!important}
 /* Hero load-in stagger: pure CSS, runs at first paint, no JS/flash */
 .hero-rv{animation:hero-rv .6s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
-@keyframes hero-rv{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hero-rv{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* hero-rv: intentionally no prefers-reduced-motion gate (owner requirement) */
 
 /* Skill audit polish (v31): balanced headings, no orphan words, press feedback.
