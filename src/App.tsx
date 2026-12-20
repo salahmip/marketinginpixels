@@ -695,7 +695,7 @@ function FaqList({ lang, t }: { lang: Lang; t: T }) {
   return (
     <div className="mx-auto max-w-3xl space-y-3">
       {FAQS.map((f) => (
-        <details key={f.q.en} className="rv group rounded-3xl border border-border bg-surface px-6 py-2">
+        <details key={f.q.en} name="faq" className="rv group rounded-3xl border border-border bg-surface px-6 py-2">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display font-semibold [&::-webkit-details-marker]:hidden">
             {t(f.q)}
             <ChevronDown className="h-5 w-5 shrink-0 text-accent transition group-open:rotate-180" aria-hidden />
