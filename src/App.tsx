@@ -258,8 +258,8 @@ function PageHero({
       </div>
       {visual ? <div className="hero-rv relative mx-auto mt-12 w-full max-w-5xl" style={{ "--d": "240ms" } as React.CSSProperties}>{visual}</div> : null}
       {image ? (
-        <div className="hero-rv relative mx-auto mt-12 w-full max-w-5xl overflow-hidden rounded-3xl border border-border" style={{ "--d": "240ms" } as React.CSSProperties}>
-          <BlurImg src={image} alt={imageAlt ?? ""} eager className="aspect-[21/9]" />
+        <div className="hero-rv relative mx-auto mt-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-border" style={{ "--d": "240ms" } as React.CSSProperties}>
+          <BlurImg src={image} alt={imageAlt ?? ""} eager className="aspect-[16/9]" />
         </div>
       ) : null}
     </section>
