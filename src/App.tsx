@@ -698,7 +698,14 @@ function FaqList({ lang, t }: { lang: Lang; t: T }) {
             {t(f.q)}
             <ChevronDown className="h-5 w-5 shrink-0 text-accent transition group-open:rotate-180" aria-hidden />
           </summary>
-          <p className="pb-5 text-sm leading-relaxed text-muted-foreground">{t(f.a)}</p>
+          <p className="pb-5 text-sm leading-relaxed text-muted-foreground">
+            {t(f.a)}{" "}
+            {f.q.en.includes("brochure") ? (
+              <a href={BROCHURE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-2 hover:brightness-125">
+                {t(UI.brochure)}
+              </a>
+            ) : null}
+          </p>
         </details>
       ))}
     </div>

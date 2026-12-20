@@ -304,8 +304,8 @@ export const FAQS: { q: Record<Lang, string>; a: Record<Lang, string> }[] = [
   {
     q: { en: "Can I see your company brochure?", ar: "هل يمكنني الاطلاع على ملف الشركة؟" },
     a: {
-      en: "Yes, the brochure is linked in the hero and the footer of this page, ready to download.",
-      ar: "نعم، ملف الشركة مرتبط في أعلى هذه الصفحة وأسفلها، جاهز للتحميل.",
+      en: "Yes, you can download it here:",
+      ar: "نعم، يمكنك تحميله من هنا:",
     },
   },
 ]
