@@ -240,7 +240,8 @@ function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden px-5 pb-16 pt-36 sm:pt-44">
-      <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
+      <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
+      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
       <div className="relative mx-auto max-w-3xl text-center">
         <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent backdrop-blur">
           <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
@@ -502,7 +503,8 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
   return (
     <>
       <section className="relative flex h-[100svh] items-center justify-center overflow-hidden px-5 pb-16 pt-28">
-          <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
+          <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
+      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
         <div className="relative mx-auto max-w-3xl text-center">
           <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium backdrop-blur">
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
@@ -1328,7 +1330,6 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"
-    if (lang === "ar") void import("./fonts-ar.css")
     try {
       localStorage.setItem("mip-lang", lang)
     } catch {
