@@ -188,9 +188,9 @@ function AboutVenn({ lang }: { lang: Lang }) {
   const label = "absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-base font-bold text-white sm:text-lg"
   return (
     <div role="img" aria-label={`${labels.a}, ${labels.b}, ${labels.c}`} className="rv relative mx-auto aspect-square w-full max-w-md">
-      <div aria-hidden className="absolute start-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#a78bfa]/85 mix-blend-multiply dark:mix-blend-screen" />
-      <div aria-hidden className="absolute end-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#8b5cf6]/75 mix-blend-multiply dark:mix-blend-screen" />
-      <div aria-hidden className="absolute bottom-[2%] start-[21%] h-[58%] w-[58%] rounded-full bg-[#6d28d9]/70 mix-blend-multiply dark:mix-blend-screen" />
+      <div aria-hidden className="absolute left-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#a78bfa]/85 mix-blend-multiply dark:mix-blend-screen" />
+      <div aria-hidden className="absolute right-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#8b5cf6]/75 mix-blend-multiply dark:mix-blend-screen" />
+      <div aria-hidden className="absolute bottom-[2%] left-[21%] h-[58%] w-[58%] rounded-full bg-[#6d28d9]/70 mix-blend-multiply dark:mix-blend-screen" />
       <span className={label} style={{ left: "33%", top: "35%" }}>{labels.a}</span>
       <span className={label} style={{ left: "67%", top: "35%" }}>{labels.b}</span>
       <span className={label} style={{ left: "50%", top: "69%" }}>{labels.c}</span>
