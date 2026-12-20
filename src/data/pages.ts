@@ -1,5 +1,5 @@
 import type { Lang } from "./content"
-import { IMG_BRANDING, IMG_SOCIAL, IMG_WEBSITE } from "../assets/generated"
+import { IMG_BLOG, IMG_BRANDING, IMG_SOCIAL, IMG_WEBSITE } from "../assets/generated"
 
 // Draft starter articles written for this rebuild (the current blog has no
 // posts). Salah/company to approve or replace before launch.
@@ -94,7 +94,7 @@ export const ARTICLES: Article[] = [
 
 {
   slug: "content-marketing-abu-dhabi-guide",
-  image: "/marketinginpixels/blog/b1.webp",
+  image: IMG_BLOG,
   title: {
     en: "Content Marketing in Abu Dhabi: A Practical Guide for Businesses That Want Enquiries",
     ar: "التسويق بالمحتوى في أبوظبي: دليل عملي للأعمال التي تريد الاستفسارات",
