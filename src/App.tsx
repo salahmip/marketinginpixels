@@ -389,9 +389,10 @@ function Lightbox({
 }
 
 function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
+  const three = stats.length === 3
   return (
     <div className="border-y border-border bg-surface/60">
-      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-3 gap-y-8 px-5 py-10 sm:gap-6 sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]" style={{ "--cols": stats.length } as React.CSSProperties}>
+      <dl className={`mx-auto grid max-w-6xl ${three ? "grid-cols-3" : "grid-cols-2"} gap-x-3 gap-y-8 px-5 py-10 sm:gap-6 sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]`} style={{ "--cols": stats.length } as React.CSSProperties}>
         {stats.map((s) => (
           <div key={s.label.en} className="rv text-center">
             <dd>
@@ -399,10 +400,10 @@ function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
                 value={s.value}
                 prefix={"prefix" in s ? (s.prefix as string) : ""}
                 suffix={s.suffix}
-                className="whitespace-nowrap font-display text-3xl font-extrabold text-accent sm:text-4xl lg:text-5xl"
+                className={`whitespace-nowrap font-display ${three ? "text-xl" : "text-3xl"} font-extrabold text-accent sm:text-4xl lg:text-5xl`}
               />
             </dd>
-            <dt className="mt-1 text-sm text-muted-foreground">{t(s.label)}</dt>
+            <dt className={`mt-1 ${three ? "text-xs" : "text-sm"} text-muted-foreground sm:text-sm`}>{t(s.label)}</dt>
           </div>
         ))}
       </dl>
