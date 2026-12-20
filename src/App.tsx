@@ -185,19 +185,17 @@ function AboutVenn({ lang }: { lang: Lang }) {
     lang === "ar"
       ? { a: "الهوية", b: "التسويق", c: "الإبداع" }
       : { a: "Branding", b: "Marketing", c: "Awesomeness" }
+  const label = "absolute z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-base font-bold text-white sm:text-lg"
   return (
     <div role="img" aria-label={`${labels.a}, ${labels.b}, ${labels.c}`} className="rv relative mx-auto aspect-square w-full max-w-md">
-      <div aria-hidden className="absolute start-[4%] top-[6%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#a78bfa]/85 mix-blend-multiply dark:mix-blend-screen">
-        <span className="-translate-x-10 -translate-y-12 font-display text-lg font-bold text-white sm:text-xl">{labels.a}</span>
-      </div>
-      <div aria-hidden className="absolute end-[4%] top-[6%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#8b5cf6]/75 mix-blend-multiply dark:mix-blend-screen">
-        <span className="translate-x-10 -translate-y-12 font-display text-lg font-bold text-white sm:text-xl">{labels.b}</span>
-      </div>
-      <div aria-hidden className="absolute bottom-[2%] start-[21%] grid h-[58%] w-[58%] place-items-center rounded-full bg-[#6d28d9]/70 mix-blend-multiply dark:mix-blend-screen">
-        <span className="translate-y-14 font-display text-lg font-bold text-white sm:text-xl">{labels.c}</span>
-      </div>
-      <span className="absolute left-1/2 top-[46%] grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-white text-[#7c3aed] shadow-[0_18px_50px_rgba(109,40,217,.45)] ring-1 ring-white/40">
-        <Camera className="h-10 w-10" aria-hidden />
+      <div aria-hidden className="absolute start-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#a78bfa]/85 mix-blend-multiply dark:mix-blend-screen" />
+      <div aria-hidden className="absolute end-[4%] top-[6%] h-[58%] w-[58%] rounded-full bg-[#8b5cf6]/75 mix-blend-multiply dark:mix-blend-screen" />
+      <div aria-hidden className="absolute bottom-[2%] start-[21%] h-[58%] w-[58%] rounded-full bg-[#6d28d9]/70 mix-blend-multiply dark:mix-blend-screen" />
+      <span className={label} style={{ left: "33%", top: "35%" }}>{labels.a}</span>
+      <span className={label} style={{ left: "67%", top: "35%" }}>{labels.b}</span>
+      <span className={label} style={{ left: "50%", top: "69%" }}>{labels.c}</span>
+      <span className="absolute left-1/2 top-[46%] z-10 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-white text-[#7c3aed] shadow-[0_18px_50px_rgba(109,40,217,.45)] ring-1 ring-white/40">
+        <Camera className="h-8 w-8" aria-hidden />
       </span>
     </div>
   )
