@@ -8,7 +8,7 @@ export const WHATSAPP_DISPLAY = "+971 56 163 3967"
 export const EMAIL = "hello@marketinginpixels.com"
 export const INSTAGRAM_URL = "https://www.instagram.com/marketinginpixels"
 export const BROCHURE_URL =
-  "https://marketinginpixels.com/wp-content/uploads/2025/09/Brochure-Marketing-In-Pixels.pdf"
+  "/marketinginpixels/Marketing-In-Pixels-company-profile-2026.pdf"
 
 // Create a key for the company inbox at web3forms.com and paste it here.
 // Until then the contact form sends the enquiry through WhatsApp instead.

@@ -227,6 +227,9 @@ function PageHero({
   title,
   sub,
   crumb,
+  image,
+  imageAlt,
+  visual,
 }: {
   title: string
   sub?: string
@@ -252,6 +255,12 @@ function PageHero({
           </p>
         ) : null}
       </div>
+      {visual ? <div className="hero-rv relative mx-auto mt-12 w-full max-w-5xl" style={{ "--d": "240ms" } as React.CSSProperties}>{visual}</div> : null}
+      {image ? (
+        <div className="hero-rv relative mx-auto mt-12 w-full max-w-5xl overflow-hidden rounded-3xl border border-border" style={{ "--d": "240ms" } as React.CSSProperties}>
+          <BlurImg src={image} alt={imageAlt ?? ""} eager className="aspect-[21/9]" />
+        </div>
+      ) : null}
     </section>
   )
 }
@@ -594,6 +603,10 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
                   <span className="ms-3 align-middle font-display text-xl font-semibold text-muted-foreground">{t(c.result)}</span>
                 </p>
                 <p className="mt-3 font-medium">{c.client}</p>
+                <a href="#/contact" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-accent transition hover:brightness-125">
+                  {lang === "ar" ? "ابدأ مشروعك" : "Start your project"}
+                  <ArrowUpRight className="flip h-4 w-4" aria-hidden />
+                </a>
               </div>
             </article>
           ))}
@@ -859,7 +872,7 @@ function ReelVideo({ src }: { src: string }) {
   useEffect(() => { const v = ref.current; if (!v) return; const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.preload = "auto"; v.load(); io.disconnect() } }, { rootMargin: "300px" }); io.observe(v); return () => io.disconnect() }, [])
   return (
     <div className="rv group relative overflow-hidden rounded-3xl border border-border bg-black">
-      <video ref={ref} src={`${src}#t=0.1`} controls={playing} preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} onClick={(e) => { e.currentTarget.muted = false }} className="aspect-[9/16] w-full object-cover" />
+      <video ref={ref} src={src} poster={src.replace("/videos/", "/videos/posters/").replace(".mp4", ".webp")} controls={playing} preload="none" playsInline onPlay={(e) => { setPlaying(true); document.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause() }) }} onPause={() => setPlaying(false)} onClick={(e) => { e.currentTarget.muted = false }} className="aspect-[9/16] w-full object-cover" />
       {!playing ? <button type="button" aria-label="Play video with sound" onClick={() => { const v = ref.current; if (v) { v.muted = false; v.volume = 1; void v.play() } }} className="absolute inset-0 flex items-center justify-center bg-black/10"><span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white shadow-lg shadow-[var(--glow)] transition-transform duration-300 group-hover:scale-105">▶</span></button> : null}
     </div>
   )
@@ -905,10 +918,13 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
 
       <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <h2 className="rv mb-6 font-display text-3xl font-extrabold tracking-tight">{lang === "ar" ? "تصميم الشعار" : "Logo design"}</h2>
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" key={cat}>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" key={cat}>
           {shown.map((item, i) => (
-            <div
+            <button
+              type="button"
               key={`${item.cat}-${item.name}`}
+              onClick={() => setLightbox(i)}
+              aria-label={item.name}
               className="hero-rv group hover-lift overflow-hidden rounded-3xl border border-border bg-surface text-start"
               style={{ "--d": `${Math.min(i, 11) * 45}ms` } as React.CSSProperties}
             >
@@ -917,7 +933,8 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
               ) : (
                 <span className="block bg-white p-3"><BlurImg src={item.src} alt={item.name} className="aspect-square rounded-2xl" imgClassName="group-hover:scale-[1.04]" /></span>
               )}
-            </div>
+              <span className="block px-4 py-3 font-display font-semibold">{item.name}</span>
+            </button>
           ))}
         </div>
         {lightbox !== null ? (
