@@ -989,6 +989,7 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
                 <h2 className="font-display text-xl font-bold leading-snug">
                   <a href={`#/blog/${a.slug}`} className="transition hover:text-accent">{t(a.title)}</a>
                 </h2>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent">{t(a.category)} · {Math.max(1, Math.round((lang === "ar" ? a.bodyAr : a.body).join(" ").split(/\s+/).length / 180))} {lang === "ar" ? "دقائق قراءة" : "min read"}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(a.excerpt)}</p>
                 <a href={`#/blog/${a.slug}`} className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-accent transition hover:brightness-125">
                   {lang === "ar" ? "اقرأ المقال" : "Read article"}
@@ -1015,6 +1016,15 @@ function ArticlePage({ slug, lang, t }: { slug: string; lang: Lang; t: T }) {
             {para}
           </p>
         ))}
+        <p className="mt-10 text-sm font-semibold uppercase tracking-wide text-accent">{t(a.category)} · {Math.max(1, Math.round((lang === "ar" ? a.bodyAr : a.body).join(" ").split(/\s+/).length / 180))} {lang === "ar" ? "دقائق قراءة" : "min read"}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {ARTICLES.filter((x) => x.slug !== a.slug).map((x) => (
+            <a key={x.slug} href={`#/blog/${x.slug}`} className="rv group overflow-hidden rounded-3xl border border-border bg-surface transition hover:border-brand/60">
+              <BlurImg src={x.image} alt={t(x.title)} className="aspect-[16/10]" imgClassName="group-hover:scale-[1.04]" />
+              <span className="block p-5 font-display font-bold leading-snug">{t(x.title)}</span>
+            </a>
+          ))}
+        </div>
         <a href="#/blog" className="mt-10 inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 font-semibold transition hover:border-brand">
           <ArrowLeft className="h-4 w-4 text-accent" aria-hidden />
           {lang === "ar" ? "كل المقالات" : "All articles"}
