@@ -1318,10 +1318,10 @@ function ContactForm({ lang }: { lang: Lang }) {
         <label className="block sm:col-span-2">
           <span className="mb-1.5 block text-sm font-medium">{t(UI.form.budget)}</span>
           <select name="budget" className={inputCls} defaultValue={t(UI.form.notSure)}>
-            <option value="Under AED 2,000">Under AED 2,000</option>
-            <option value="AED 2,000 to 5,000">AED 2,000 to 5,000</option>
-            <option value="AED 5,000 to 10,000">AED 5,000 to 10,000</option>
-            <option value="AED 10,000+">AED 10,000+</option>
+            <option value="Under 2,000 ⃃">Under 2,000 ⃃</option>
+            <option value="2,000 to 5,000 ⃃">2,000 to 5,000 ⃃</option>
+            <option value="5,000 to 10,000 ⃃">5,000 to 10,000 ⃃</option>
+            <option value="10,000+ ⃃">10,000+ ⃃</option>
             <option value={t(UI.form.notSure)}>{t(UI.form.notSure)}</option>
           </select>
         </label>

@@ -117,7 +117,7 @@ export const STATS: { value: number; prefix?: string; suffix: string; label: Rec
   { value: 85, suffix: "+", label: { en: "Happy clients", ar: "عميل سعيد" } },
   { value: 11, suffix: "+", label: { en: "Expert professionals", ar: "خبيراً في الفريق" } },
   { value: 4, suffix: "+", label: { en: "Years in operation", ar: "سنوات من العمل" } },
-  { value: 650, prefix: "AED ", suffix: "K+", label: { en: "Worth of ads managed", ar: "قيمة إعلانات مُدارة" } },
+  { value: 650, suffix: "K+ ⃃", label: { en: "Worth of ads managed", ar: "قيمة إعلانات مُدارة" } },
 ]
 
 export const CLIENTELE = [
@@ -358,7 +358,7 @@ export const UI = {
     email: { en: "Email", ar: "البريد الإلكتروني" },
     phone: { en: "Phone / WhatsApp", ar: "الهاتف / واتساب" },
     service: { en: "Service you need", ar: "الخدمة التي تحتاجها" },
-    budget: { en: "Monthly budget (AED)", ar: "الميزانية الشهرية (درهم)" },
+    budget: { en: "Monthly budget (⃃)", ar: "الميزانية الشهرية (درهم)" },
     message: { en: "Tell us about your project", ar: "أخبرنا عن مشروعك" },
     send: { en: "Send enquiry", ar: "إرسال الطلب" },
     sending: { en: "Sending...", ar: "جارٍ الإرسال..." },
