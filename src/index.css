@@ -121,3 +121,9 @@ input,select,textarea{font:inherit}
   [dir=rtl] .hero-rv{animation:none}
   html[dir=rtl]{scroll-behavior:auto}
 }
+
+html{scrollbar-color:var(--brand) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--brand);border-radius:8px;border:2px solid var(--background)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
