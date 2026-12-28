@@ -1,0 +1,38 @@
+/* V2-only styles. Loaded with the lazy V2 chunk, never in the V1 bundle.
+   Transform/opacity motion only; no blur or backdrop filters. */
+
+/* Word-mask reveal: wrapper clips, inner word translates. Words stay whole,
+   so Arabic letter joining is never broken. */
+.v2-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.v2-word{display:inline-block;will-change:transform}
+
+/* Pixel grid backdrop (brand motif), faded with a gradient mask overlay div */
+.v2-pixels{background-image:radial-gradient(circle,var(--brand) 1.5px,transparent 1.6px);background-size:30px 30px}
+.v2-fade{background:radial-gradient(circle at 50% 40%,transparent 0%,var(--background) 74%)}
+.v2-glow{background:radial-gradient(circle,rgba(167,139,250,.32),rgba(139,92,246,.12) 45%,transparent 70%)}
+
+/* Gradient emphasis word, same palette as V1 h1 */
+.v2-grad{background:linear-gradient(90deg,#6d28d9,#a78bfa,#8b5cf6,#c4b5fd,#6d28d9);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v2-pan 5s ease-in-out infinite}
+@keyframes v2-pan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* Services marquee: CSS only, transform only */
+.v2-mq{overflow:hidden}
+.v2-mq-track{display:flex;width:max-content;animation:v2-mq 26s linear infinite}
+@keyframes v2-mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.v2-mq-track,.v2-grad{animation:none}}
+
+/* Service card: image zoom + arrow slide on hover (transform only) */
+.v2-card img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.v2-card:hover img{transform:scale(1.06)}
+.v2-card .v2-arrow{transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease}
+.v2-card:hover .v2-arrow{transform:translate(3px,-3px);background:var(--brand);color:#fff}
+[dir=rtl] .v2-card:hover .v2-arrow{transform:translate(-3px,-3px) scaleX(-1)}
+[dir=rtl] .v2-arrow{transform:scaleX(-1)}
+@media (hover:none){.v2-card:hover img{transform:none}}
+
+/* Process progress line (scaleX driven by ScrollTrigger scrub) */
+.v2-progress{transform:scaleX(0);transform-origin:left}
+[dir=rtl] .v2-progress{transform-origin:right}
+
+/* Magnetic CTA wrapper keeps layout stable while the button translates */
+.v2-magnetic{display:inline-block}

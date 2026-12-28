@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
+import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import {
   ArrowLeft,
   ArrowRight,
@@ -75,6 +75,9 @@ const SERVICE_ICONS: Record<Service["icon"], typeof Fingerprint> = {
 }
 
 type T = (v: Record<Lang, string>) => string
+
+// V2 experimental homepage: lazy chunk so GSAP/V2 code stays out of the V1 bundle.
+const HomeV2 = lazy(() => import("./v2/HomeV2"))
 
 function useReveal(dep: unknown) {
   useEffect(() => {
@@ -1438,7 +1441,8 @@ export default function App() {
   const isActive = (r: string) => (r === "" ? route === "" : route === r || route.startsWith(`${r}/`))
 
   let page: ReactNode
-  if (route === "" ) page = <HomePage lang={lang} t={t} />
+  if (route === "v2") page = (<Suspense fallback={null}><HomeV2 lang={lang} t={t} /></Suspense>)
+  else if (route === "" ) page = <HomePage lang={lang} t={t} />
   else if (route === "about") page = <AboutPage lang={lang} t={t} />
   else if (route === "services") page = <ServicesPage lang={lang} t={t} />
   else if (route.startsWith("services/")) page = <ServiceDetailPage slug={route.slice(9)} lang={lang} t={t} />
