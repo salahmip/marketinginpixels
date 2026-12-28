@@ -152,7 +152,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+    <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
       <div className="mx-auto max-w-2xl text-center">
         <div className="v3-headclip">
           <h2 data-reveal="head" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
@@ -235,15 +235,15 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((node) => {
         const head = node.dataset.reveal === "head"
         gsap.from(node, {
-          x: head ? (ar ? 56 : -56) : 0,
-          y: head ? 0 : 28,
-          duration: 0.75,
-          ease: "power3.out",
+          x: head ? (ar ? 40 : -40) : 0,
+          y: head ? 0 : 18,
+          duration: 0.95,
+          ease: "power2.out",
           immediateRender: false,
           clearProps: "opacity,transform",
           scrollTrigger: {
             trigger: node,
-            start: "top 95%",
+            start: "top 92%",
             once: true,
             onEnter: () => { node.dataset.revealed = "1" },
           },
@@ -251,15 +251,15 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       })
       gsap.utils.toArray<HTMLElement>("[data-reveal-group]").forEach((group) => {
         gsap.from(group.children, {
-          y: 28,
-          duration: 0.65,
-          ease: "power3.out",
-          stagger: 0.08,
+          y: 18,
+          duration: 0.85,
+          ease: "power2.out",
+          stagger: 0.1,
           immediateRender: false,
           clearProps: "opacity,transform",
           scrollTrigger: {
             trigger: group,
-            start: "top 95%",
+            start: "top 92%",
             once: true,
             onEnter: () => { group.dataset.revealed = "1" },
           },
@@ -277,7 +277,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           immediateRender: false,
           scrollTrigger: {
             trigger: node,
-            start: "top 95%",
+            start: "top 92%",
             once: true,
             onEnter: () => { node.textContent = "0" },
           },
@@ -297,7 +297,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           trigger: "[data-v3-process]",
           start: "top 80%",
           end: "bottom 55%",
-          scrub: 0.5,
+          scrub: 0.8,
           invalidateOnRefresh: true,
           onUpdate: (self) => activateSteps(steps, self.progress),
           onLeave: () => activateSteps(steps, 1),
@@ -321,9 +321,11 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           const ry = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" })
           const lift = gsap.quickTo(card, "y", { duration: 0.5, ease: "power3.out" })
           const scale = gsap.quickTo(card, "scale", { duration: 0.5, ease: "power3.out" })
-          const wrap = card.closest<HTMLElement>("[data-v3-parallax]")
-          card.addEventListener("mouseenter", () => { if (wrap) wrap.style.zIndex = "40" })
+          card.addEventListener("mouseenter", () => { if (heroCard) el.dataset.v3CardHover = "1" })
           card.addEventListener("mousemove", (e) => {
+            // Overlapping hero cards: only the topmost card under the cursor
+            // (the event target's own card) may tilt; never the one beneath.
+            if ((e.target as HTMLElement).closest("[data-v3-tilt]") !== card) return
             const r = card.getBoundingClientRect()
             const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
             const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))
@@ -336,7 +338,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           }, { passive: true })
           card.addEventListener("mouseleave", () => {
             rx(0); ry(0); lift(0); scale(1)
-            if (wrap) wrap.style.zIndex = ""
+            if (heroCard) delete el.dataset.v3CardHover
           })
         })
         const hero = el.querySelector<HTMLElement>("[data-v3-hero]")
@@ -346,6 +348,9 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           y: gsap.quickTo(chip, "y", { duration: 0.7, ease: "power3.out" }),
         }))
         hero?.addEventListener("mousemove", (e) => {
+          // Parallax shifting wrappers under the cursor caused enter/leave
+          // loops between overlapping cards; freeze it while a card is hovered.
+          if (el.dataset.v3CardHover) return
           const r = hero.getBoundingClientRect()
           const nx = (e.clientX - r.left) / r.width - 0.5
           const ny = (e.clientY - r.top) / r.height - 0.5
@@ -407,11 +412,11 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
   }, [lang, ar])
 
   return (
-    <div ref={root}>
+    <div ref={root} className="overflow-x-clip">
       {/* ================= HERO (mockup 1: light, stacked floating cards) ================= */}
       <section
         data-v3-hero
-        className="v3-hero relative overflow-hidden px-5 pb-14 pt-28 text-[#17102e] sm:pb-20 sm:pt-32"
+        className="v3-hero relative overflow-hidden px-5 pb-14 sm:px-8 pt-28 text-[#17102e] sm:pb-20 sm:pt-32"
       >
         <div aria-hidden className="v3-pixels absolute inset-0 opacity-[0.13]" />
         <div aria-hidden className="absolute -end-32 top-10 h-96 w-96 rounded-full bg-[#ddd0fb] opacity-60 blur-3xl" />
@@ -482,12 +487,12 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           {/* ---- Right: stacked overlapping floating cards ---- */}
           <div className="v3-hero-stage relative mx-auto h-[650px] w-full max-w-[620px] sm:h-[680px] lg:h-[700px]">
             {/* Big violet card 01: Website Development & SEO + animated chart */}
-            <div data-v3-parallax data-depth="10" className="v3-tilt-wrap absolute start-0 top-0 z-10 w-[82%] sm:w-[78%]">
-              <div className="v3-float">
+            <div data-v3-parallax data-depth="10" className="v3-tilt-wrap pointer-events-none absolute start-0 top-0 z-10 w-[82%] sm:w-[78%]">
+              <div className="v3-float pointer-events-none">
                 <article
                   data-v3-hero-card
                   data-v3-tilt
-                  className="v3-tilt group relative rounded-[1.75rem] bg-gradient-to-br from-[#4c1d95] via-[#6d28d9] to-[#7c3aed] p-6 text-white shadow-2xl shadow-[#6d28d9]/40 sm:p-7"
+                  className="v3-tilt pointer-events-auto group relative rounded-[1.75rem] bg-gradient-to-br from-[#4c1d95] via-[#6d28d9] to-[#7c3aed] p-6 text-white shadow-2xl shadow-[#6d28d9]/40 sm:p-7"
                 >
                   <span aria-hidden className="v3-spot" />
                   <div className="v3-depth-2 relative flex items-start justify-between gap-4">
@@ -548,12 +553,12 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             </div>
 
             {/* White card 02 overlapping bottom-end: Social Media Marketing */}
-            <div data-v3-parallax data-depth="22" className="v3-tilt-wrap absolute bottom-28 end-0 z-20 w-[78%] sm:bottom-32 sm:w-[66%]">
-              <div className="v3-float" style={{ animationDelay: "0.8s" }}>
+            <div data-v3-parallax data-depth="22" className="v3-tilt-wrap pointer-events-none absolute bottom-28 end-0 z-20 w-[78%] sm:bottom-32 sm:w-[66%]">
+              <div className="v3-float pointer-events-none" style={{ animationDelay: "0.8s" }}>
                 <article
                   data-v3-hero-card
                   data-v3-tilt
-                  className="v3-tilt group relative rounded-[1.75rem] border border-[#e6defa] bg-white p-5 shadow-2xl shadow-[#6d28d9]/20 sm:p-6"
+                  className="v3-tilt pointer-events-auto group relative rounded-[1.75rem] border border-[#e6defa] bg-white p-5 shadow-2xl shadow-[#6d28d9]/20 sm:p-6"
                 >
                   <span aria-hidden className="v3-spot" />
                   <div className="v3-depth-2 relative flex items-start justify-between gap-3">
@@ -571,8 +576,8 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                       <ArrowUpRight className="flip h-3.5 w-3.5" aria-hidden />
                     </span>
                   </div>
-                  <div className="v3-depth-1 relative mt-4 grid grid-cols-3 gap-2.5">
-                    <span className="relative aspect-square overflow-hidden rounded-2xl">
+                  <div className="v3-depth-1 relative mt-4 grid grid-cols-3 gap-2.5 [&>*]:min-w-0">
+                    <span className="relative block aspect-square w-full overflow-hidden rounded-2xl">
                       {[IMG_SOCIAL, IMG_MULTIMEDIA, IMG_STUDIO].map((src, i) => (
                         <img
                           key={src}
@@ -596,7 +601,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                         height={320}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-square w-full rounded-2xl object-cover transition duration-500 group-hover:scale-[1.04]"
+                        className="block aspect-square h-full w-full min-w-0 rounded-2xl object-cover transition duration-500 group-hover:scale-[1.04]"
                       />
                     ))}
                   </div>
@@ -612,12 +617,12 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             </div>
 
             {/* Small card 03 bottom-start: Paid Advertising */}
-            <div data-v3-parallax data-depth="16" className="v3-tilt-wrap absolute bottom-0 start-0 z-10 w-[68%] sm:w-[52%]">
-              <div className="v3-float" style={{ animationDelay: "1.6s" }}>
+            <div data-v3-parallax data-depth="16" className="v3-tilt-wrap pointer-events-none absolute bottom-0 start-0 z-10 w-[68%] sm:w-[52%]">
+              <div className="v3-float pointer-events-none" style={{ animationDelay: "1.6s" }}>
                 <article
                   data-v3-hero-card
                   data-v3-tilt
-                  className="v3-tilt group relative rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-5 shadow-xl shadow-[#6d28d9]/15"
+                  className="v3-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-5 shadow-xl shadow-[#6d28d9]/15"
                 >
                   <span aria-hidden className="v3-spot" />
                   <div className="v3-depth-2 relative flex items-center gap-3">
@@ -644,7 +649,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       <div className="v3-mq border-y border-border py-5" dir="ltr" aria-hidden="true">
         <div className="v3-mq-track">
           {[0, 1].map((half) => (
-            <div key={half} className="flex items-center">
+            <div key={half} className="flex items-center ps-5 sm:ps-8">
               {SERVICES.map((s) => (
                 <span
                   key={`${half}-${s.slug}`}
@@ -661,7 +666,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= STATS: lavender band, centered, no splitting lines ================= */}
       <section className="v3-stats">
-        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-14 text-center sm:py-20 lg:grid-cols-4">
+        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-14 sm:px-8 text-center sm:py-20 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label.en} data-reveal className="text-center">
               <dd className="v3-stat-num whitespace-nowrap font-display text-4xl font-extrabold sm:text-5xl">
@@ -675,7 +680,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= SERVICES: normal grid cards, hover tilt/spotlight ================= */}
-      <section data-v3-services className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+      <section data-v3-services className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
         <div data-reveal-group className="v3-htrack">
           {SERVICES.map((sv, i) => {
@@ -721,7 +726,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= ABOUT / VALUES (Venn, no box) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.aboutTitle)} sub={t(UI.aboutSub)} />
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div data-reveal>
@@ -773,7 +778,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       <WhyChooseUs lang={lang} />
 
       {/* ================= WORK / CASES ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.workTitle)} />
         <div data-reveal-group className="grid gap-5 md:grid-cols-2">
           {CASES.map((c, i) => (
@@ -816,7 +821,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CLIENTELE LOGOS ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <p data-reveal className="mb-10 text-center text-sm sm:mb-14 font-semibold uppercase tracking-wide text-muted-foreground">
           {t(UI.clienteleTitle)}
         </p>
@@ -835,13 +840,13 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= TESTIMONIALS (auto-moving) ================= */}
       <section className="w-full pt-14 sm:pt-20" aria-label={t(UI.testimonialsTitle)}>
-        <div className="mx-auto w-full max-w-6xl px-5">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
         <div className="v3-mq" dir="ltr">
           <div className="v3-mq-track v3-tm-track">
             {[0, 1].map((half) => (
-              <div key={half} className="flex gap-5 pe-5" aria-hidden={half === 1}>
+              <div key={half} className="flex gap-5 pe-5 ps-5 sm:pe-8 sm:ps-8" aria-hidden={half === 1}>
                 {TESTIMONIALS.map((tm) => (
                   <figure
                     key={`${half}-${tm.name}`}
@@ -876,7 +881,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= PROCESS (normal flow, steps activate on scroll) ================= */}
-      <section data-v3-process className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+      <section data-v3-process className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <div>
           <SectionHead title={t(UI.processTitle)} />
           <div aria-hidden className="relative mb-10 h-1 rounded-full bg-border sm:mb-14">
@@ -900,7 +905,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= INDUSTRIES (pills) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <SectionHead
           title={ar ? "قطاعات نعرف كيف نخاطب جمهورها." : "Sectors whose audiences we know how to reach."}
           sub={
@@ -909,12 +914,12 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
               : "Content and ads built around how each sector buys, not one template for everyone."
           }
         />
-        <div data-reveal-group className="flex flex-wrap gap-3">
+        <div data-reveal-group className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {INDUSTRIES.map(([en, arName]) => (
             <a
               key={en}
               href="#/portfolio"
-              className="group inline-flex min-h-14 items-center gap-3 rounded-full border border-border bg-surface px-6 py-3 font-display font-bold transition hover:border-brand/60"
+              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-border bg-surface px-4 py-3 text-center font-display text-sm font-bold transition hover:border-brand/60 sm:gap-3 sm:px-6 sm:text-base"
             >
               {ar ? arName : en}
               <ArrowUpRight className="flip h-4 w-4 shrink-0 text-accent transition group-hover:brightness-125" aria-hidden />
@@ -924,7 +929,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.faqTitle)} />
         <div data-reveal-group className="mx-auto max-w-3xl space-y-3">
           {FAQS.map((f) => (
@@ -952,7 +957,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CONTACT CTA ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 pt-14 pb-14 sm:pt-20 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 pb-14 sm:pt-20 sm:pb-20">
         <div
           data-reveal
           className="relative overflow-hidden rounded-[2rem] border border-border bg-surface px-5 py-14 text-center sm:px-12 sm:py-20"

@@ -82,3 +82,10 @@
 /* Spotlight glow follows cursor (--mx/--my set in JS) */
 .v3-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.25),transparent 65%)}
 @media (hover:hover) and (pointer:fine){[data-v3-tilt]:hover .v3-spot{opacity:1}}
+
+/* Hero overlap hit areas: inner depth layers/spotlight never capture the
+   pointer, so only the topmost card surface receives hover. */
+.v3-tilt>*{pointer-events:none}
+[data-v3-tilt]{touch-action:pan-y}
+/* Smoother reveals: compositor hint, cleared transforms after play */
+[data-reveal],[data-reveal-group]>*{will-change:transform}
