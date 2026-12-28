@@ -8,7 +8,7 @@
 .v3-word{display:inline-block;will-change:transform}
 
 /* Section heading slide-in clip */
-.v3-headclip{overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.v3-headclip{overflow:hidden}
 
 /* Pixel grid backdrop + CTA fade */
 .v3-pixels{background-image:radial-gradient(circle,var(--brand) 1.5px,transparent 1.6px);background-size:30px 30px}
@@ -16,10 +16,9 @@
 
 /* Marquees (services + testimonials): CSS only, transform only */
 .v3-mq{overflow:hidden}
-.v3-mq-track{display:flex;width:max-content;animation:v3-mq 26s linear infinite}
+.v3-mq-track{display:flex;width:max-content;animation:v3-mq 26s linear infinite;animation-play-state:running;will-change:transform}
 @keyframes v3-mq{to{transform:translateX(-50%)}}
 .v3-tm-track{animation-duration:55s}
-.v3-mq:hover .v3-tm-track{animation-play-state:paused}
 
 /* Hero rotating backgrounds: crossfade + slow zoom, pure CSS.
    5 slides x 5s = 25s loop, runs before GSAP loads. */
@@ -65,20 +64,21 @@
 .v3-logo:hover img{filter:grayscale(0);opacity:1}
 @media (hover:none){.v3-logo img{filter:none;opacity:1}.v3-logo:hover{transform:none}}
 
-@media (prefers-reduced-motion:reduce){
-  .v3-mq-track,.v3-slide,.v3-float{animation:none}
-  .v3-slide:first-child{opacity:1}
-  .v3-card img,.v3-card .v3-arrow,.v3-logo,.v3-logo img,.v3-step-num{transition:none}
-}
 
-/* ---- Hero (mockup 1): light lavender, floating stacked cards ---- */
-.v3-hero{background:linear-gradient(135deg,#f6f2ff 0%,#ffffff 55%,#efe8fd 100%)}
-.v3-float{animation:v3-float 5.5s ease-in-out infinite alternate;will-change:transform}
-@keyframes v3-float{from{transform:translateY(0)}to{transform:translateY(-9px)}}
-/* Spotlight glow following cursor (vars set in JS, pointer:fine only) */
-.v3-spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.35),transparent 65%);z-index:1}
-@media (hover:hover) and (pointer:fine){
-  [data-v3-tilt]:hover .v3-spot{opacity:1}
-}
-.v3-chip{will-change:transform}
-@media (prefers-reduced-motion:reduce){.v3-float{animation:none}}
+/* ---- Hero stacked cards: whole-card 3D tilt following cursor angle ----
+   Chain: .v3-tilt-wrap (perspective, parallax x/y by GSAP) > .v3-float
+   (CSS float, separate wrapper so it never overrides tilt) > .v3-tilt
+   (GSAP rotationX/Y quickTo). preserve-3d on every level so inner
+   .v3-depth-* layers lift toward the viewer. Hero articles must NOT have
+   overflow:hidden: it forces transform-style:flat and kills the depth. */
+.v3-hero-stage{perspective:1200px}
+.v3-tilt-wrap{perspective:1200px}
+.v3-float{animation:v3-float 6s ease-in-out infinite;transform-style:preserve-3d;will-change:transform}
+@keyframes v3-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.v3-tilt{transform-style:preserve-3d;will-change:transform}
+.v3-depth-1{transform:translateZ(24px)}
+.v3-depth-2{transform:translateZ(42px)}
+.v3-depth-3{transform:translateZ(58px)}
+/* Spotlight glow follows cursor (--mx/--my set in JS) */
+.v3-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.25),transparent 65%)}
+@media (hover:hover) and (pointer:fine){[data-v3-tilt]:hover .v3-spot{opacity:1}}
