@@ -152,7 +152,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+    <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
       <div className="mx-auto max-w-2xl text-center">
         <div className="v3-headclip">
           <h2 data-reveal="head" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
@@ -675,7 +675,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= SERVICES: normal grid cards, hover tilt/spotlight ================= */}
-      <section data-v3-services className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section data-v3-services className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
         <div data-reveal-group className="v3-htrack">
           {SERVICES.map((sv, i) => {
@@ -721,7 +721,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= ABOUT / VALUES (Venn, no box) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.aboutTitle)} sub={t(UI.aboutSub)} />
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div data-reveal>
@@ -773,7 +773,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       <WhyChooseUs lang={lang} />
 
       {/* ================= WORK / CASES ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.workTitle)} />
         <div data-reveal-group className="grid gap-5 md:grid-cols-2">
           {CASES.map((c, i) => (
@@ -816,7 +816,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CLIENTELE LOGOS ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <p data-reveal className="mb-10 text-center text-sm sm:mb-14 font-semibold uppercase tracking-wide text-muted-foreground">
           {t(UI.clienteleTitle)}
         </p>
@@ -834,7 +834,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= TESTIMONIALS (auto-moving) ================= */}
-      <section className="w-full py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
+      <section className="w-full pt-14 sm:pt-20" aria-label={t(UI.testimonialsTitle)}>
         <div className="mx-auto w-full max-w-6xl px-5">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
@@ -876,7 +876,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= PROCESS (normal flow, steps activate on scroll) ================= */}
-      <section data-v3-process className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section data-v3-process className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <div>
           <SectionHead title={t(UI.processTitle)} />
           <div aria-hidden className="relative mb-10 h-1 rounded-full bg-border sm:mb-14">
@@ -900,7 +900,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= INDUSTRIES (pills) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead
           title={ar ? "قطاعات نعرف كيف نخاطب جمهورها." : "Sectors whose audiences we know how to reach."}
           sub={
@@ -924,7 +924,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.faqTitle)} />
         <div data-reveal-group className="mx-auto max-w-3xl space-y-3">
           {FAQS.map((f) => (
@@ -952,7 +952,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CONTACT CTA ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 pb-14 sm:pt-20 sm:pb-20">
         <div
           data-reveal
           className="relative overflow-hidden rounded-[2rem] border border-border bg-surface px-5 py-14 text-center sm:px-12 sm:py-20"
