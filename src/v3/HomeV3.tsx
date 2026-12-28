@@ -88,7 +88,7 @@ function MaskedWords({ text, violetIndex }: { text: string; violetIndex: number 
         <span key={i} className="v3-mask">
           <span
             data-v3-word
-            className={`v3-word relative ${i === violetIndex ? "text-[#6d28d9]" : ""}`}
+            className={`v3-word relative ${i === violetIndex ? "text-[#6d28d9] dark:text-[#a78bfa]" : ""}`}
           >
             {w}
             {i === words.length - 1 ? (
@@ -193,13 +193,18 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
 
     const ctx = gsap.context(() => {
       /* ---------- Hero entrance (above the fold, runs immediately) ---------- */
+      // Hero cards keep a slight mockup rotation at rest (data-v3-base-rot);
+      // entrance and hover return to it, never to 0.
+      gsap.set("[data-v3-hero-card]", {
+        rotation: (_i: number, t: HTMLElement) => Number(t.dataset.v3BaseRot || 0),
+      })
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
         .from("[data-v3-badge]", { y: 16, duration: 0.5, clearProps: "transform" })
         .from("[data-v3-word]", { yPercent: 115, duration: 0.85, stagger: 0.07, clearProps: "transform" }, "-=0.25")
         .from("[data-v3-hero-sub]", { y: 24, duration: 0.6, clearProps: "transform" }, "-=0.45")
         .from("[data-v3-hero-cta] > *", { y: 20, duration: 0.5, stagger: 0.09, clearProps: "transform" }, "-=0.35")
-        .from("[data-v3-hero-card]", { y: 44, rotation: 2.5, duration: 0.9, stagger: 0.14, clearProps: "transform" }, "-=0.55")
+        .from("[data-v3-hero-card]", { y: 44, rotation: (_i: number, t: HTMLElement) => Number(t.dataset.v3BaseRot || 0) + 2.5, duration: 0.9, stagger: 0.14 }, "-=0.55")
 
       /* ---------- Hero chart: line draws itself, dot rides it, loops ----------
          Path is fully drawn in JSX, so no-JS / reduced-motion shows it static. */
@@ -317,6 +322,8 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           const maxY = heroCard ? 24 : 12
           const maxX = heroCard ? 20 : 12
           gsap.set(card, { transformPerspective: 1200 })
+          const baseRot = Number(card.dataset.v3BaseRot || 0)
+          const rz = gsap.quickTo(card, "rotation", { duration: 0.5, ease: "power3.out" })
           const rx = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" })
           const ry = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" })
           const lift = gsap.quickTo(card, "y", { duration: 0.5, ease: "power3.out" })
@@ -331,13 +338,14 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))
             ry((px - 0.5) * maxY)
             rx(-(py - 0.5) * maxX)
+            rz(baseRot + (px - 0.5) * 2)
             lift(heroCard ? -10 : -8)
             scale(heroCard ? 1.02 : 1.015)
             card.style.setProperty("--mx", `${px * 100}%`)
             card.style.setProperty("--my", `${py * 100}%`)
           }, { passive: true })
           card.addEventListener("mouseleave", () => {
-            rx(0); ry(0); lift(0); scale(1)
+            rx(0); ry(0); rz(baseRot); lift(0); scale(1)
             if (heroCard) delete el.dataset.v3CardHover
           })
         })
@@ -367,6 +375,55 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         })
       }
     }, el)
+
+    /* ---------- Testimonials: auto-marquee + cursor drag (like V1) ----------
+       JS rAF drives offset so dragging and auto-move share one transform;
+       auto-move pauses only while dragging, then resumes. */
+    const tmViewport = el.querySelector<HTMLElement>("[data-v3-tm-viewport]")
+    const tmTrack = el.querySelector<HTMLElement>("[data-v3-tm-track]")
+    let tmCleanup = () => {}
+    if (tmViewport && tmTrack) {
+      let offset = 0
+      let dragging = false
+      let startX = 0
+      let startOffset = 0
+      let last = performance.now()
+      let rafId = 0
+      const wrap = () => {
+        const half = tmTrack.scrollWidth / 2
+        if (half > 0) offset = ((offset % half) + half) % half
+        tmTrack.style.transform = `translate3d(${-offset}px,0,0)`
+      }
+      const tick = (now: number) => {
+        const dt = Math.min(64, now - last)
+        last = now
+        if (!dragging) { offset += dt * 0.045; wrap() }
+        rafId = requestAnimationFrame(tick)
+      }
+      rafId = requestAnimationFrame(tick)
+      const down = (e: PointerEvent) => {
+        dragging = true; startX = e.clientX; startOffset = offset
+        tmViewport.setPointerCapture(e.pointerId)
+        tmViewport.classList.add("v3-dragging")
+      }
+      const move = (e: PointerEvent) => {
+        if (!dragging) return
+        offset = startOffset - (e.clientX - startX)
+        wrap()
+      }
+      const up = () => { dragging = false; tmViewport.classList.remove("v3-dragging") }
+      tmViewport.addEventListener("pointerdown", down)
+      tmViewport.addEventListener("pointermove", move)
+      tmViewport.addEventListener("pointerup", up)
+      tmViewport.addEventListener("pointercancel", up)
+      tmCleanup = () => {
+        cancelAnimationFrame(rafId)
+        tmViewport.removeEventListener("pointerdown", down)
+        tmViewport.removeEventListener("pointermove", move)
+        tmViewport.removeEventListener("pointerup", up)
+        tmViewport.removeEventListener("pointercancel", up)
+      }
+    }
 
     /* ---------- Reveal safety net ----------
        Refresh after mount and again on window load (late images/fonts can
@@ -407,6 +464,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       cancelAnimationFrame(raf)
       window.removeEventListener("load", onLoad)
       window.clearTimeout(safety)
+      tmCleanup()
       ctx.revert() // kills ScrollTriggers and inline styles
     }
   }, [lang, ar])
@@ -416,16 +474,16 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO (mockup 1: light, stacked floating cards) ================= */}
       <section
         data-v3-hero
-        className="v3-hero relative overflow-hidden px-5 pb-14 sm:px-8 pt-28 text-[#17102e] sm:pb-20 sm:pt-32"
+        className="v3-hero relative overflow-hidden px-5 pb-14 sm:px-8 pt-28 text-foreground sm:pb-20 sm:pt-32"
       >
         <div aria-hidden className="v3-pixels absolute inset-0 opacity-[0.13]" />
-        <div aria-hidden className="absolute -end-32 top-10 h-96 w-96 rounded-full bg-[#ddd0fb] opacity-60 blur-3xl" />
+        <div aria-hidden className="absolute -end-32 top-10 h-96 w-96 rounded-full bg-[#ddd0fb] opacity-60 dark:bg-[#2a1060] dark:opacity-25 blur-3xl" />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-10">
           {/* ---- Left: badge, headline, sub, buttons, avatars ---- */}
           <div>
             <p
               data-v3-badge
-              className="inline-flex items-center gap-2 rounded-full border border-[#d9ccf7] bg-white/80 px-4 py-1.5 text-sm font-semibold text-[#4c1d95] shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d9ccf7] bg-white/80 px-4 py-1.5 text-sm font-semibold text-[#4c1d95] dark:border-white/15 dark:bg-white/10 dark:text-[#c4b5fd] shadow-sm"
             >
               <Sparkles className="h-4 w-4 text-[#7c3aed]" aria-hidden />
               {t(UI.heroBadge)}
@@ -438,7 +496,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                 <MaskedWords text={t(UI.heroTitle)} violetIndex={ar ? 1 : 4} />
               </span>
             </h1>
-            <p data-v3-hero-sub className="mt-6 max-w-xl text-lg leading-relaxed text-[#554e6b]">
+            <p data-v3-hero-sub className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               {t(UI.heroSub)}
             </p>
             <div data-v3-hero-cta className="mt-8 flex flex-wrap items-center gap-3">
@@ -453,7 +511,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
               </a>
               <a
                 href="#/services"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d9ccf7] bg-white px-7 font-semibold text-[#17102e] shadow-sm transition hover:border-[#7c3aed]"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d9ccf7] bg-white px-7 font-semibold text-[#17102e] shadow-sm transition hover:border-[#7c3aed] dark:border-white/15 dark:bg-surface dark:text-foreground"
               >
                 {t(UI.heroCta2)}
                 <ArrowUpRight className="flip h-4 w-4 text-[#7c3aed]" aria-hidden />
@@ -470,7 +528,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                     height={44}
                     loading="lazy"
                     decoding="async"
-                    className="h-11 w-11 rounded-full border-2 border-white object-cover shadow"
+                    className="h-11 w-11 rounded-full border-2 border-white object-cover dark:border-background shadow"
                   />
                 ))}
               </span>
@@ -485,12 +543,13 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           </div>
 
           {/* ---- Right: stacked overlapping floating cards ---- */}
-          <div className="v3-hero-stage relative mx-auto h-[650px] w-full max-w-[620px] sm:h-[680px] lg:h-[700px]">
+          <div className="v3-hero-stage relative mx-auto h-[760px] w-full max-w-[620px] sm:h-[790px] lg:h-[810px]">
             {/* Big violet card 01: Website Development & SEO + animated chart */}
             <div data-v3-parallax data-depth="10" className="v3-tilt-wrap pointer-events-none absolute start-0 top-0 z-10 w-[82%] sm:w-[78%]">
               <div className="v3-float pointer-events-none">
                 <article
                   data-v3-hero-card
+                  data-v3-base-rot="-1.5"
                   data-v3-tilt
                   className="v3-tilt pointer-events-auto group relative rounded-[1.75rem] bg-gradient-to-br from-[#4c1d95] via-[#6d28d9] to-[#7c3aed] p-6 text-white shadow-2xl shadow-[#6d28d9]/40 sm:p-7"
                 >
@@ -553,25 +612,26 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             </div>
 
             {/* White card 02 overlapping bottom-end: Social Media Marketing */}
-            <div data-v3-parallax data-depth="22" className="v3-tilt-wrap pointer-events-none absolute bottom-28 end-0 z-20 w-[78%] sm:bottom-32 sm:w-[66%]">
+            <div data-v3-parallax data-depth="22" className="v3-tilt-wrap pointer-events-none absolute bottom-44 end-0 z-20 w-[78%] sm:bottom-48 sm:w-[66%]">
               <div className="v3-float pointer-events-none" style={{ animationDelay: "0.8s" }}>
                 <article
                   data-v3-hero-card
+                  data-v3-base-rot="1.5"
                   data-v3-tilt
-                  className="v3-tilt pointer-events-auto group relative rounded-[1.75rem] border border-[#e6defa] bg-white p-5 shadow-2xl shadow-[#6d28d9]/20 sm:p-6"
+                  className="v3-tilt pointer-events-auto group relative rounded-[1.75rem] border border-[#e6defa] bg-white p-5 text-[#17102e] shadow-2xl shadow-[#6d28d9]/20 sm:p-6 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
                 >
                   <span aria-hidden className="v3-spot" />
                   <div className="v3-depth-2 relative flex items-start justify-between gap-3">
                     <span className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#ede9fe] text-[#6d28d9]">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#ede9fe] text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
                         <MessagesSquare className="h-5 w-5" aria-hidden />
                       </span>
                       <span>
                         <span className="block font-display font-bold leading-tight">{t(SERVICES[4].title)}</span>
-                        <span className="mt-0.5 block text-sm text-[#554e6b]">{t(SERVICES[4].headline)}</span>
+                        <span className="mt-0.5 block text-sm text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[4].headline)}</span>
                       </span>
                     </span>
-                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#ede9fe] px-3 py-1 font-display text-sm font-extrabold text-[#6d28d9]">
+                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#ede9fe] px-3 py-1 font-display text-sm font-extrabold text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
                       02
                       <ArrowUpRight className="flip h-3.5 w-3.5" aria-hidden />
                     </span>
@@ -607,7 +667,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                   </div>
                   <div className="v3-depth-3 relative mt-4 flex flex-wrap gap-2">
                     {SERVICES[4].items[lang].slice(0, 3).map((item) => (
-                      <span key={item} className="rounded-full bg-[#ede9fe] px-3 py-1 text-xs font-medium text-[#4c1d95]">
+                      <span key={item} className="rounded-full bg-[#ede9fe] px-3 py-1 text-xs font-medium text-[#4c1d95] dark:bg-white/10 dark:text-[#c4b5fd]">
                         {item}
                       </span>
                     ))}
@@ -616,26 +676,59 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
               </div>
             </div>
 
-            {/* Small card 03 bottom-start: Paid Advertising */}
-            <div data-v3-parallax data-depth="16" className="v3-tilt-wrap pointer-events-none absolute bottom-0 start-0 z-10 w-[68%] sm:w-[52%]">
+            {/* Card 03 bottom-start: Multimedia = photography / videography */}
+            <div data-v3-parallax data-depth="16" className="v3-tilt-wrap pointer-events-none absolute bottom-0 start-0 z-20 w-[72%] sm:w-[56%]">
               <div className="v3-float pointer-events-none" style={{ animationDelay: "1.6s" }}>
                 <article
                   data-v3-hero-card
+                  data-v3-base-rot="-2"
                   data-v3-tilt
-                  className="v3-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-5 shadow-xl shadow-[#6d28d9]/15"
+                  className="v3-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-5 text-[#17102e] shadow-xl shadow-[#6d28d9]/15 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
                 >
                   <span aria-hidden className="v3-spot" />
                   <div className="v3-depth-2 relative flex items-center gap-3">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-[#6d28d9] shadow-sm">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-[#6d28d9] shadow-sm dark:bg-white/10 dark:text-[#c4b5fd]">
+                      <Camera className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-display font-bold leading-tight">{t(SERVICES[2].title)}</span>
+                      <span className="mt-0.5 block text-sm text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[2].headline)}</span>
+                    </span>
+                    <span className="ms-auto shrink-0 rounded-full bg-white px-2.5 py-1 font-display text-xs font-extrabold text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
+                      03
+                    </span>
+                  </div>
+                  <div className="v3-depth-1 relative mt-4 flex items-center gap-3">
+                    <img src={IMG_MULTIMEDIA} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-16 w-24 shrink-0 rounded-2xl object-cover" />
+                    <span className="flex flex-wrap gap-2">
+                      {SERVICES[2].items[lang].slice(0, 2).map((item) => (
+                        <span key={item} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#4c1d95] dark:bg-white/10 dark:text-[#c4b5fd]">{item}</span>
+                      ))}
+                    </span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            {/* Small card 04 bottom-end: Paid Advertising stays in hero */}
+            <div data-v3-parallax data-depth="26" className="v3-tilt-wrap pointer-events-none absolute bottom-0 end-0 z-10 w-[52%] sm:w-[40%]">
+              <div className="v3-float pointer-events-none" style={{ animationDelay: "2.2s" }}>
+                <article
+                  data-v3-hero-card
+                  data-v3-base-rot="2"
+                  data-v3-tilt
+                  className="v3-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-white p-4 text-[#17102e] shadow-xl shadow-[#6d28d9]/15 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
+                >
+                  <span aria-hidden className="v3-spot" />
+                  <div className="v3-depth-2 relative flex items-center gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#ede9fe] text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
                       <Target className="h-5 w-5" aria-hidden />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-display font-bold leading-tight">{t(SERVICES[5].title)}</span>
-                      <span className="mt-0.5 block text-sm text-[#554e6b]">{t(SERVICES[5].headline)}</span>
+                      <span className="block font-display text-sm font-bold leading-tight">{t(SERVICES[5].title)}</span>
+                      <span className="mt-0.5 block text-xs text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[5].headline)}</span>
                     </span>
-                    <span className="ms-auto shrink-0 rounded-full bg-white px-2.5 py-1 font-display text-xs font-extrabold text-[#6d28d9]">
-                      03
-                    </span>
+                    <span className="ms-auto shrink-0 rounded-full bg-[#ede9fe] px-2.5 py-1 font-display text-xs font-extrabold text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">04</span>
                   </div>
                 </article>
               </div>
@@ -843,8 +936,8 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
-        <div className="v3-mq" dir="ltr">
-          <div className="v3-mq-track v3-tm-track">
+        <div data-v3-tm-viewport className="v3-mq v3-tm-viewport" dir="ltr">
+          <div data-v3-tm-track className="v3-mq-track v3-tm-track">
             {[0, 1].map((half) => (
               <div key={half} className="flex gap-5 pe-5 ps-5 sm:pe-8 sm:ps-8" aria-hidden={half === 1}>
                 {TESTIMONIALS.map((tm) => (

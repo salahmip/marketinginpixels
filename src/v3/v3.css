@@ -3,7 +3,7 @@
 
 /* Whole-word mask: wrapper clips, inner word translates. Words never split,
    so Arabic joining stays intact; spacing comes from margin-inline-end only. */
-.v3-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.1em;margin-top:-.1em;padding-bottom:.14em;margin-bottom:-.14em;margin-inline-end:.28em}
+.v3-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.1em;margin-top:-.1em;padding-bottom:.14em;margin-bottom:-.14em;margin-inline-end:.32em}
 .v3-mask:last-child{margin-inline-end:0}
 .v3-word{display:inline-block;will-change:transform}
 
@@ -18,18 +18,24 @@
 .v3-mq{overflow:hidden}
 .v3-mq-track{display:flex;width:max-content;animation:v3-mq 26s linear infinite;animation-play-state:running;will-change:transform}
 @keyframes v3-mq{to{transform:translateX(-50%)}}
-.v3-tm-track{animation-duration:55s}
+.v3-tm-track{animation:none}
+.v3-tm-viewport{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.v3-tm-viewport.v3-dragging{cursor:grabbing}
+.v3-tm-viewport img{-webkit-user-drag:none}
 
 /* Hero rotating backgrounds: crossfade + slow zoom, pure CSS.
    5 slides x 5s = 25s loop, runs before GSAP loads. */
 .v3-slide{opacity:0;animation:v3-slide 25s linear infinite;will-change:opacity,transform}
 @keyframes v3-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 
-/* Stats lavender band: solid lavender in both themes, dark readable text,
-   centered, no dividing/splitting lines anywhere. */
+/* Stats band: lavender in light, dark violet surface in dark (not a bright
+   light slab), readable violet numbers, no splitting lines. */
 .v3-stats{background:#e9e2fb;color:#2a1454}
 .v3-stats .v3-stat-num{color:#6d28d9}
 .v3-stats .v3-stat-label{color:#554e6b}
+[data-theme=dark] .v3-stats{background:#171126;color:#f6f4fb}
+[data-theme=dark] .v3-stats .v3-stat-num{color:#a78bfa}
+[data-theme=dark] .v3-stats .v3-stat-label{color:#b3aac6}
 
 /* ---- Services: normal responsive grid at every width.
    Reveal is transform-only stagger (data-reveal-group); cards are
@@ -89,3 +95,7 @@
 [data-v3-tilt]{touch-action:pan-y}
 /* Smoother reveals: compositor hint, cleared transforms after play */
 [data-reveal],[data-reveal-group]>*{will-change:transform}
+
+/* Hero background: lavender wash light, deep violet dark (no white/grey glow) */
+.v3-hero{background:linear-gradient(160deg,#f3efff 0%,#fbfaff 55%,#efe9fd 100%)}
+[data-theme=dark] .v3-hero{background:linear-gradient(160deg,#150b2e 0%,#08070c 55%,#100826 100%)}
