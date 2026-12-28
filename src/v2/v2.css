@@ -36,3 +36,8 @@
 
 /* Magnetic CTA wrapper keeps layout stable while the button translates */
 .v2-magnetic{display:inline-block}
+
+/* Hero background revolution: full-picture slides crossfade + slow zoom.
+   Pure CSS so it runs even before GSAP loads; 5 slides x 5s = 25s loop. */
+.v2-slide{opacity:0;animation:v2-slide 25s linear infinite;will-change:opacity,transform}
+@keyframes v2-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}

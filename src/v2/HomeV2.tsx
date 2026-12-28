@@ -100,7 +100,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
 
       mm.add(
         {
-          motion: "(prefers-reduced-motion: no-preference)",
+          motion: "(min-width: 0px)",
           desktop: "(min-width: 1024px) and (pointer: fine)",
         },
         (context) => {
@@ -126,14 +126,9 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               "-=0.35",
             )
             .from(
-              "[data-v2-hero-img]",
-              { clipPath: "inset(100% 0% 0% 0%)", duration: 1, ease: "power4.inOut" },
-              0.15,
-            )
-            .from(
-              "[data-v2-hero-img] img",
-              { scale: 1.18, duration: 1.2, ease: "power3.out" },
-              0.15,
+              "[data-v2-hero]",
+              { opacity: 0.4, duration: 0.8, ease: "power2.out" },
+              0,
             )
             .from(
               "[data-v2-float]",
@@ -311,31 +306,32 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO ================= */}
       <section
         data-v2-hero
-        className="relative overflow-hidden px-5 pb-16 pt-32 sm:pt-36 lg:min-h-svh lg:pb-24"
+        className="relative flex min-h-svh items-center overflow-hidden px-5 pb-20 pt-32 text-white sm:pt-36"
       >
-        <div aria-hidden className="v2-pixels absolute inset-0 opacity-40" />
-        <div aria-hidden className="v2-fade absolute inset-0" />
-        <div
-          aria-hidden
-          data-v2-depth="18"
-          className="v2-glow absolute -top-32 end-[-10%] h-[34rem] w-[34rem] rounded-full"
-        />
-        <div
-          aria-hidden
-          data-v2-depth="-12"
-          className="absolute bottom-10 start-[4%] hidden h-24 w-24 border border-brand/40 lg:block"
-        />
-        <div
-          aria-hidden
-          data-v2-depth="26"
-          className="absolute start-[46%] top-28 hidden h-4 w-4 bg-brand lg:block"
-        />
+        <div aria-hidden className="absolute inset-0">
+          {[IMG_STUDIO, IMG_SOCIAL, IMG_BRANDING, IMG_WEBSITE, IMG_ADS].map((src, i) => (
+            <img
+              key={src}
+              src={src}
+              alt=""
+              width={1920}
+              height={1200}
+              fetchPriority={i === 0 ? "high" : undefined}
+              loading={i === 0 ? undefined : "lazy"}
+              decoding="async"
+              className="v2-slide absolute inset-0 h-full w-full object-cover"
+              style={{ animationDelay: `${i * 5}s` }}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#160a2e]/80 via-[#2a1060]/65 to-[#160a2e]/90" />
+          <div className="v2-pixels absolute inset-0 opacity-25" />
+        </div>
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative mx-auto w-full max-w-6xl">
           <div>
             <p
               data-v2-badge
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
             >
               <span aria-hidden className="h-2 w-2 animate-pulse bg-brand" />
               {t(UI.heroBadge)}
@@ -353,7 +349,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             </h1>
             <p
               data-v2-hero-sub
-              className="mt-6 max-w-xl text-lg text-muted-foreground"
+              className="mt-6 max-w-2xl text-lg text-white/85"
             >
               {t(UI.heroSub)}
             </p>
@@ -371,7 +367,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               </span>
               <a
                 href="#/services"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background/70 px-7 font-semibold transition hover:border-brand"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 font-semibold text-white transition hover:border-white"
               >
                 {t(UI.heroCta2)}
                 <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
@@ -380,7 +376,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
                 href={BROCHURE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-accent"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/85 transition hover:text-white"
               >
                 <Download className="h-4 w-4" aria-hidden />
                 {t(UI.brochure)}
@@ -388,42 +384,20 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             </div>
           </div>
 
-          <div className="relative">
-            <div
-              data-v2-hero-img
-              className="relative overflow-hidden rounded-[2rem] border border-border"
-            >
-              <img
-                src={IMG_STUDIO}
-                alt={ar ? "استوديو Marketing in Pixels" : "Marketing in Pixels studio"}
-                width={1280}
-                height={960}
-                fetchPriority="high"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-            <div
-              data-v2-float
-              data-v2-depth="14"
-              className="absolute -bottom-6 start-6 rounded-3xl border border-border bg-surface px-5 py-4 shadow-xl shadow-black/20"
-            >
-              <p className="font-display text-2xl font-extrabold text-accent">
-                {STATS[3].value}
-                {STATS[3].suffix}
-              </p>
-              <p className="text-sm text-muted-foreground">{t(STATS[3].label)}</p>
-            </div>
-            <div
-              data-v2-float
-              data-v2-depth="-18"
-              className="absolute -top-5 end-6 hidden rounded-3xl border border-border bg-surface px-5 py-4 shadow-xl shadow-black/20 sm:block"
-            >
-              <p className="font-display text-2xl font-extrabold text-accent">
-                {STATS[0].value}
-                {STATS[0].suffix}
-              </p>
-              <p className="text-sm text-muted-foreground">{t(STATS[0].label)}</p>
-            </div>
+          <div className="mt-12 flex flex-wrap gap-4">
+            {[STATS[0], STATS[3]].map((st) => (
+              <div
+                key={st.label.en}
+                data-v2-float
+                className="rounded-3xl border border-white/25 bg-[#160a2e]/55 px-5 py-4"
+              >
+                <p className="font-display text-2xl font-extrabold text-[#c4b5fd]">
+                  {st.value}
+                  {st.suffix}
+                </p>
+                <p className="text-sm text-white/80">{t(st.label)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -744,7 +718,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               </span>
               <a
                 href="#/contact"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background/70 px-7 font-semibold transition hover:border-brand"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 font-semibold text-white transition hover:border-white"
               >
                 {t(UI.nav.contact)}
                 <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
