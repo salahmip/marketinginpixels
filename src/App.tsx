@@ -1441,7 +1441,7 @@ export default function App() {
   const isActive = (r: string) => (r === "" ? route === "" : route === r || route.startsWith(`${r}/`))
 
   let page: ReactNode
-  if (route === "v2") page = (<Suspense fallback={null}><HomeV2 lang={lang} t={t} /></Suspense>)
+  if (route === "v2") page = (<Suspense fallback={<div className="grid min-h-svh place-items-center" role="status" aria-label="Loading"><img src={LOGO_FULL} alt="Marketing in Pixels" width={220} height={80} className="w-52 animate-pulse object-contain" /></div>}><HomeV2 lang={lang} t={t} /></Suspense>)
   else if (route === "" ) page = <HomePage lang={lang} t={t} />
   else if (route === "about") page = <AboutPage lang={lang} t={t} />
   else if (route === "services") page = <ServicesPage lang={lang} t={t} />
