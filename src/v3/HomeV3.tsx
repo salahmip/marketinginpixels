@@ -177,7 +177,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
     const el = root.current
     if (!el) return
     // Reduced motion: leave everything in its natural, fully visible state.
-    // (CSS also stops marquees/hero rotation and un-pins the services track.)
+    // (CSS also stops marquees/hero rotation.)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const ctx = gsap.context(() => {
@@ -246,89 +246,36 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         })
       })
 
-      const mm = gsap.matchMedia()
-
-      /* ---------- Desktop >=768px: pinned horizontal services +
-         pinned process. Track wrapper is dir=ltr, so x goes negative
-         identically in EN and AR; each card restores its own direction. */
-      mm.add("(min-width: 768px)", () => {
-        const track = el.querySelector<HTMLElement>("[data-v3-htrack]")
-        const hSection = el.querySelector<HTMLElement>("[data-v3-hsection]")
-        if (track && hSection) {
-          const viewport = hSection.querySelector<HTMLElement>(".v3-hviewport")
-          const distance = () =>
-            Math.max(0, track.scrollWidth - (viewport?.clientWidth || document.documentElement.clientWidth))
-          gsap.to(track, {
-            x: () => -distance(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: hSection,
-              start: "top top",
-              end: () => `+=${distance()}`,
-              pin: true,
-              pinSpacing: true,
-              pinType: "fixed",
-              scrub: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              refreshPriority: 2,
-            },
-          })
-          gsap.to("[data-v3-hprogress]", {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: hSection,
-              start: "top top",
-              end: () => `+=${distance()}`,
-              scrub: true,
-              invalidateOnRefresh: true,
-              refreshPriority: 2,
-            },
-          })
-        }
-
-        const steps = gsap.utils.toArray<HTMLElement>("[data-v3-step]")
-        gsap.set(steps, { opacity: 0.4 })
-        gsap.to("[data-v3-progress]", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-v3-process]",
-            start: "top top",
-            end: "+=1000",
-            pin: true,
-            pinSpacing: true,
-            pinType: "fixed",
-            scrub: true,
-            anticipatePin: 1,
-            refreshPriority: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => activateSteps(steps, self.progress),
-            onLeave: () => activateSteps(steps, 1),
-            onLeaveBack: () => activateSteps(steps, 0),
-          },
-        })
+      /* ---------- Services progress + process line scrub ----------
+         Services are a normal responsive grid and the process section
+         stays in normal flow. Both progress lines scrub scaleX only;
+         content is visible by default. */
+      gsap.to("[data-v3-hprogress]", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "[data-v3-services]",
+          start: "top 80%",
+          end: "bottom 60%",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
       })
-
-      /* ---------- Mobile <768px: no pins at all. Services are a plain
-         vertical grid (CSS); process progress/activation scrubs in place. */
-      mm.add("(max-width: 767.98px)", () => {
-        const steps = gsap.utils.toArray<HTMLElement>("[data-v3-step]")
-        gsap.set(steps, { opacity: 0.4 })
-        gsap.to("[data-v3-progress]", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-v3-process]",
-            start: "top 80%",
-            end: "bottom 55%",
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => activateSteps(steps, self.progress),
-            onLeave: () => activateSteps(steps, 1),
-          },
-        })
+      const steps = gsap.utils.toArray<HTMLElement>("[data-v3-step]")
+      gsap.set(steps, { opacity: 0.4 })
+      gsap.to("[data-v3-progress]", {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "[data-v3-process]",
+          start: "top 80%",
+          end: "bottom 55%",
+          scrub: 0.5,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => activateSteps(steps, self.progress),
+          onLeave: () => activateSteps(steps, 1),
+          onLeaveBack: () => activateSteps(steps, 0),
+        },
       })
 
       function activateSteps(steps: HTMLElement[], progress: number) {
@@ -360,8 +307,8 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       el.querySelectorAll<HTMLElement>("[data-v3-count]").forEach((node) => {
         if (node.getBoundingClientRect().bottom < 0) node.textContent = node.dataset.v3Count || node.textContent
       })
-      // Services fail-safe: cards/head always visible, pin recalculated.
-      el.querySelectorAll<HTMLElement>("[data-v3-hsection] [data-reveal], [data-v3-htrack] > *").forEach((node) => {
+      // Services fail-safe: cards/head always visible.
+      el.querySelectorAll<HTMLElement>("[data-v3-services] [data-reveal], [data-v3-htrack] > *").forEach((node) => {
         gsap.set(node, { clearProps: "opacity,visibility" })
         node.style.opacity = "1"
         node.style.visibility = "visible"
@@ -380,7 +327,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       cancelAnimationFrame(raf)
       window.removeEventListener("load", onLoad)
       window.clearTimeout(safety)
-      ctx.revert() // kills ScrollTriggers, matchMedia pins and inline styles
+      ctx.revert() // kills ScrollTriggers and inline styles
     }
   }, [lang, ar])
 
@@ -493,8 +440,8 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         </dl>
       </section>
 
-      {/* ================= SERVICES: horizontal scroll (desktop) / grid (mobile) ================= */}
-      <section data-v3-hsection className="v3-hsection overflow-hidden py-14 sm:py-20">
+      {/* ================= SERVICES: responsive grid, transform stagger reveal ================= */}
+      <section data-v3-services className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
@@ -503,14 +450,12 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
               <MoveRight className="flip h-4 w-4 text-accent" />
             </p>
           </div>
-          <div aria-hidden className="relative mb-8 hidden h-1 rounded-full bg-border md:block">
+          <div aria-hidden className="relative mb-8 h-1 rounded-full bg-border">
             <div data-v3-hprogress className="v3-hprogress absolute inset-0 rounded-full bg-brand" />
           </div>
         </div>
-        {/* dir=ltr wrapper: track always translates negative-x, EN and AR alike.
-            Each card restores the page direction for its own text. */}
-        <div dir="ltr" className="v3-hviewport">
-          <div data-v3-htrack className="v3-htrack">
+        <div>
+          <div data-v3-htrack data-reveal-group className="v3-htrack">
             {SERVICES.map((s, i) => {
               const Icon = SERVICE_ICONS[s.icon]
               return (
@@ -518,7 +463,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                   key={s.slug}
                   href={`#/services/${s.slug}`}
                   dir={ar ? "rtl" : "ltr"}
-                  className="v3-card v3-hcard group flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
+                  className="v3-card group flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
                 >
                   <div className="relative overflow-hidden">
                     <img
@@ -528,7 +473,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                       height={800}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[16/10] w-full object-cover md:aspect-auto"
+                      className="aspect-[16/10] w-full object-cover"
                     />
                     <span className="absolute start-4 top-4 rounded-full bg-background/85 px-3 py-1 font-display text-sm font-extrabold text-accent">
                       {String(i + 1).padStart(2, "0")}
@@ -706,8 +651,8 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </section>
 
-      {/* ================= PROCESS (pinned on desktop, steps activate on scroll) ================= */}
-      <section data-v3-process className="flex flex-col justify-center px-5 py-14 sm:py-20 md:min-h-svh">
+      {/* ================= PROCESS (normal flow, steps activate on scroll) ================= */}
+      <section data-v3-process className="px-5 py-14 sm:py-20">
         <div className="mx-auto w-full max-w-6xl">
           <SectionHead title={t(UI.processTitle)} />
           <div aria-hidden className="relative mb-10 h-1 rounded-full bg-border">

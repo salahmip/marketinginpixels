@@ -242,10 +242,10 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         /* ---------- Hero entrance (words whole, Arabic-safe) ---------- */
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
-        tl.from("[data-v5-badge]", { y: 16, opacity: 0, duration: 0.5 })
+        tl.from("[data-v5-badge]", { y: 16, duration: 0.5, clearProps: "transform" })
           .from("[data-v5-word]", { yPercent: 115, duration: 0.85, stagger: 0.07 }, "-=0.25")
-          .from("[data-v5-hero-sub]", { y: 24, opacity: 0, duration: 0.6 }, "-=0.45")
-          .from("[data-v5-hero-cta] > *", { y: 20, opacity: 0, duration: 0.5, stagger: 0.09 }, "-=0.35")
+          .from("[data-v5-hero-sub]", { y: 24, duration: 0.6, clearProps: "transform" }, "-=0.45")
+          .from("[data-v5-hero-cta] > *", { y: 20, duration: 0.5, stagger: 0.09, clearProps: "transform" }, "-=0.35")
 
         /* ---------- Pinned hero scrub: ~60vh extra, then release ----------
            pinSpacing:true keeps flow (no overlap, no trap); end is modest.
@@ -445,7 +445,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO ================= */}
       <section
         data-v5-hero
-        className="relative flex min-h-svh items-center overflow-hidden px-5 pb-14 pt-28 text-white sm:pt-32"
+        className="relative flex min-h-[92svh] items-center overflow-hidden px-5 pb-10 pt-24 text-white sm:pt-28"
       >
         <div aria-hidden data-v5-hero-bg className="absolute inset-0">
           {[IMG_STUDIO, IMG_SOCIAL, IMG_BRANDING, IMG_WEBSITE, IMG_ADS].map((src, i) => (
@@ -488,11 +488,11 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
             </h1>
             <p
               data-v5-hero-sub
-              className="mt-5 max-w-2xl text-lg text-white/85"
+              className="mt-4 max-w-2xl text-lg text-white/85"
             >
               {t(UI.heroSub)}
             </p>
-            <div data-v5-hero-cta className="mt-7 flex flex-wrap items-center gap-3">
+            <div data-v5-hero-cta className="mt-6 flex flex-wrap items-center gap-3">
               <span>
                 <a
                   href={waLink(t(UI.waHero))}

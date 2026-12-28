@@ -37,7 +37,7 @@
 
 /* Hero background revolution: full-picture slides crossfade + slow zoom.
    Pure CSS so it runs even before GSAP loads; 5 slides x 5s = 25s loop. */
-.v5-slide{opacity:0;animation:v5-slide 25s linear infinite;will-change:opacity,transform}
+.v5-slide{opacity:1;animation:v5-slide 25s linear infinite;will-change:opacity,transform}
 @keyframes v5-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 
 [data-v5-hero] h1,[data-v5-hero] p{text-shadow:0 2px 24px rgba(10,4,28,.65)}

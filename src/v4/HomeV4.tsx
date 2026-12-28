@@ -250,12 +250,12 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           /* ---------- Hero entrance (kept under ~1.1s) ---------- */
           gsap
             .timeline({ defaults: { ease: "power3.out" } })
-            .from("[data-v4-badge]", { y: 16, opacity: 0, duration: 0.45 })
+            .from("[data-v4-badge]", { y: 16, duration: 0.45, clearProps: "transform" })
             .from("[data-v4-word]", { yPercent: 115, duration: 0.7, stagger: 0.06 }, "-=0.2")
-            .from("[data-v4-hero-sub]", { y: 24, opacity: 0, duration: 0.55 }, "-=0.4")
-            .from("[data-v4-hero-cta] > *", { y: 20, opacity: 0, duration: 0.45, stagger: 0.08 }, "-=0.3")
-            .from("[data-v4-panel]", { opacity: 0, duration: 0.7, ease: "power2.out" }, 0)
-            .from("[data-v4-chip]", { y: 24, opacity: 0, duration: 0.5 }, "-=0.35")
+            .from("[data-v4-hero-sub]", { y: 24, duration: 0.55, clearProps: "transform" }, "-=0.4")
+            .from("[data-v4-hero-cta] > *", { y: 20, duration: 0.45, stagger: 0.08, clearProps: "transform" }, "-=0.3")
+            .from("[data-v4-panel]", { x: 48, duration: 0.7, ease: "power2.out", clearProps: "transform" }, 0)
+            .from("[data-v4-chip]", { y: 24, duration: 0.5, clearProps: "transform" }, "-=0.35")
 
           /* ---------- Hero panel: rotating slides, clip-path wipe ----------
              Each next slide wipes over the current one from the text side.
@@ -489,8 +489,8 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           Text side follows the site theme (dark text on light, white on dark);
           the image panel keeps white text on a dark overlay. In RTL the grid
           flips, so text stays on the start side and the panel on the end side. */}
-      <section data-v4-hero className="relative grid overflow-hidden lg:min-h-svh lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="relative flex items-center justify-end px-5 pb-10 pt-28 sm:pt-32 lg:py-28 lg:pe-14">
+      <section data-v4-hero className="relative grid overflow-hidden lg:min-h-[92svh] lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative flex items-center justify-end px-5 pb-8 pt-24 sm:pt-28 lg:py-20 lg:pe-14">
           <div aria-hidden data-v4-depth="8" className="v4-pixels absolute -inset-4 opacity-20" />
           <div className="relative w-full max-w-[38rem]">
             <p
@@ -511,10 +511,10 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
                 />
               </span>
             </h1>
-            <p data-v4-hero-sub className="mt-5 max-w-2xl text-lg text-muted-foreground">
+            <p data-v4-hero-sub className="mt-4 max-w-2xl text-lg text-muted-foreground">
               {t(UI.heroSub)}
             </p>
-            <div data-v4-hero-cta className="mt-7 flex flex-wrap items-center gap-3">
+            <div data-v4-hero-cta className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={waLink(t(UI.waHero))}
                 target="_blank"
@@ -544,7 +544,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           </div>
         </div>
 
-        <div data-v4-panel className="relative min-h-[36svh] overflow-hidden lg:min-h-full">
+        <div data-v4-panel className="relative min-h-[28svh] overflow-hidden lg:min-h-full">
           <div data-v4-stack data-v4-depth="12" className="absolute inset-0 will-change-transform">
             {HERO_SLIDES.map((src, i) => (
               <img
