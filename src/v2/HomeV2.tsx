@@ -15,12 +15,13 @@ import {
   PROCESS,
   SERVICES,
   STATS,
+  TESTIMONIALS,
   UI,
   VALUES,
   waLink,
   type Lang,
 } from "../data/content"
-import { LOGO_PORTFOLIO } from "../data/images"
+import { CLIENT_LOGOS, LOGO_PORTFOLIO } from "../data/images"
 import {
   IMG_ADS,
   IMG_BRANDING,
@@ -143,7 +144,8 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               opacity: 0,
               duration: 0.8,
               ease: "power3.out",
-              scrollTrigger: { trigger: node, start: "top 86%", once: true },
+              immediateRender: false,
+              scrollTrigger: { trigger: node, start: "top 92%", once: true },
             })
           })
           gsap.utils.toArray<HTMLElement>("[data-v2-group]").forEach((group) => {
@@ -153,7 +155,8 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               duration: 0.75,
               stagger: 0.09,
               ease: "power3.out",
-              scrollTrigger: { trigger: group, start: "top 85%", once: true },
+              immediateRender: false,
+              scrollTrigger: { trigger: group, start: "top 92%", once: true },
             })
           })
 
@@ -323,7 +326,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               style={{ animationDelay: `${i * 5}s` }}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#160a2e]/80 via-[#2a1060]/65 to-[#160a2e]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0d051f]/90 via-[#1c0a42]/82 to-[#0d051f]/94" />
           <div className="v2-pixels absolute inset-0 opacity-25" />
         </div>
 
@@ -343,7 +346,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               <span aria-hidden>
                 <MaskedWords
                   text={t(UI.heroTitle)}
-                  gradFrom={ar ? 1 : 4}
+                  gradFrom={undefined}
                 />
               </span>
             </h1>
@@ -480,7 +483,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= ABOUT / VALUES ================= */}
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div data-v2-clip className="overflow-hidden rounded-[2rem] border border-border bg-surface p-8">
+          <div data-v2-reveal>
             <img
               src="/marketinginpixels/images/venn.webp"
               alt=""
@@ -594,6 +597,37 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
           {ar ? "شاهد أعمالنا" : "See our work"}
           <ArrowUpRight className="flip h-4 w-4" aria-hidden />
         </a>
+      </section>
+
+      {/* ================= CLIENTELE (same as V1 home) ================= */}
+      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+        <p data-v2-reveal className="mb-8 text-center text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          {t(UI.clienteleTitle)}
+        </p>
+        <ul data-v2-group className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {CLIENT_LOGOS.map((logo) => (
+            <li key={logo.name} className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5">
+              <img src={logo.src} alt={`${logo.name} logo`} loading="lazy" decoding="async" className="h-14 w-full object-contain" />
+              <span className="text-center text-xs font-medium text-[#5b5470]">{logo.name}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ================= TESTIMONIALS (same as V1 home) ================= */}
+      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
+        <SectionHead title={t(UI.testimonialsTitle)} />
+        <div data-v2-group className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {TESTIMONIALS.map((tm) => (
+            <figure key={tm.name} className="rounded-[1.75rem] border border-border bg-surface p-7">
+              <blockquote className="leading-relaxed text-muted-foreground">{t(tm.quote)}</blockquote>
+              <figcaption className="mt-5">
+                <p className="font-display font-bold">{tm.name}</p>
+                <p className="text-sm text-muted-foreground">{tm.role}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* ================= PROCESS ================= */}

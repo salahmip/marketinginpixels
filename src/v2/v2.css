@@ -3,7 +3,7 @@
 
 /* Word-mask reveal: wrapper clips, inner word translates. Words stay whole,
    so Arabic letter joining is never broken. */
-.v2-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.v2-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em;padding-inline-end:.3em}
 .v2-word{display:inline-block;will-change:transform}
 
 /* Pixel grid backdrop (brand motif), faded with a gradient mask overlay div */
@@ -41,3 +41,5 @@
    Pure CSS so it runs even before GSAP loads; 5 slides x 5s = 25s loop. */
 .v2-slide{opacity:0;animation:v2-slide 25s linear infinite;will-change:opacity,transform}
 @keyframes v2-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+
+[data-v2-hero] h1,[data-v2-hero] p{text-shadow:0 2px 24px rgba(10,4,28,.65)}
