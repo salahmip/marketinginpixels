@@ -79,8 +79,6 @@ type T = (v: Record<Lang, string>) => string
 // V2 experimental homepage: lazy chunk so GSAP/V2 code stays out of the V1 bundle.
 const HomeV2 = lazy(() => import("./v2/HomeV2"))
 const HomeV3 = lazy(() => import("./v3/HomeV3"))
-const HomeV4 = lazy(() => import("./v4/HomeV4"))
-const HomeV5 = lazy(() => import("./v5/HomeV5"))
 
 function useReveal(dep: unknown) {
   useEffect(() => {
@@ -1447,8 +1445,6 @@ export default function App() {
   const variantFallback = (<div className="grid min-h-svh place-items-center" role="status" aria-label="Loading"><img src={LOGO_FULL} alt="Marketing in Pixels" width={220} height={80} className="w-52 animate-pulse object-contain" /></div>)
   if (route === "v2") page = (<Suspense fallback={variantFallback}><HomeV2 lang={lang} t={t} /></Suspense>)
   else if (route === "v3") page = (<Suspense fallback={variantFallback}><HomeV3 lang={lang} t={t} /></Suspense>)
-  else if (route === "v4") page = (<Suspense fallback={variantFallback}><HomeV4 lang={lang} t={t} /></Suspense>)
-  else if (route === "v5") page = (<Suspense fallback={variantFallback}><HomeV5 lang={lang} t={t} /></Suspense>)
   else if (route === "" ) page = <HomePage lang={lang} t={t} />
   else if (route === "about") page = <AboutPage lang={lang} t={t} />
   else if (route === "services") page = <ServicesPage lang={lang} t={t} />
