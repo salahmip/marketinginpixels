@@ -922,10 +922,14 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           {CLIENT_LOGOS.map((logo) => (
             <li
               key={logo.name}
-              className="v3-logo flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5"
+              className="v3-logo flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5 dark:bg-surface"
             >
-              <img src={logo.src} alt={`${logo.name} logo`} loading="lazy" decoding="async" className="h-14 w-full object-contain" />
-              <span className="text-center text-xs font-medium text-[#5b5470]">{logo.name}</span>
+              {/* Logos are drawn for white: in dark mode keep only a small
+                  white plate behind the logo, not a whole white tile. */}
+              <span className="flex w-full items-center justify-center rounded-2xl dark:h-16 dark:bg-white dark:px-3">
+                <img src={logo.src} alt={`${logo.name} logo`} loading="lazy" decoding="async" className="h-14 w-full object-contain" />
+              </span>
+              <span className="text-center text-xs font-medium text-[#5b5470] dark:text-muted-foreground">{logo.name}</span>
             </li>
           ))}
         </ul>
