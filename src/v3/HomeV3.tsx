@@ -652,7 +652,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                   data-v3-hero-card
                   data-v3-base-rot="-2"
                   data-v3-tilt
-                  className="v3-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-5 text-[#17102e] shadow-xl shadow-[#6d28d9]/15 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
+                  className="v3-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-4 text-[#17102e] shadow-xl shadow-[#6d28d9]/15 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
                 >
                   <span aria-hidden className="v3-spot" />
                   <div className="v3-depth-2 relative flex items-center gap-3">
@@ -664,11 +664,11 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                       <span className="mt-0.5 block text-sm text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[2].headline)}</span>
                     </span>
                   </div>
-                  <div className="v3-depth-1 relative mt-4 flex items-center gap-3">
-                    <img src={IMG_MULTIMEDIA} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-16 w-24 shrink-0 rounded-2xl object-cover" />
-                    <span className="flex flex-wrap gap-2">
-                      {SERVICES[2].items[lang].slice(0, 2).map((item) => (
-                        <span key={item} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#4c1d95] dark:bg-white/10 dark:text-[#c4b5fd]">{item}</span>
+                  <div className="v3-depth-1 relative mt-3 flex items-center gap-3">
+                    <img src={IMG_MULTIMEDIA} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-14 w-20 shrink-0 rounded-2xl object-cover" />
+                    <span className="flex flex-wrap content-start items-start gap-1.5">
+                      {(lang === "ar" ? ["التصوير", "الفيديو"] : ["Photography", "Videography"]).map((item) => (
+                        <span key={item} className="inline-flex w-fit whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-medium leading-none text-[#4c1d95] dark:bg-white/10 dark:text-[#c4b5fd]">{item}</span>
                       ))}
                     </span>
                   </div>
