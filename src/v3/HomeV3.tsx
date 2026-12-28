@@ -13,7 +13,6 @@ import {
   MapPin,
   MessageCircle,
   MessagesSquare,
-  MoveRight,
   PenTool,
   ShieldCheck,
   Sparkles,
@@ -291,21 +290,9 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         })
       })
 
-      /* ---------- Services progress + process line scrub ----------
-         Services are a normal responsive grid and the process section
-         stays in normal flow. Both progress lines scrub scaleX only;
+      /* ---------- Process line scrub ----------
+         Process stays in normal flow; the line scrubs scaleX only and
          content is visible by default. */
-      gsap.to("[data-v3-hprogress]", {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "[data-v3-services]",
-          start: "top 80%",
-          end: "bottom 60%",
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      })
       const steps = gsap.utils.toArray<HTMLElement>("[data-v3-step]")
       gsap.set(steps, { opacity: 0.4 })
       gsap.to("[data-v3-progress]", {
@@ -499,9 +486,9 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           </div>
 
           {/* ---- Right: stacked overlapping floating cards ---- */}
-          <div className="relative mx-auto h-[560px] w-full max-w-[620px] sm:h-[580px] lg:h-[610px]">
+          <div className="relative mx-auto h-[650px] w-full max-w-[620px] sm:h-[680px] lg:h-[700px]">
             {/* Big violet card 01: Website Development & SEO + animated chart */}
-            <div data-v3-parallax data-depth="10" className="absolute start-0 top-0 z-10 w-[86%] sm:w-[80%]">
+            <div data-v3-parallax data-depth="10" className="absolute start-0 top-0 z-10 w-[82%] sm:w-[78%]">
               <div className="v3-float">
                 <article
                   data-v3-hero-card
@@ -527,7 +514,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                   <svg
                     aria-hidden
                     viewBox="0 0 320 140"
-                    className="relative mt-5 h-32 w-full [direction:ltr] sm:h-36"
+                    className="relative mt-5 h-28 w-full [direction:ltr] sm:h-32"
                     fill="none"
                   >
                     {[20, 55, 90, 125].map((y) => (
@@ -550,14 +537,14 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                     />
                     <circle data-v3-chart-dot cx="0" cy="118" r="6" fill="#ffffff" stroke="#6d28d9" strokeWidth="3" />
                   </svg>
-                  <div className="relative mt-4 flex flex-wrap gap-2">
+                  <div className="relative mt-4 flex flex-wrap gap-2 pe-[34%] sm:pe-[38%]">
                     {SERVICES[3].items[lang].slice(0, 3).map((item) => (
                       <span key={item} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium">
                         {item}
                       </span>
                     ))}
                   </div>
-                  <div className="relative mt-5 flex items-center gap-3 border-t border-white/20 pt-4">
+                  <div className="relative mt-5 flex items-center gap-3 border-t border-white/20 pe-[34%] pt-4 sm:pe-[38%]">
                     <span className="flex -space-x-2 rtl:space-x-reverse">
                       {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 3).map((tm) => (
                         <img
@@ -585,7 +572,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             </div>
 
             {/* White card 02 overlapping bottom-end: Social Media Marketing */}
-            <div data-v3-parallax data-depth="22" className="absolute bottom-16 end-0 z-20 w-[76%] sm:bottom-20 sm:w-[68%]">
+            <div data-v3-parallax data-depth="22" className="absolute bottom-28 end-0 z-20 w-[78%] sm:bottom-32 sm:w-[66%]">
               <div className="v3-float" style={{ animationDelay: "0.8s" }}>
                 <article
                   data-v3-hero-card
@@ -657,7 +644,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             </div>
 
             {/* Small card 03 bottom-start: Paid Advertising */}
-            <div data-v3-parallax data-depth="16" className="absolute bottom-0 start-0 z-10 w-[62%] sm:w-[54%]">
+            <div data-v3-parallax data-depth="16" className="absolute bottom-0 start-0 z-10 w-[68%] sm:w-[52%]">
               <div className="v3-float" style={{ animationDelay: "1.6s" }}>
                 <article
                   data-v3-hero-card
@@ -670,7 +657,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                       <Target className="h-5 w-5" aria-hidden />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate font-display font-bold leading-tight">{t(SERVICES[5].title)}</span>
+                      <span className="block font-display font-bold leading-tight">{t(SERVICES[5].title)}</span>
                       <span className="mt-0.5 block text-sm text-[#554e6b]">{t(SERVICES[5].headline)}</span>
                     </span>
                     <span className="ms-auto shrink-0 rounded-full bg-white px-2.5 py-1 font-display text-xs font-extrabold text-[#6d28d9]">
@@ -691,7 +678,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                 <span className="mt-1 block text-xs font-medium text-[#554e6b]">{t(STATS[0].label)}</span>
               </span>
             </div>
-            <div data-v3-chip data-depth="38" className="absolute end-1 top-[46%] z-30 hidden sm:block">
+            <div data-v3-chip data-depth="38" className="absolute bottom-0 end-0 z-30 hidden sm:block">
               <span
                 data-v3-hero-chip
                 className="v3-float block rounded-2xl bg-white px-4 py-2.5 shadow-xl shadow-[#6d28d9]/20"
@@ -746,13 +733,6 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       <section data-v3-services className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
-          <p aria-hidden className="mb-10 hidden items-center gap-2 text-sm font-semibold text-muted-foreground sm:mb-14 md:inline-flex">
-            {ar ? "مرّر للاستكشاف" : "Scroll to explore"}
-            <MoveRight className="flip h-4 w-4 text-accent" />
-          </p>
-        </div>
-        <div aria-hidden className="relative mb-8 h-1 rounded-full bg-border">
-          <div data-v3-hprogress className="v3-hprogress absolute inset-0 rounded-full bg-brand" />
         </div>
         <div data-reveal-group className="v3-htrack">
           {SERVICES.map((sv, i) => {

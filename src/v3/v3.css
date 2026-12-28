@@ -51,7 +51,6 @@
 /* Horizontal + process progress lines (scaleX scrubbed by ScrollTrigger) */
 .v3-progress{transform:scaleX(0);transform-origin:left}
 [dir=rtl] .v3-progress{transform-origin:right}
-.v3-hprogress{transform:scaleX(0);transform-origin:left}
 
 /* Process steps: natural state fully visible. GSAP dims inactive steps only
    when its scrub trigger is set up; .v3-step-on is the activated state. */
