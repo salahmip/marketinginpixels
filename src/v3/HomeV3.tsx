@@ -80,14 +80,29 @@ const SERVICE_ICONS: Record<Service["icon"], typeof Fingerprint> = {
   ads: Target,
 }
 
-/** Whole-word mask reveal. Never splits characters, so Arabic joining is safe. */
-function MaskedWords({ text }: { text: string }) {
+/** Whole-word mask reveal. Never splits characters, so Arabic joining is safe.
+    One word in violet, hand-drawn underline stroke under the last word. */
+function MaskedWords({ text, violetIndex }: { text: string; violetIndex: number }) {
+  const words = text.split(" ")
   return (
     <>
-      {text.split(" ").map((w, i) => (
+      {words.map((w, i) => (
         <span key={i} className="v3-mask">
-          <span data-v3-word className="v3-word">
+          <span
+            data-v3-word
+            className={`v3-word relative ${i === violetIndex ? "text-[#6d28d9]" : ""}`}
+          >
             {w}
+            {i === words.length - 1 ? (
+              <svg
+                aria-hidden
+                viewBox="0 0 120 12"
+                preserveAspectRatio="none"
+                className="absolute -bottom-1 start-0 h-[0.14em] w-full text-[#7c3aed]"
+              >
+                <path d="M3 9 C 35 3, 80 2, 117 6" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+              </svg>
+            ) : null}
           </span>
         </span>
       ))}
@@ -184,10 +199,40 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       /* ---------- Hero entrance (above the fold, runs immediately) ---------- */
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
-        .from("[data-v3-badge]", { y: 16, opacity: 0, duration: 0.5 })
-        .from("[data-v3-word]", { yPercent: 115, duration: 0.85, stagger: 0.07 }, "-=0.25")
-        .from("[data-v3-hero-sub]", { y: 24, opacity: 0, duration: 0.6 }, "-=0.45")
-        .from("[data-v3-hero-cta] > *", { y: 20, opacity: 0, duration: 0.5, stagger: 0.09, clearProps: "opacity,transform" }, "-=0.35")
+        .from("[data-v3-badge]", { y: 16, duration: 0.5, clearProps: "transform" })
+        .from("[data-v3-word]", { yPercent: 115, duration: 0.85, stagger: 0.07, clearProps: "transform" }, "-=0.25")
+        .from("[data-v3-hero-sub]", { y: 24, duration: 0.6, clearProps: "transform" }, "-=0.45")
+        .from("[data-v3-hero-cta] > *", { y: 20, duration: 0.5, stagger: 0.09, clearProps: "transform" }, "-=0.35")
+        .from("[data-v3-hero-card]", { y: 44, rotation: 2.5, duration: 0.9, stagger: 0.14, clearProps: "transform" }, "-=0.55")
+        .from("[data-v3-hero-chip]", { y: 18, scale: 0.9, duration: 0.55, stagger: 0.12, clearProps: "transform" }, "-=0.5")
+
+      /* ---------- Hero chart: line draws itself, dot rides it, loops ----------
+         Path is fully drawn in JSX, so no-JS / reduced-motion shows it static. */
+      const chartPath = el.querySelector<SVGPathElement>("[data-v3-chart-path]")
+      const chartDot = el.querySelector<SVGCircleElement>("[data-v3-chart-dot]")
+      const chartArea = el.querySelector<SVGPathElement>("[data-v3-chart-area]")
+      if (chartPath && chartDot) {
+        const len = chartPath.getTotalLength()
+        const draw = { p: 0 }
+        const placeDot = () => {
+          const pt = chartPath.getPointAtLength(draw.p * len)
+          chartDot.setAttribute("cx", String(pt.x))
+          chartDot.setAttribute("cy", String(pt.y))
+        }
+        gsap.set(chartPath, { strokeDasharray: len })
+        gsap
+          .timeline({ repeat: -1, repeatDelay: 0.9, defaults: { ease: "power2.inOut" } })
+          .set(chartPath, { strokeDashoffset: len })
+          .set(chartDot, { opacity: 1 })
+          .fromTo(draw, { p: 0 }, { p: 1, duration: 2.6, onUpdate: placeDot }, 0)
+          .to(chartPath, { strokeDashoffset: 0, duration: 2.6 }, 0)
+          .fromTo(chartArea, { opacity: 0.04 }, { opacity: 0.18, duration: 2.6 }, 0)
+          .to(chartDot, { scale: 1.6, transformOrigin: "center", duration: 0.28, yoyo: true, repeat: 1 })
+          .to({}, { duration: 0.7 })
+          .to([chartPath, chartDot, chartArea], { opacity: 0, duration: 0.45 })
+          .set([chartPath, chartArea], { opacity: 1 })
+          .set(chartDot, { scale: 1 })
+      }
 
       /* ---------- Reveals: NEVER stay invisible ----------
          immediateRender:false means nothing is hidden before its trigger;
@@ -278,14 +323,6 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         },
       })
 
-      /* ---------- Headline words colour as you scroll ---------- */
-      gsap.to("[data-v3-word]", {
-        color: "#c4b5fd",
-        stagger: 0.12,
-        ease: "none",
-        scrollTrigger: { trigger: "[data-v3-hero]", start: "top top", end: "bottom 55%", scrub: true },
-      })
-
       /* ---------- Interactive hover: tilt + lift + spotlight + chip parallax ----------
          Desktop pointer:fine only. Mobile/touch: no hover dependence. */
       if (window.matchMedia("(pointer: fine)").matches) {
@@ -309,7 +346,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           card.addEventListener("mouseleave", () => { rx(0); ry(0); lift(0); scale(1) })
         })
         const hero = el.querySelector<HTMLElement>("[data-v3-hero]")
-        const chips = gsap.utils.toArray<HTMLElement>("[data-v3-chip]").map((chip) => ({
+        const chips = gsap.utils.toArray<HTMLElement>("[data-v3-chip], [data-v3-parallax]").map((chip) => ({
           depth: Number(chip.dataset.depth || 16),
           x: gsap.quickTo(chip, "x", { duration: 0.7, ease: "power3.out" }),
           y: gsap.quickTo(chip, "y", { duration: 0.7, ease: "power3.out" }),
@@ -352,7 +389,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         if (node.getBoundingClientRect().bottom < 0) node.textContent = node.dataset.v3Count || node.textContent
       })
       // Services fail-safe: cards/head always visible.
-      el.querySelectorAll<HTMLElement>("[data-v3-services] [data-reveal], [data-v3-deck] .v3-deck-card").forEach((node) => {
+      el.querySelectorAll<HTMLElement>("[data-v3-services] [data-reveal], [data-v3-services] .v3-card").forEach((node) => {
         gsap.set(node, { clearProps: "opacity,visibility" })
         node.style.opacity = "1"
         node.style.visibility = "visible"
@@ -377,88 +414,296 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
 
   return (
     <div ref={root}>
-      {/* ================= HERO ================= */}
+      {/* ================= HERO (mockup 1: light, stacked floating cards) ================= */}
       <section
         data-v3-hero
-        className="relative flex min-h-svh items-center overflow-hidden px-5 pb-20 pt-32 text-white sm:pt-36"
+        className="v3-hero relative overflow-hidden px-5 pb-16 pt-28 text-[#17102e] sm:pt-32 lg:pb-20"
       >
-        <div aria-hidden className="absolute inset-0">
-          {[IMG_STUDIO, IMG_SOCIAL, IMG_BRANDING, IMG_WEBSITE, IMG_ADS].map((src, i) => (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              width={1920}
-              height={1200}
-              fetchPriority={i === 0 ? "high" : undefined}
-              loading={i === 0 ? undefined : "lazy"}
-              decoding="async"
-              className="v3-slide absolute inset-0 h-full w-full object-cover"
-              style={{ animationDelay: `${i * 5}s` }}
-            />
-          ))}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0d051f]/90 via-[#1c0a42]/82 to-[#0d051f]/94" />
-          <div className="v3-pixels absolute inset-0 opacity-25" />
-        </div>
+        <div aria-hidden className="v3-pixels absolute inset-0 opacity-[0.13]" />
+        <div aria-hidden className="absolute -end-32 top-10 h-96 w-96 rounded-full bg-[#ddd0fb] opacity-60 blur-3xl" />
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-8">
+          {/* ---- Left: badge, headline, sub, buttons, avatars ---- */}
+          <div>
+            <p
+              data-v3-badge
+              className="inline-flex items-center gap-2 rounded-full border border-[#d9ccf7] bg-white/80 px-4 py-1.5 text-sm font-semibold text-[#4c1d95] shadow-sm"
+            >
+              <Sparkles className="h-4 w-4 text-[#7c3aed]" aria-hidden />
+              {t(UI.heroBadge)}
+            </p>
+            <h1
+              className="mt-6 font-display text-5xl font-extrabold leading-[1.12] tracking-tight sm:text-6xl lg:text-7xl"
+              aria-label={t(UI.heroTitle)}
+            >
+              <span aria-hidden>
+                <MaskedWords text={t(UI.heroTitle)} violetIndex={ar ? 1 : 4} />
+              </span>
+            </h1>
+            <p data-v3-hero-sub className="mt-6 max-w-xl text-lg leading-relaxed text-[#554e6b]">
+              {t(UI.heroSub)}
+            </p>
+            <div data-v3-hero-cta className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={waLink(t(UI.waHero))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#6d28d9] px-7 font-semibold text-white shadow-lg shadow-[#6d28d9]/30 transition hover:bg-[#5b21b6]"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden />
+                {t(UI.heroCta)}
+              </a>
+              <a
+                href="#/services"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d9ccf7] bg-white px-7 font-semibold text-[#17102e] shadow-sm transition hover:border-[#7c3aed]"
+              >
+                {t(UI.heroCta2)}
+                <ArrowUpRight className="flip h-4 w-4 text-[#7c3aed]" aria-hidden />
+              </a>
+              <a
+                href={BROCHURE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d9ccf7] bg-white px-7 font-semibold text-[#17102e] shadow-sm transition hover:border-[#7c3aed]"
+              >
+                <Download className="h-4 w-4 text-[#7c3aed]" aria-hidden />
+                {t(UI.brochure)}
+              </a>
+            </div>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <span className="flex -space-x-3 rtl:space-x-reverse">
+                {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
+                  <img
+                    key={tm.name}
+                    src={AVATARS[tm.name]}
+                    alt=""
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-11 w-11 rounded-full border-2 border-white object-cover shadow"
+                  />
+                ))}
+              </span>
+              <span>
+                <span aria-hidden className="flex gap-0.5 text-[#7c3aed]">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                </span>
+                <span className="mt-1 block text-sm font-semibold text-[#3d3557]">
+                  {STATS[0].value}
+                  {STATS[0].suffix} {t(STATS[0].label)}
+                </span>
+              </span>
+            </div>
+          </div>
 
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
-          {SERVICES.slice(0, 4).map((sv, i) => (
-            <span
-              key={sv.slug}
-              data-v3-chip
-              data-depth={14 + i * 10}
-              className="v3-chip absolute rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white"
-              style={{ top: `${18 + i * 19}%`, insetInlineEnd: `${4 + (i % 2) * 7}%` }}
-            >
-              {t(sv.title)}
-            </span>
-          ))}
-        </div>
-        <div className="relative mx-auto w-full max-w-6xl">
-          <p
-            data-v3-badge
-            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-medium text-white"
-          >
-            <span aria-hidden className="h-2 w-2 animate-pulse bg-brand" />
-            {t(UI.heroBadge)}
-          </p>
-          <h1
-            className="mt-6 font-display text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
-            aria-label={t(UI.heroTitle)}
-          >
-            <span aria-hidden>
-              <MaskedWords text={t(UI.heroTitle)} />
-            </span>
-          </h1>
-          <p data-v3-hero-sub className="mt-6 max-w-2xl text-lg text-white/85">
-            {t(UI.heroSub)}
-          </p>
-          <div data-v3-hero-cta className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href={waLink(t(UI.waHero))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-7 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110"
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden />
-              {t(UI.heroCta)}
-            </a>
-            <a
-              href="#/services"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 font-semibold text-white transition hover:border-white"
-            >
-              {t(UI.heroCta2)}
-              <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
-            </a>
-            <a
-              href={BROCHURE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 font-semibold text-white transition hover:border-white"
-            >
-              <Download className="h-4 w-4" aria-hidden />
-              {t(UI.brochure)}
-            </a>
+          {/* ---- Right: stacked overlapping floating cards ---- */}
+          <div className="relative mx-auto h-[560px] w-full max-w-[620px] sm:h-[580px] lg:h-[610px]">
+            {/* Big violet card 01: Website Development & SEO + animated chart */}
+            <div data-v3-parallax data-depth="10" className="absolute start-0 top-0 z-10 w-[86%] sm:w-[80%]">
+              <div className="v3-float">
+                <article
+                  data-v3-hero-card
+                  data-v3-tilt
+                  className="group relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#4c1d95] via-[#6d28d9] to-[#7c3aed] p-6 text-white shadow-2xl shadow-[#6d28d9]/40 sm:p-7"
+                >
+                  <span aria-hidden className="v3-spot" />
+                  <div className="relative flex items-start justify-between gap-4">
+                    <span className="flex items-center gap-3">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/15">
+                        <Globe className="h-6 w-6" aria-hidden />
+                      </span>
+                      <span>
+                        <span className="block font-display text-lg font-bold leading-tight">{t(SERVICES[3].title)}</span>
+                        <span className="mt-0.5 block text-sm text-violet-200">{t(SERVICES[3].headline)}</span>
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-3 py-1 font-display text-sm font-extrabold">
+                      01
+                      <ArrowUpRight className="flip h-3.5 w-3.5" aria-hidden />
+                    </span>
+                  </div>
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 320 140"
+                    className="relative mt-5 h-32 w-full [direction:ltr] sm:h-36"
+                    fill="none"
+                  >
+                    {[20, 55, 90, 125].map((y) => (
+                      <line key={y} x1="0" y1={y} x2="320" y2={y} stroke="rgba(255,255,255,.16)" strokeDasharray="3 5" />
+                    ))}
+                    {[64, 128, 192, 256].map((x) => (
+                      <line key={x} x1={x} y1="0" x2={x} y2="140" stroke="rgba(255,255,255,.10)" strokeDasharray="3 5" />
+                    ))}
+                    <path
+                      data-v3-chart-area
+                      d="M0,118 C40,112 55,92 85,96 C115,100 140,70 170,74 C200,78 235,38 265,42 C290,45 305,28 320,14 L320,140 L0,140 Z"
+                      fill="rgba(255,255,255,.16)"
+                    />
+                    <path
+                      data-v3-chart-path
+                      d="M0,118 C40,112 55,92 85,96 C115,100 140,70 170,74 C200,78 235,38 265,42 C290,45 305,28 320,14"
+                      stroke="#ffffff"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                    />
+                    <circle data-v3-chart-dot cx="0" cy="118" r="6" fill="#ffffff" stroke="#6d28d9" strokeWidth="3" />
+                  </svg>
+                  <div className="relative mt-4 flex flex-wrap gap-2">
+                    {SERVICES[3].items[lang].slice(0, 3).map((item) => (
+                      <span key={item} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="relative mt-5 flex items-center gap-3 border-t border-white/20 pt-4">
+                    <span className="flex -space-x-2 rtl:space-x-reverse">
+                      {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 3).map((tm) => (
+                        <img
+                          key={tm.name}
+                          src={AVATARS[tm.name]}
+                          alt=""
+                          width={32}
+                          height={32}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-8 w-8 rounded-full border-2 border-[#6d28d9] object-cover"
+                        />
+                      ))}
+                    </span>
+                    <span className="text-sm">
+                      <strong className="font-display">
+                        {STATS[1].value}
+                        {STATS[1].suffix}
+                      </strong>{" "}
+                      {t(STATS[1].label)}
+                    </span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            {/* White card 02 overlapping bottom-end: Social Media Marketing */}
+            <div data-v3-parallax data-depth="22" className="absolute bottom-16 end-0 z-20 w-[76%] sm:bottom-20 sm:w-[68%]">
+              <div className="v3-float" style={{ animationDelay: "0.8s" }}>
+                <article
+                  data-v3-hero-card
+                  data-v3-tilt
+                  className="group relative overflow-hidden rounded-[1.75rem] border border-[#e6defa] bg-white p-5 shadow-2xl shadow-[#6d28d9]/20 sm:p-6"
+                >
+                  <span aria-hidden className="v3-spot" />
+                  <div className="relative flex items-start justify-between gap-3">
+                    <span className="flex items-center gap-3">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#ede9fe] text-[#6d28d9]">
+                        <MessagesSquare className="h-5 w-5" aria-hidden />
+                      </span>
+                      <span>
+                        <span className="block font-display font-bold leading-tight">{t(SERVICES[4].title)}</span>
+                        <span className="mt-0.5 block text-sm text-[#554e6b]">{t(SERVICES[4].headline)}</span>
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#ede9fe] px-3 py-1 font-display text-sm font-extrabold text-[#6d28d9]">
+                      02
+                      <ArrowUpRight className="flip h-3.5 w-3.5" aria-hidden />
+                    </span>
+                  </div>
+                  <div className="relative mt-4 grid grid-cols-3 gap-2.5">
+                    <span className="relative aspect-square overflow-hidden rounded-2xl">
+                      {[IMG_SOCIAL, IMG_MULTIMEDIA, IMG_STUDIO].map((src, i) => (
+                        <img
+                          key={src}
+                          src={src}
+                          alt=""
+                          width={320}
+                          height={320}
+                          loading="lazy"
+                          decoding="async"
+                          className="v3-slide absolute inset-0 h-full w-full object-cover"
+                          style={{ animationDelay: `${i * 5}s` }}
+                        />
+                      ))}
+                    </span>
+                    {[IMG_MULTIMEDIA, IMG_BRANDING].map((src) => (
+                      <img
+                        key={src}
+                        src={src}
+                        alt=""
+                        width={320}
+                        height={320}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-square w-full rounded-2xl object-cover transition duration-500 group-hover:scale-[1.04]"
+                      />
+                    ))}
+                  </div>
+                  <div className="relative mt-4 flex items-center gap-3">
+                    <img
+                      src={AVATARS[TESTIMONIALS[0].name]}
+                      alt=""
+                      width={36}
+                      height={36}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-9 w-9 rounded-full object-cover"
+                    />
+                    <span className="text-sm">
+                      <strong className="block font-display leading-tight">{TESTIMONIALS[0].name}</strong>
+                      <span className="text-[#554e6b]">{TESTIMONIALS[0].role}</span>
+                    </span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            {/* Small card 03 bottom-start: Paid Advertising */}
+            <div data-v3-parallax data-depth="16" className="absolute bottom-0 start-0 z-10 w-[62%] sm:w-[54%]">
+              <div className="v3-float" style={{ animationDelay: "1.6s" }}>
+                <article
+                  data-v3-hero-card
+                  data-v3-tilt
+                  className="group relative overflow-hidden rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-5 shadow-xl shadow-[#6d28d9]/15"
+                >
+                  <span aria-hidden className="v3-spot" />
+                  <div className="relative flex items-center gap-3">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-[#6d28d9] shadow-sm">
+                      <Target className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate font-display font-bold leading-tight">{t(SERVICES[5].title)}</span>
+                      <span className="mt-0.5 block text-sm text-[#554e6b]">{t(SERVICES[5].headline)}</span>
+                    </span>
+                    <span className="ms-auto shrink-0 rounded-full bg-white px-2.5 py-1 font-display text-xs font-extrabold text-[#6d28d9]">
+                      03
+                    </span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            {/* Floating real-stat chips */}
+            <div data-v3-chip data-depth="30" className="absolute end-0 top-2 z-30 sm:end-2">
+              <span data-v3-hero-chip className="v3-float block rounded-2xl bg-white px-4 py-2.5 shadow-xl shadow-[#6d28d9]/20">
+                <strong className="block font-display text-lg font-extrabold leading-none text-[#6d28d9]">
+                  {STATS[0].value}
+                  {STATS[0].suffix}
+                </strong>
+                <span className="mt-1 block text-xs font-medium text-[#554e6b]">{t(STATS[0].label)}</span>
+              </span>
+            </div>
+            <div data-v3-chip data-depth="38" className="absolute end-1 top-[46%] z-30 hidden sm:block">
+              <span
+                data-v3-hero-chip
+                className="v3-float block rounded-2xl bg-white px-4 py-2.5 shadow-xl shadow-[#6d28d9]/20"
+                style={{ animationDelay: "0.5s" }}
+              >
+                <strong className="block whitespace-nowrap font-display text-lg font-extrabold leading-none text-[#6d28d9]">
+                  {STATS[3].value}
+                  {STATS[3].suffix}
+                </strong>
+                <span className="mt-1 block text-xs font-medium text-[#554e6b]">{t(STATS[3].label)}</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -497,61 +742,56 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         </dl>
       </section>
 
-      {/* ================= SERVICES: responsive grid, transform stagger reveal ================= */}
+      {/* ================= SERVICES: normal grid cards, hover tilt/spotlight ================= */}
       <section data-v3-services className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
-            <p aria-hidden className="mb-10 hidden items-center gap-2 text-sm font-semibold text-muted-foreground sm:mb-14 md:inline-flex">
-              {ar ? "مرّر للاستكشاف" : "Scroll to explore"}
-              <MoveRight className="flip h-4 w-4 text-accent" />
-            </p>
-          </div>
-          <div aria-hidden className="relative mb-8 h-1 rounded-full bg-border">
-            <div data-v3-hprogress className="v3-hprogress absolute inset-0 rounded-full bg-brand" />
-          </div>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
+          <p aria-hidden className="mb-10 hidden items-center gap-2 text-sm font-semibold text-muted-foreground sm:mb-14 md:inline-flex">
+            {ar ? "مرّر للاستكشاف" : "Scroll to explore"}
+            <MoveRight className="flip h-4 w-4 text-accent" />
+          </p>
         </div>
-        <div data-v3-deck className="v3-deck">
-          {SERVICES.map((s, i) => {
-            const Icon = SERVICE_ICONS[s.icon]
-            const violet = i % 2 === 1
+        <div aria-hidden className="relative mb-8 h-1 rounded-full bg-border">
+          <div data-v3-hprogress className="v3-hprogress absolute inset-0 rounded-full bg-brand" />
+        </div>
+        <div data-reveal-group className="v3-htrack">
+          {SERVICES.map((sv, i) => {
+            const Icon = SERVICE_ICONS[sv.icon]
             return (
-              <div key={s.slug} className="v3-deck-slot" style={{ top: `calc(88px + ${i * 16}px)`, zIndex: i + 1 }}>
-                <a
-                  href={`#/services/${s.slug}`}
-                  dir={ar ? "rtl" : "ltr"}
-                  data-v3-tilt
-                  className={`v3-card v3-deck-card group grid overflow-hidden rounded-[2rem] border shadow-2xl md:grid-cols-2 ${violet ? "border-violet-400/40 text-white" : "border-border bg-surface"}`}
-                >
-                  <span aria-hidden className="v3-spot" />
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={SERVICE_IMG[s.slug]}
-                      alt={t(s.title)}
-                      width={1280}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full min-h-56 w-full object-cover"
-                    />
-                    <span className="absolute start-4 top-4 rounded-full bg-background/85 px-3 py-1 font-display text-sm font-extrabold text-accent">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <div className="relative flex flex-col p-7 sm:p-10">
-                    <span className={`grid h-12 w-12 place-items-center rounded-2xl ${violet ? "bg-white/15 text-white" : "bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]"}`}>
-                      <Icon className="h-6 w-6" aria-hidden />
-                    </span>
-                    <h3 className="mt-5 font-display text-2xl font-extrabold sm:text-3xl">{t(s.title)}</h3>
-                    <p className={`mt-2 font-medium ${violet ? "text-violet-200" : "text-accent"}`}>{t(s.headline)}</p>
-                    <p className={`mt-3 leading-relaxed ${violet ? "text-white/85" : "text-muted-foreground"}`}>{t(s.desc)}</p>
-                    <span className={`mt-auto inline-flex min-h-11 items-center gap-1.5 pt-6 text-sm font-semibold ${violet ? "text-white" : "text-accent"}`}>
-                      {ar ? "اكتشف الخدمة" : "Explore service"}
-                      <ArrowUpRight className="v3-arrow h-4 w-4" aria-hidden />
-                    </span>
-                  </div>
-                </a>
-              </div>
+              <a
+                key={sv.slug}
+                href={`#/services/${sv.slug}`}
+                data-v3-tilt
+                className="v3-card group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-sm"
+              >
+                <span aria-hidden className="v3-spot" />
+                <span className="relative block overflow-hidden">
+                  <img
+                    src={SERVICE_IMG[sv.slug]}
+                    alt={t(sv.title)}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                  <span className="absolute start-4 top-4 rounded-full bg-background/85 px-3 py-1 font-display text-sm font-extrabold text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </span>
+                <span className="relative flex flex-1 flex-col p-6">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="mt-4 font-display text-xl font-bold">{t(sv.title)}</span>
+                  <span className="mt-1 font-medium text-accent">{t(sv.headline)}</span>
+                  <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(sv.desc)}</span>
+                  <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-accent">
+                    {ar ? "اكتشف الخدمة" : "Explore service"}
+                    <ArrowUpRight className="v3-arrow h-4 w-4" aria-hidden />
+                  </span>
+                </span>
+              </a>
             )
           })}
         </div>

@@ -25,7 +25,6 @@
    5 slides x 5s = 25s loop, runs before GSAP loads. */
 .v3-slide{opacity:0;animation:v3-slide 25s linear infinite;will-change:opacity,transform}
 @keyframes v3-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-[data-v3-hero] h1,[data-v3-hero] p{text-shadow:0 2px 24px rgba(10,4,28,.65)}
 
 /* Stats lavender band: solid lavender in both themes, dark readable text,
    centered, no dividing/splitting lines anywhere. */
@@ -68,24 +67,19 @@
 @media (hover:none){.v3-logo img{filter:none;opacity:1}.v3-logo:hover{transform:none}}
 
 @media (prefers-reduced-motion:reduce){
-  .v3-mq-track,.v3-slide{animation:none}
+  .v3-mq-track,.v3-slide,.v3-float{animation:none}
   .v3-slide:first-child{opacity:1}
   .v3-card img,.v3-card .v3-arrow,.v3-logo,.v3-logo img,.v3-step-num{transition:none}
 }
 
-/* ---- Stacked deck services (mockup 1): CSS sticky stacking, NO pin.
-   Each slot sticks at a slightly lower top, next card slides over it. ---- */
-.v3-deck{display:flex;flex-direction:column;gap:1.5rem}
-.v3-deck-slot{position:sticky}
-.v3-deck-card{position:relative;min-height:340px;will-change:transform;transform-style:preserve-3d}
-/* violet cards are the odd-index ones in markup (i%2===1 -> 2nd,4th,6th) */
-.v3-deck-slot:nth-child(even) .v3-deck-card{background:linear-gradient(135deg,#4c1d95,#6d28d9 55%,#7c3aed)}
-.v3-deck-slot:nth-child(odd) .v3-deck-card{background:var(--surface,#fff)}
+/* ---- Hero (mockup 1): light lavender, floating stacked cards ---- */
+.v3-hero{background:linear-gradient(135deg,#f6f2ff 0%,#ffffff 55%,#efe8fd 100%)}
+.v3-float{animation:v3-float 5.5s ease-in-out infinite alternate;will-change:transform}
+@keyframes v3-float{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 /* Spotlight glow following cursor (vars set in JS, pointer:fine only) */
 .v3-spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.35),transparent 65%);z-index:1}
 @media (hover:hover) and (pointer:fine){
-  .v3-deck-card:hover .v3-spot{opacity:1}
-  .v3-deck-card:hover{border-color:rgba(139,92,246,.65)}
+  [data-v3-tilt]:hover .v3-spot{opacity:1}
 }
-.v3-chip{will-change:transform;backdrop-filter:none}
-@media (prefers-reduced-motion:reduce){.v3-deck-slot{position:static}}
+.v3-chip{will-change:transform}
+@media (prefers-reduced-motion:reduce){.v3-float{animation:none}}
