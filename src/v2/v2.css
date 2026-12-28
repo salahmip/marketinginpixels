@@ -19,7 +19,7 @@
 .v2-mq{overflow:hidden}
 .v2-mq-track{display:flex;width:max-content;animation:v2-mq 26s linear infinite}
 @keyframes v2-mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.v2-mq-track,.v2-grad{animation:none}}
+
 
 /* Service card: image zoom + arrow slide on hover (transform only) */
 .v2-card img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
@@ -43,3 +43,6 @@
 @keyframes v2-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 
 [data-v2-hero] h1,[data-v2-hero] p{text-shadow:0 2px 24px rgba(10,4,28,.65)}
+
+.v2-tm-track{animation-duration:55s}
+.v2-mq:hover .v2-tm-track{animation-play-state:paused}

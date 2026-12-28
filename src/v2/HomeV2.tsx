@@ -21,7 +21,7 @@ import {
   waLink,
   type Lang,
 } from "../data/content"
-import { CLIENT_LOGOS, LOGO_PORTFOLIO } from "../data/images"
+import { CLIENT_LOGOS } from "../data/images"
 import {
   IMG_ADS,
   IMG_BRANDING,
@@ -136,57 +136,6 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               { y: 28, opacity: 0, duration: 0.6, stagger: 0.12 },
               "-=0.55",
             )
-
-          /* ---------- Scroll reveals (staggered per group) ---------- */
-          gsap.utils.toArray<HTMLElement>("[data-v2-reveal]").forEach((node) => {
-            gsap.from(node, {
-              y: 36,
-              opacity: 0,
-              duration: 0.8,
-              ease: "power3.out",
-              immediateRender: false,
-              scrollTrigger: { trigger: node, start: "top 92%", once: true },
-            })
-          })
-          gsap.utils.toArray<HTMLElement>("[data-v2-group]").forEach((group) => {
-            gsap.from(group.children, {
-              y: 40,
-              duration: 0.75,
-              stagger: 0.09,
-              ease: "power3.out",
-              immediateRender: false,
-              scrollTrigger: { trigger: group, start: "top 92%", once: true },
-            })
-          })
-
-          /* ---------- Image clip reveals + parallax (desktop) ---------- */
-          gsap.utils.toArray<HTMLElement>("[data-v2-clip]").forEach((node) => {
-            gsap.from(node, {
-              clipPath: "inset(0% 0% 100% 0%)",
-              duration: 1,
-              ease: "power4.inOut",
-              scrollTrigger: { trigger: node, start: "top 85%", once: true },
-            })
-            if (desktop) {
-              const img = node.querySelector("img")
-              if (img) {
-                gsap.fromTo(
-                  img,
-                  { yPercent: -6 },
-                  {
-                    yPercent: 6,
-                    ease: "none",
-                    scrollTrigger: {
-                      trigger: node,
-                      start: "top bottom",
-                      end: "bottom top",
-                      scrub: true,
-                    },
-                  },
-                )
-              }
-            }
-          })
 
           /* ---------- Stats counters ---------- */
           gsap.utils.toArray<HTMLElement>("[data-v2-count]").forEach((node) => {
@@ -554,25 +503,6 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             </article>
           ))}
         </div>
-        <div data-v2-group className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {LOGO_PORTFOLIO.slice(0, 4).map((logo) => (
-            <a
-              key={logo.name}
-              href="#/portfolio"
-              className="grid place-items-center rounded-3xl border border-border bg-surface p-6 transition hover:border-brand/60"
-            >
-              <img
-                src={logo.src}
-                alt={logo.name}
-                width={320}
-                height={320}
-                loading="lazy"
-                decoding="async"
-                className="aspect-square w-full max-w-28 object-contain"
-              />
-            </a>
-          ))}
-        </div>
         <a
           data-v2-reveal
           href="#/portfolio"
@@ -601,16 +531,22 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= TESTIMONIALS (same as V1 home) ================= */}
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
         <SectionHead title={t(UI.testimonialsTitle)} />
-        <div data-v2-group className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {TESTIMONIALS.map((tm) => (
-            <figure key={tm.name} className="rounded-[1.75rem] border border-border bg-surface p-7">
-              <blockquote className="leading-relaxed text-muted-foreground">{t(tm.quote)}</blockquote>
-              <figcaption className="mt-5">
-                <p className="font-display font-bold">{tm.name}</p>
-                <p className="text-sm text-muted-foreground">{tm.role}</p>
-              </figcaption>
-            </figure>
-          ))}
+        <div className="v2-mq" dir="ltr">
+          <div className="v2-mq-track v2-tm-track">
+            {[0, 1].map((half) => (
+              <div key={half} className="flex gap-5 pe-5" aria-hidden={half === 1}>
+                {TESTIMONIALS.map((tm) => (
+                  <figure key={`${half}-${tm.name}`} className="w-[85vw] max-w-md shrink-0 rounded-[1.75rem] border border-border bg-surface p-7" dir={ar ? "rtl" : "ltr"}>
+                    <blockquote className="leading-relaxed text-muted-foreground">{t(tm.quote)}</blockquote>
+                    <figcaption className="mt-5">
+                      <p className="font-display font-bold">{tm.name}</p>
+                      <p className="text-sm text-muted-foreground">{tm.role}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
