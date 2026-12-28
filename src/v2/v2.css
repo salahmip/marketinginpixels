@@ -34,8 +34,6 @@
 .v2-progress{transform:scaleX(0);transform-origin:left}
 [dir=rtl] .v2-progress{transform-origin:right}
 
-/* Magnetic CTA wrapper keeps layout stable while the button translates */
-.v2-magnetic{display:inline-block}
 
 /* Hero background revolution: full-picture slides crossfade + slow zoom.
    Pure CSS so it runs even before GSAP loads; 5 slides x 5s = 25s loop. */

@@ -3,10 +3,21 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import {
   ArrowUpRight,
+  Camera,
   Check,
   ChevronDown,
   Download,
+  Fingerprint,
+  Globe,
+  Lightbulb,
+  MapPin,
   MessageCircle,
+  MessagesSquare,
+  PenTool,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Target,
 } from "lucide-react"
 import {
   BROCHURE_URL,
@@ -20,8 +31,9 @@ import {
   VALUES,
   waLink,
   type Lang,
+  type Service,
 } from "../data/content"
-import { CLIENT_LOGOS } from "../data/images"
+import { AVATARS, CLIENT_LOGOS } from "../data/images"
 import {
   IMG_ADS,
   IMG_BRANDING,
@@ -31,6 +43,7 @@ import {
   IMG_ROSEWATER,
   IMG_SOCIAL,
   IMG_STUDIO,
+  IMG_WHY_LIGHT,
   IMG_WEBSITE,
 } from "../assets/generated"
 import "./v2.css"
@@ -73,6 +86,71 @@ function MaskedWords({ text, gradFrom }: { text: string; gradFrom?: number }) {
         </span>
       ))}
     </>
+  )
+}
+
+
+const SERVICE_ICONS: Record<Service["icon"], typeof Fingerprint> = {
+  branding: Fingerprint,
+  design: PenTool,
+  media: Camera,
+  web: Globe,
+  social: MessagesSquare,
+  ads: Target,
+}
+
+/** Ported exactly from V1 WhyChooseUs in App.tsx: same 7 points, icons, center image, layout, EN+AR text. */
+function WhyChooseUs({ lang }: { lang: Lang }) {
+  const points: { icon: typeof Target; title: Record<Lang, string>; sub: Record<Lang, string> }[] = [
+    { icon: MessagesSquare, title: { en: "One-stop shop", ar: "كل شيء في مكان واحد" }, sub: { en: "for all your digital marketing solutions", ar: "لكل حلول التسويق الرقمي" } },
+    { icon: Target, title: { en: "Prioritizing business needs", ar: "أولوية لاحتياجات عملك" }, sub: { en: "and meeting deadlines", ar: "واحترام المواعيد" } },
+    { icon: MapPin, title: { en: "Operations based in Abu Dhabi", ar: "عملياتنا من أبوظبي" }, sub: { en: "serving the UAE and beyond", ar: "نخدم الإمارات وخارجها" } },
+    { icon: Lightbulb, title: { en: "Creativity and precision", ar: "إبداع ودقة" }, sub: { en: "a hallmark of our work", ar: "علامة مميزة لعملنا" } },
+    { icon: Globe, title: { en: "Multiplying returning clients", ar: "عملاء يعودون ويتزايدون" }, sub: { en: "all around the globe", ar: "من كل أنحاء العالم" } },
+    { icon: Sparkles, title: { en: "Always updated", ar: "دائماً محدّثون" }, sub: { en: "with the latest trends and best software", ar: "بأحدث الاتجاهات وأفضل الأدوات" } },
+    { icon: ShieldCheck, title: { en: "Quality assured", ar: "جودة مضمونة" }, sub: { en: "services across all domains", ar: "خدمات في كل المجالات" } },
+  ]
+  const side = (list: typeof points, align: "start" | "end") => (
+    <ul className="flex flex-col justify-center gap-7">
+      {list.map((pt) => {
+        const Icon = pt.icon
+        return (
+          <li key={pt.title.en} className={`why-point flex items-start gap-4 ${align === "end" ? "lg:flex-row-reverse lg:text-end" : ""}`}>
+            <span className="why-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
+              <Icon className="h-6 w-6" aria-hidden />
+            </span>
+            <span>
+              <span className="block font-display text-lg font-extrabold uppercase tracking-tight text-accent">{pt.title[lang]}</span>
+              <span className="mt-0.5 block text-muted-foreground">{pt.sub[lang]}</span>
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+  return (
+    <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <div className="mx-auto max-w-2xl text-center">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl lg:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
+        <p className="mt-5 text-lg text-muted-foreground">
+          {lang === "ar"
+            ? "لدينا سجل يفوق 85% من العملاء العائدين. نقاط تميزنا تضعنا في المقدمة في سوق دائم النمو."
+            : "We have a track record of over 85% returning clients. Our unique selling points set us apart in this ever-growing market."}
+        </p>
+      </div>
+      <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr]">
+        {side(points.slice(0, 3), "end")}
+        <div className="relative mx-auto w-full max-w-sm">
+          <img
+            src={IMG_WHY_LIGHT}
+            alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
+            loading="lazy"
+            className="relative w-full object-contain"
+          />
+        </div>
+        {side(points.slice(3), "start")}
+      </div>
+    </section>
   )
 }
 
@@ -200,27 +278,6 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             cleanups.push(() => hero.removeEventListener("mousemove", onMove))
           }
 
-          // Magnetic primary CTA
-          el.querySelectorAll<HTMLElement>("[data-v2-magnetic]").forEach((btn) => {
-            const xTo = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3.out" })
-            const yTo = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3.out" })
-            const onMove = (e: MouseEvent) => {
-              const r = btn.getBoundingClientRect()
-              xTo((e.clientX - (r.left + r.width / 2)) * 0.25)
-              yTo((e.clientY - (r.top + r.height / 2)) * 0.35)
-            }
-            const onLeave = () => {
-              xTo(0)
-              yTo(0)
-            }
-            btn.addEventListener("mousemove", onMove, { passive: true })
-            btn.addEventListener("mouseleave", onLeave)
-            cleanups.push(() => {
-              btn.removeEventListener("mousemove", onMove)
-              btn.removeEventListener("mouseleave", onLeave)
-            })
-          })
-
           // Service card tilt
           el.querySelectorAll<HTMLElement>("[data-v2-tilt]").forEach((card) => {
             gsap.set(card, { transformPerspective: 900 })
@@ -305,7 +362,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               {t(UI.heroSub)}
             </p>
             <div data-v2-hero-cta className="mt-9 flex flex-wrap items-center gap-3">
-              <span className="v2-magnetic" data-v2-magnetic>
+              <span>
                 <a
                   href={waLink(t(UI.waHero))}
                   target="_blank"
@@ -327,7 +384,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
                 href={BROCHURE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white/85 transition hover:text-white"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 font-semibold text-white transition hover:border-white"
               >
                 <Download className="h-4 w-4" aria-hidden />
                 {t(UI.brochure)}
@@ -358,10 +415,10 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </div>
 
       {/* ================= STATS ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
-        <dl data-v2-group className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+      <section className="border-y border-border bg-surface/60">
+        <dl data-v2-group className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-10 sm:py-14 lg:grid-cols-4">
           {STATS.map((s) => (
-            <div key={s.label.en} className="border-s-2 border-brand/50 ps-5">
+            <div key={s.label.en} className="text-center">
               <dd className="whitespace-nowrap font-display text-4xl font-extrabold text-accent sm:text-5xl">
                 <span data-v2-count={s.value}>{s.value}</span>
                 {s.suffix}
@@ -376,12 +433,14 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
         <div data-v2-group className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s, i) => (
+          {SERVICES.map((s, i) => {
+            const Icon = SERVICE_ICONS[s.icon]
+            return (
             <a
               key={s.slug}
               href={`#/services/${s.slug}`}
               data-v2-tilt
-              className="v2-card group overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
+              className="v2-card group flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -397,19 +456,23 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
-              <div className="p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl font-bold">{t(s.title)}</h3>
-                  <span className="v2-arrow grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border text-accent">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden />
-                  </span>
-                </div>
+              <div className="flex flex-1 flex-col p-6">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <h3 className="mt-4 font-display text-xl font-bold">{t(s.title)}</h3>
+                <p className="mt-1 font-medium text-accent">{t(s.headline)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {t(s.desc)}
                 </p>
+                <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-accent transition group-hover:brightness-125">
+                  {ar ? "اكتشف الخدمة" : "Explore service"}
+                  <ArrowUpRight className="flip h-4 w-4" aria-hidden />
+                </span>
               </div>
             </a>
-          ))}
+            )
+          })}
         </div>
       </section>
 
@@ -467,6 +530,8 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
           </div>
         </div>
       </section>
+
+      <WhyChooseUs lang={lang} />
 
       {/* ================= PORTFOLIO TEASER ================= */}
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
@@ -536,11 +601,25 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             {[0, 1].map((half) => (
               <div key={half} className="flex gap-5 pe-5" aria-hidden={half === 1}>
                 {TESTIMONIALS.map((tm) => (
-                  <figure key={`${half}-${tm.name}`} className="w-[85vw] max-w-md shrink-0 rounded-[1.75rem] border border-border bg-surface p-7" dir={ar ? "rtl" : "ltr"}>
-                    <blockquote className="leading-relaxed text-muted-foreground">{t(tm.quote)}</blockquote>
-                    <figcaption className="mt-5">
-                      <p className="font-display font-bold">{tm.name}</p>
-                      <p className="text-sm text-muted-foreground">{tm.role}</p>
+                  <figure key={`${half}-${tm.name}`} className="flex w-[85vw] max-w-md shrink-0 flex-col rounded-[1.75rem] border border-border bg-surface p-7" dir={ar ? "rtl" : "ltr"}>
+                    <span role="img" className="flex gap-1 text-accent" aria-label="5 stars">
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
+                      ))}
+                    </span>
+                    <blockquote className="mt-4 flex-1 leading-relaxed">“{t(tm.quote)}”</blockquote>
+                    <figcaption className="mt-5 flex items-center gap-3">
+                      {AVATARS[tm.name] ? (
+                        <img src={AVATARS[tm.name]} alt="" loading="lazy" decoding="async" className="h-11 w-11 rounded-2xl object-cover" />
+                      ) : (
+                        <span aria-hidden className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 font-display font-bold text-accent">
+                          {tm.name.replace("Ms. ", "").charAt(0)}
+                        </span>
+                      )}
+                      <span>
+                        <span className="block font-display font-bold">{tm.name}</span>
+                        <span className="text-sm text-muted-foreground">{tm.role}</span>
+                      </span>
                     </figcaption>
                   </figure>
                 ))}
@@ -659,7 +738,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               {t(UI.contactSub)}
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <span className="v2-magnetic" data-v2-magnetic>
+              <span>
                 <a
                   href={waLink(t(UI.waHero))}
                   target="_blank"
