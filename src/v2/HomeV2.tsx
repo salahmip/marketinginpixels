@@ -151,7 +151,6 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
           gsap.utils.toArray<HTMLElement>("[data-v2-group]").forEach((group) => {
             gsap.from(group.children, {
               y: 40,
-              opacity: 0,
               duration: 0.75,
               stagger: 0.09,
               ease: "power3.out",
@@ -387,21 +386,6 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-4">
-            {[STATS[0], STATS[3]].map((st) => (
-              <div
-                key={st.label.en}
-                data-v2-float
-                className="rounded-3xl border border-white/25 bg-[#160a2e]/55 px-5 py-4"
-              >
-                <p className="font-display text-2xl font-extrabold text-[#c4b5fd]">
-                  {st.value}
-                  {st.suffix}
-                </p>
-                <p className="text-sm text-white/80">{t(st.label)}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -752,7 +736,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               </span>
               <a
                 href="#/contact"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 font-semibold text-white transition hover:border-white"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background px-7 font-semibold transition hover:border-brand"
               >
                 {t(UI.nav.contact)}
                 <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
