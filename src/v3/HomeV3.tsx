@@ -278,6 +278,50 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         },
       })
 
+      /* ---------- Headline words colour as you scroll ---------- */
+      gsap.to("[data-v3-word]", {
+        color: "#c4b5fd",
+        stagger: 0.12,
+        ease: "none",
+        scrollTrigger: { trigger: "[data-v3-hero]", start: "top top", end: "bottom 55%", scrub: true },
+      })
+
+      /* ---------- Interactive hover: tilt + lift + spotlight + chip parallax ----------
+         Desktop pointer:fine only. Mobile/touch: no hover dependence. */
+      if (window.matchMedia("(pointer: fine)").matches) {
+        el.querySelectorAll<HTMLElement>("[data-v3-tilt]").forEach((card) => {
+          gsap.set(card, { transformPerspective: 1000 })
+          const rx = gsap.quickTo(card, "rotationX", { duration: 0.45, ease: "power3.out" })
+          const ry = gsap.quickTo(card, "rotationY", { duration: 0.45, ease: "power3.out" })
+          const lift = gsap.quickTo(card, "y", { duration: 0.45, ease: "power3.out" })
+          const scale = gsap.quickTo(card, "scale", { duration: 0.45, ease: "power3.out" })
+          card.addEventListener("mousemove", (e) => {
+            const r = card.getBoundingClientRect()
+            const px = (e.clientX - r.left) / r.width
+            const py = (e.clientY - r.top) / r.height
+            ry((px - 0.5) * 8)
+            rx(-(py - 0.5) * 8)
+            lift(-8)
+            scale(1.015)
+            card.style.setProperty("--mx", `${px * 100}%`)
+            card.style.setProperty("--my", `${py * 100}%`)
+          }, { passive: true })
+          card.addEventListener("mouseleave", () => { rx(0); ry(0); lift(0); scale(1) })
+        })
+        const hero = el.querySelector<HTMLElement>("[data-v3-hero]")
+        const chips = gsap.utils.toArray<HTMLElement>("[data-v3-chip]").map((chip) => ({
+          depth: Number(chip.dataset.depth || 16),
+          x: gsap.quickTo(chip, "x", { duration: 0.7, ease: "power3.out" }),
+          y: gsap.quickTo(chip, "y", { duration: 0.7, ease: "power3.out" }),
+        }))
+        hero?.addEventListener("mousemove", (e) => {
+          const r = hero.getBoundingClientRect()
+          const nx = (e.clientX - r.left) / r.width - 0.5
+          const ny = (e.clientY - r.top) / r.height - 0.5
+          chips.forEach((c) => { c.x(nx * c.depth); c.y(ny * c.depth) })
+        }, { passive: true })
+      }
+
       function activateSteps(steps: HTMLElement[], progress: number) {
         const active = Math.min(steps.length, Math.floor(progress * steps.length) + (progress > 0 ? 1 : 0))
         steps.forEach((step, i) => {
@@ -308,7 +352,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         if (node.getBoundingClientRect().bottom < 0) node.textContent = node.dataset.v3Count || node.textContent
       })
       // Services fail-safe: cards/head always visible.
-      el.querySelectorAll<HTMLElement>("[data-v3-services] [data-reveal], [data-v3-htrack] > *").forEach((node) => {
+      el.querySelectorAll<HTMLElement>("[data-v3-services] [data-reveal], [data-v3-deck] .v3-deck-card").forEach((node) => {
         gsap.set(node, { clearProps: "opacity,visibility" })
         node.style.opacity = "1"
         node.style.visibility = "visible"
@@ -357,6 +401,19 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           <div className="v3-pixels absolute inset-0 opacity-25" />
         </div>
 
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
+          {SERVICES.slice(0, 4).map((sv, i) => (
+            <span
+              key={sv.slug}
+              data-v3-chip
+              data-depth={14 + i * 10}
+              className="v3-chip absolute rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white"
+              style={{ top: `${18 + i * 19}%`, insetInlineEnd: `${4 + (i % 2) * 7}%` }}
+            >
+              {t(sv.title)}
+            </span>
+          ))}
+        </div>
         <div className="relative mx-auto w-full max-w-6xl">
           <p
             data-v3-badge
@@ -454,17 +511,19 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             <div data-v3-hprogress className="v3-hprogress absolute inset-0 rounded-full bg-brand" />
           </div>
         </div>
-        <div>
-          <div data-v3-htrack data-reveal-group className="v3-htrack">
-            {SERVICES.map((s, i) => {
-              const Icon = SERVICE_ICONS[s.icon]
-              return (
+        <div data-v3-deck className="v3-deck">
+          {SERVICES.map((s, i) => {
+            const Icon = SERVICE_ICONS[s.icon]
+            const violet = i % 2 === 1
+            return (
+              <div key={s.slug} className="v3-deck-slot" style={{ top: `calc(88px + ${i * 16}px)`, zIndex: i + 1 }}>
                 <a
-                  key={s.slug}
                   href={`#/services/${s.slug}`}
                   dir={ar ? "rtl" : "ltr"}
-                  className="v3-card group flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
+                  data-v3-tilt
+                  className={`v3-card v3-deck-card group grid overflow-hidden rounded-[2rem] border shadow-2xl md:grid-cols-2 ${violet ? "border-violet-400/40 text-white" : "border-border bg-surface"}`}
                 >
+                  <span aria-hidden className="v3-spot" />
                   <div className="relative overflow-hidden">
                     <img
                       src={SERVICE_IMG[s.slug]}
@@ -473,28 +532,28 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                       height={800}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[16/10] w-full object-cover"
+                      className="h-full min-h-56 w-full object-cover"
                     />
                     <span className="absolute start-4 top-4 rounded-full bg-background/85 px-3 py-1 font-display text-sm font-extrabold text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
-                      <Icon className="h-5 w-5" aria-hidden />
+                  <div className="relative flex flex-col p-7 sm:p-10">
+                    <span className={`grid h-12 w-12 place-items-center rounded-2xl ${violet ? "bg-white/15 text-white" : "bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]"}`}>
+                      <Icon className="h-6 w-6" aria-hidden />
                     </span>
-                    <h3 className="mt-4 font-display text-xl font-bold">{t(s.title)}</h3>
-                    <p className="mt-1 font-medium text-accent">{t(s.headline)}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(s.desc)}</p>
-                    <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-accent transition group-hover:brightness-125">
+                    <h3 className="mt-5 font-display text-2xl font-extrabold sm:text-3xl">{t(s.title)}</h3>
+                    <p className={`mt-2 font-medium ${violet ? "text-violet-200" : "text-accent"}`}>{t(s.headline)}</p>
+                    <p className={`mt-3 leading-relaxed ${violet ? "text-white/85" : "text-muted-foreground"}`}>{t(s.desc)}</p>
+                    <span className={`mt-auto inline-flex min-h-11 items-center gap-1.5 pt-6 text-sm font-semibold ${violet ? "text-white" : "text-accent"}`}>
                       {ar ? "اكتشف الخدمة" : "Explore service"}
                       <ArrowUpRight className="v3-arrow h-4 w-4" aria-hidden />
                     </span>
                   </div>
                 </a>
-              )
-            })}
-          </div>
+              </div>
+            )
+          })}
         </div>
       </section>
 
@@ -557,7 +616,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
           {CASES.map((c, i) => (
             <article
               key={c.client}
-              className="v3-card group overflow-hidden rounded-[1.75rem] border border-border bg-surface"
+              data-v3-tilt className="v3-card group relative overflow-hidden rounded-[1.75rem] border border-border bg-surface"
             >
               <div className="overflow-hidden">
                 <img
