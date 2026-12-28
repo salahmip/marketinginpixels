@@ -445,7 +445,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO ================= */}
       <section
         data-v5-hero
-        className="relative flex min-h-svh items-center overflow-hidden px-5 pb-20 pt-32 text-white sm:pt-36"
+        className="relative flex min-h-svh items-center overflow-hidden px-5 pb-14 pt-28 text-white sm:pt-32"
       >
         <div aria-hidden data-v5-hero-bg className="absolute inset-0">
           {[IMG_STUDIO, IMG_SOCIAL, IMG_BRANDING, IMG_WEBSITE, IMG_ADS].map((src, i) => (
@@ -476,7 +476,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
               {t(UI.heroBadge)}
             </p>
             <h1
-              className="mt-6 font-display text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
+              className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
               aria-label={t(UI.heroTitle)}
             >
               <span aria-hidden>
@@ -488,11 +488,11 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
             </h1>
             <p
               data-v5-hero-sub
-              className="mt-6 max-w-2xl text-lg text-white/85"
+              className="mt-5 max-w-2xl text-lg text-white/85"
             >
               {t(UI.heroSub)}
             </p>
-            <div data-v5-hero-cta className="mt-9 flex flex-wrap items-center gap-3">
+            <div data-v5-hero-cta className="mt-7 flex flex-wrap items-center gap-3">
               <span>
                 <a
                   href={waLink(t(UI.waHero))}

@@ -197,7 +197,6 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         gsap.from(node, {
           x: head ? (ar ? 56 : -56) : 0,
           y: head ? 0 : 28,
-          opacity: 0,
           duration: 0.75,
           ease: "power3.out",
           immediateRender: false,
@@ -213,7 +212,6 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       gsap.utils.toArray<HTMLElement>("[data-reveal-group]").forEach((group) => {
         gsap.from(group.children, {
           y: 28,
-          opacity: 0,
           duration: 0.65,
           ease: "power3.out",
           stagger: 0.08,
@@ -257,8 +255,9 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         const track = el.querySelector<HTMLElement>("[data-v3-htrack]")
         const hSection = el.querySelector<HTMLElement>("[data-v3-hsection]")
         if (track && hSection) {
+          const viewport = hSection.querySelector<HTMLElement>(".v3-hviewport")
           const distance = () =>
-            Math.max(0, track.scrollWidth - document.documentElement.clientWidth)
+            Math.max(0, track.scrollWidth - (viewport?.clientWidth || document.documentElement.clientWidth))
           gsap.to(track, {
             x: () => -distance(),
             ease: "none",
@@ -267,9 +266,12 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
               start: "top top",
               end: () => `+=${distance()}`,
               pin: true,
-              scrub: 0.6,
+              pinSpacing: true,
+              pinType: "fixed",
+              scrub: true,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              refreshPriority: 2,
             },
           })
           gsap.to("[data-v3-hprogress]", {
@@ -279,8 +281,9 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
               trigger: hSection,
               start: "top top",
               end: () => `+=${distance()}`,
-              scrub: 0.6,
+              scrub: true,
               invalidateOnRefresh: true,
+              refreshPriority: 2,
             },
           })
         }
@@ -295,8 +298,11 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
             start: "top top",
             end: "+=1000",
             pin: true,
-            scrub: 0.5,
+            pinSpacing: true,
+            pinType: "fixed",
+            scrub: true,
             anticipatePin: 1,
+            refreshPriority: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => activateSteps(steps, self.progress),
             onLeave: () => activateSteps(steps, 1),
@@ -354,6 +360,13 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       el.querySelectorAll<HTMLElement>("[data-v3-count]").forEach((node) => {
         if (node.getBoundingClientRect().bottom < 0) node.textContent = node.dataset.v3Count || node.textContent
       })
+      // Services fail-safe: cards/head always visible, pin recalculated.
+      el.querySelectorAll<HTMLElement>("[data-v3-hsection] [data-reveal], [data-v3-htrack] > *").forEach((node) => {
+        gsap.set(node, { clearProps: "opacity,visibility" })
+        node.style.opacity = "1"
+        node.style.visibility = "visible"
+      })
+      ScrollTrigger.refresh()
       const process = el.querySelector<HTMLElement>("[data-v3-process]")
       if (process && process.getBoundingClientRect().bottom < 0) {
         el.querySelectorAll<HTMLElement>("[data-v3-step]").forEach((s) => {

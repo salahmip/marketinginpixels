@@ -490,7 +490,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           the image panel keeps white text on a dark overlay. In RTL the grid
           flips, so text stays on the start side and the panel on the end side. */}
       <section data-v4-hero className="relative grid overflow-hidden lg:min-h-svh lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="relative flex items-center justify-end px-5 pb-12 pt-32 sm:pt-36 lg:py-36 lg:pe-14">
+        <div className="relative flex items-center justify-end px-5 pb-10 pt-28 sm:pt-32 lg:py-28 lg:pe-14">
           <div aria-hidden data-v4-depth="8" className="v4-pixels absolute -inset-4 opacity-20" />
           <div className="relative w-full max-w-[38rem]">
             <p
@@ -501,7 +501,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
               {t(UI.heroBadge)}
             </p>
             <h1
-              className="mt-6 font-display text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
+              className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
               aria-label={heroTitle}
             >
               <span aria-hidden>
@@ -511,10 +511,10 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
                 />
               </span>
             </h1>
-            <p data-v4-hero-sub className="mt-6 max-w-2xl text-lg text-muted-foreground">
+            <p data-v4-hero-sub className="mt-5 max-w-2xl text-lg text-muted-foreground">
               {t(UI.heroSub)}
             </p>
-            <div data-v4-hero-cta className="mt-9 flex flex-wrap items-center gap-3">
+            <div data-v4-hero-cta className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={waLink(t(UI.waHero))}
                 target="_blank"
@@ -544,7 +544,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           </div>
         </div>
 
-        <div data-v4-panel className="relative min-h-[52svh] overflow-hidden lg:min-h-full">
+        <div data-v4-panel className="relative min-h-[36svh] overflow-hidden lg:min-h-full">
           <div data-v4-stack data-v4-depth="12" className="absolute inset-0 will-change-transform">
             {HERO_SLIDES.map((src, i) => (
               <img
