@@ -41,7 +41,6 @@ import {
   IMG_MULTIMEDIA,
   IMG_ROSEWATER,
   IMG_SOCIAL,
-  IMG_STUDIO,
   IMG_WHY_LIGHT,
   IMG_WEBSITE,
 } from "../assets/generated"
@@ -564,9 +563,8 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                         <span className="mt-0.5 block text-sm text-violet-200">{t(SERVICES[3].headline)}</span>
                       </span>
                     </span>
-                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-3 py-1 font-display text-sm font-extrabold">
-                      01
-                      <ArrowUpRight className="flip h-3.5 w-3.5" aria-hidden />
+                    <span className="flex shrink-0 items-center rounded-full bg-white/15 p-2">
+                      <ArrowUpRight className="flip h-4 w-4" aria-hidden />
                     </span>
                   </div>
                   <svg
@@ -631,43 +629,14 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                         <span className="mt-0.5 block text-sm text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[4].headline)}</span>
                       </span>
                     </span>
-                    <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#ede9fe] px-3 py-1 font-display text-sm font-extrabold text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
-                      02
-                      <ArrowUpRight className="flip h-3.5 w-3.5" aria-hidden />
+                    <span className="flex shrink-0 items-center rounded-full bg-[#ede9fe] p-2 text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
+                      <ArrowUpRight className="flip h-4 w-4" aria-hidden />
                     </span>
                   </div>
-                  <div className="v3-depth-1 relative mt-4 grid grid-cols-3 gap-2.5 [&>*]:min-w-0">
-                    <span className="relative block aspect-square w-full overflow-hidden rounded-2xl">
-                      {[IMG_SOCIAL, IMG_MULTIMEDIA, IMG_STUDIO].map((src, i) => (
-                        <img
-                          key={src}
-                          src={src}
-                          alt=""
-                          width={320}
-                          height={320}
-                          loading="lazy"
-                          decoding="async"
-                          className="v3-slide absolute inset-0 h-full w-full object-cover"
-                          style={{ animationDelay: `${i * 5}s` }}
-                        />
-                      ))}
-                    </span>
-                    {[IMG_MULTIMEDIA, IMG_BRANDING].map((src) => (
-                      <img
-                        key={src}
-                        src={src}
-                        alt=""
-                        width={320}
-                        height={320}
-                        loading="lazy"
-                        decoding="async"
-                        className="block aspect-square h-full w-full min-w-0 rounded-2xl object-cover transition duration-500 group-hover:scale-[1.04]"
-                      />
-                    ))}
-                  </div>
-                  <div className="v3-depth-3 relative mt-4 flex flex-wrap gap-2">
-                    {SERVICES[4].items[lang].slice(0, 3).map((item) => (
-                      <span key={item} className="rounded-full bg-[#ede9fe] px-3 py-1 text-xs font-medium text-[#4c1d95] dark:bg-white/10 dark:text-[#c4b5fd]">
+                  <div className="v3-depth-3 relative mt-5 grid gap-2.5">
+                    {SERVICES[4].items[lang].map((item) => (
+                      <span key={item} className="flex items-center gap-2.5 rounded-2xl bg-[#f3efff] px-4 py-3 text-sm font-medium text-[#4c1d95] dark:bg-white/5 dark:text-[#c4b5fd]">
+                        <Check className="h-4 w-4 shrink-0 text-[#7c3aed] dark:text-[#a78bfa]" aria-hidden />
                         {item}
                       </span>
                     ))}
@@ -693,9 +662,6 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                     <span className="min-w-0">
                       <span className="block font-display font-bold leading-tight">{t(SERVICES[2].title)}</span>
                       <span className="mt-0.5 block text-sm text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[2].headline)}</span>
-                    </span>
-                    <span className="ms-auto shrink-0 rounded-full bg-white px-2.5 py-1 font-display text-xs font-extrabold text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
-                      03
                     </span>
                   </div>
                   <div className="v3-depth-1 relative mt-4 flex items-center gap-3">
@@ -728,7 +694,6 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                       <span className="block font-display text-sm font-bold leading-tight">{t(SERVICES[5].title)}</span>
                       <span className="mt-0.5 block text-xs text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[5].headline)}</span>
                     </span>
-                    <span className="ms-auto shrink-0 rounded-full bg-[#ede9fe] px-2.5 py-1 font-display text-xs font-extrabold text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">04</span>
                   </div>
                 </article>
               </div>

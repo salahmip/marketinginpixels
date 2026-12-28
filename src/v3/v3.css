@@ -25,8 +25,6 @@
 
 /* Hero rotating backgrounds: crossfade + slow zoom, pure CSS.
    5 slides x 5s = 25s loop, runs before GSAP loads. */
-.v3-slide{opacity:0;animation:v3-slide 25s linear infinite;will-change:opacity,transform}
-@keyframes v3-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 
 /* Stats band: lavender in light, dark violet surface in dark (not a bright
    light slab), readable violet numbers, no splitting lines. */
