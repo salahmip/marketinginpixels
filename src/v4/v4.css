@@ -1,0 +1,41 @@
+/* V4-only styles. Transform/opacity/clip-path motion only; no blur filters. */
+
+/* Word-mask reveal: wrapper clips, inner word translates. Words stay whole,
+   so Arabic letter joining is never broken. The inline-end padding is the
+   word space itself (no extra margin), keeping spacing correct in EN + AR. */
+.v4-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em;padding-inline-end:.28em}
+.v4-mask:last-child{padding-inline-end:0}
+.v4-word{display:inline-block;will-change:transform}
+
+/* Pixel grid backdrop (brand motif) */
+.v4-pixels{background-image:radial-gradient(circle,var(--brand) 1.5px,transparent 1.6px);background-size:30px 30px}
+.v4-fade{background:radial-gradient(circle at 50% 40%,transparent 0%,var(--background) 74%)}
+
+/* Gradient emphasis words, theme-aware stops for contrast on both themes */
+.v4-grad{background:linear-gradient(90deg,#a78bfa,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=light] .v4-grad{background:linear-gradient(90deg,#6d28d9,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Hero image panel: first slide visible by default (no-JS / reduced-motion
+   safe), later slides clipped away until the GSAP clip-path wipe reveals them. */
+.v4-slide{clip-path:inset(0 0 0 0);will-change:clip-path}
+.v4-slide:not(:first-child){clip-path:inset(0 0 0 100%)}
+
+/* Marquees: GSAP drives transform so scroll velocity can steer speed/direction.
+   Static (first half visible) until JS runs. */
+.v4-mq{overflow:hidden}
+.v4-mq-track{display:flex;width:max-content;will-change:transform}
+
+/* Card image zoom on hover (transform only) */
+.v4-card img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover) and (pointer:fine){
+  .v4-card:hover img{transform:scale(1.06)}
+}
+
+/* Process progress line (scaleX driven by ScrollTrigger scrub) */
+.v4-progress{transform:scaleX(0);transform-origin:left}
+[dir=rtl] .v4-progress{transform-origin:right}
+
+@media (prefers-reduced-motion:reduce){
+  .v4-card img{transition:none}
+  .v4-card:hover img{transform:none}
+}

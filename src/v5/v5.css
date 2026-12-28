@@ -1,0 +1,65 @@
+/* V5-only styles. Loaded with the lazy V5 chunk, never in the V1 bundle.
+   Transform/opacity motion only; no blur or backdrop filters. */
+
+/* Word-mask reveal: wrapper clips, inner word translates. Words stay whole,
+   so Arabic letter joining is never broken. */
+.v5-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.1em;margin-top:-.1em;padding-bottom:.14em;margin-bottom:-.14em;padding-inline-end:.06em}
+.v5-word{display:inline-block;will-change:transform}
+
+/* Pixel grid backdrop (brand motif), faded with a gradient mask overlay div */
+.v5-pixels{background-image:radial-gradient(circle,var(--brand) 1.5px,transparent 1.6px);background-size:30px 30px}
+.v5-fade{background:radial-gradient(circle at 50% 40%,transparent 0%,var(--background) 74%)}
+.v5-glow{background:radial-gradient(circle,rgba(167,139,250,.32),rgba(139,92,246,.12) 45%,transparent 70%)}
+
+/* Gradient emphasis word, same palette as V1 h1 */
+.v5-grad{background:linear-gradient(90deg,#6d28d9,#a78bfa,#8b5cf6,#c4b5fd,#6d28d9);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v5-pan 5s ease-in-out infinite}
+@keyframes v5-pan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* Services marquee: CSS only, transform only */
+.v5-mq{overflow:hidden}
+.v5-mq-track{display:flex;width:max-content;animation:v5-mq 26s linear infinite}
+@keyframes v5-mq{to{transform:translateX(-50%)}}
+
+
+/* Service card: image zoom + arrow slide on hover (transform only) */
+.v5-card img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.v5-card:hover img{transform:scale(1.06)}
+.v5-card .v5-arrow{transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease}
+.v5-card:hover .v5-arrow{transform:translate(3px,-3px);background:var(--brand);color:#fff}
+[dir=rtl] .v5-card:hover .v5-arrow{transform:translate(-3px,-3px) scaleX(-1)}
+[dir=rtl] .v5-arrow{transform:scaleX(-1)}
+@media (hover:none){.v5-card:hover img{transform:none}}
+
+/* Process progress line (scaleX driven by ScrollTrigger scrub) */
+.v5-progress{transform:scaleX(0);transform-origin:left}
+[dir=rtl] .v5-progress{transform-origin:right}
+
+
+/* Hero background revolution: full-picture slides crossfade + slow zoom.
+   Pure CSS so it runs even before GSAP loads; 5 slides x 5s = 25s loop. */
+.v5-slide{opacity:0;animation:v5-slide 25s linear infinite;will-change:opacity,transform}
+@keyframes v5-slide{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+
+[data-v5-hero] h1,[data-v5-hero] p{text-shadow:0 2px 24px rgba(10,4,28,.65)}
+
+.v5-tm-track{animation-duration:55s}
+.v5-mq:hover .v5-tm-track{animation-play-state:paused}
+
+/* ---- V5 additions ---- */
+/* Big ghost section number (scrub parallax via GSAP transform) */
+.v5-num{position:absolute;inset-inline-start:0;top:-.55em;z-index:0;pointer-events:none;user-select:none;font-family:var(--font-display,inherit);font-size:clamp(4.5rem,10vw,7.5rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--brand);opacity:.13}
+/* Stats lavender band: centered, no splitting lines, dark text readable in both themes */
+.v5-stats{background:linear-gradient(135deg,#e6dcfb 0%,#d9c8f7 55%,#efe8ff 100%)}
+/* Cards: hover lift + border glow (transform/border/shadow only) */
+.v5-card{transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .45s ease}
+.v5-card:hover{transform:translateY(-6px);border-color:var(--brand);box-shadow:0 24px 50px -18px var(--glow)}
+/* Industries pills: hover fill */
+.v5-pill{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+.v5-pill:hover{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 16px 36px -14px var(--glow)}
+@media (hover:none){.v5-card:hover{transform:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){
+  .v5-mq-track,.v5-slide{animation:none}
+  .v5-slide:first-child{opacity:1}
+  .v5-card,.v5-pill{transition:none}
+}
+.v5-num-cta{top:.05em;inset-inline-start:.25em}
