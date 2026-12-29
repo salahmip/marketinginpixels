@@ -97,3 +97,11 @@
 /* Hero background: lavender wash light, deep violet dark (no white/grey glow) */
 .v3-hero{background:linear-gradient(160deg,#f3efff 0%,#fbfaff 55%,#efe9fd 100%)}
 [data-theme=dark] .v3-hero{background:linear-gradient(160deg,#150b2e 0%,#08070c 55%,#100826 100%)}
+/* Mobile hero cards: sequential full-width stack, no overlap/clipping */
+@media (max-width:639px){
+.v3-hero-stage{height:auto!important;display:flex;flex-direction:column;gap:1rem;max-width:100%}
+.v3-hero-stage .v3-tilt-wrap{position:relative!important;inset:auto!important;width:100%!important;transform:none!important}
+.v3-hero-stage [data-v3-hero-card]{transform:none!important;width:100%}
+.v3-hero-stage .v3-float{animation:none}
+.v3-hero-stage .v3-depth-1,.v3-hero-stage .v3-depth-2,.v3-hero-stage .v3-depth-3{transform:none}
+}

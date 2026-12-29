@@ -123,3 +123,11 @@
 @media (hover:none){.v4-root a:hover,.v4-root button:hover{transform:none}}
 
 .text-center .v4-headclip h2::before{margin-inline:auto}
+/* Mobile hero cards: sequential full-width stack, no overlap/clipping (SN screenshot Arabic dark) */
+@media (max-width:639px){
+.v4-hero-stage{height:auto!important;display:flex;flex-direction:column;gap:1rem;max-width:100%}
+.v4-hero-stage .v4-tilt-wrap{position:relative!important;inset:auto!important;width:100%!important;transform:none!important}
+.v4-hero-stage [data-v4-hero-card]{transform:none!important;width:100%}
+.v4-hero-stage .v4-float{animation:none}
+.v4-hero-stage .v4-depth-1,.v4-hero-stage .v4-depth-2,.v4-hero-stage .v4-depth-3{transform:none}
+}

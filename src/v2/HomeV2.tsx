@@ -310,7 +310,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
   }, [lang])
 
   return (
-    <div ref={root}>
+    <div ref={root} className="overflow-x-clip">
       {/* ================= HERO ================= */}
       <section
         data-v2-hero
@@ -440,7 +440,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               key={s.slug}
               href={`#/services/${s.slug}`}
               data-v2-tilt
-              className="v2-card group flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
+              className="v2-card group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -601,7 +601,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             {[0, 1].map((half) => (
               <div key={half} className="flex gap-5 pe-5" aria-hidden={half === 1}>
                 {TESTIMONIALS.map((tm) => (
-                  <figure key={`${half}-${tm.name}`} className="flex w-[85vw] max-w-md shrink-0 flex-col rounded-[1.75rem] border border-border bg-surface p-7" dir={ar ? "rtl" : "ltr"}>
+                  <figure key={`${half}-${tm.name}`} className="flex w-[calc(100vw-2.5rem)] max-w-md shrink-0 flex-col rounded-[1.75rem] border border-border bg-surface p-7" dir={ar ? "rtl" : "ltr"}>
                     <span role="img" className="flex gap-1 text-accent" aria-label="5 stars">
                       {[0, 1, 2, 3, 4].map((i) => (
                         <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
