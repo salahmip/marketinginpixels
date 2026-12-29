@@ -176,3 +176,16 @@
 .v4-cta .v4-pixels{opacity:.35}
 .v4-cta .v4-fade{display:none}
 @media(max-width:639px){.v4-root h2.v4-display{font-size:2.3rem}.v4-client{min-height:8rem}}
+
+/* ===== V4 redesign: dark centered hero, clean editorial ===== */
+.v4-hero{background:linear-gradient(160deg,#150b2e,#08070c 55%,#100826);color:#fff}
+.v4-hero h1{font-size:clamp(2.8rem,8vw,6.5rem);line-height:1.05}
+.v4-hero .v4-word{color:#fff}
+.v4-hero .v4-mask:nth-child(5) .v4-word{color:#c4b5fd}
+[dir=rtl] .v4-hero .v4-mask:nth-child(2) .v4-word{color:#c4b5fd}
+.v4-root h2.v4-display{font-size:clamp(2.2rem,5vw,3.8rem)}
+.v4-svc-row{transition:background-color .35s ease}
+@media(hover:hover) and (pointer:fine){.v4-svc-row:hover{background:rgba(124,58,237,.05)}}
+.v4-step{border:0;border-top:3px solid var(--border);border-radius:0;background:transparent;padding-inline:0}
+.v4-step:hover{transform:none;border-color:#7c3aed}
+@media(max-width:639px){.v4-hero h1{font-size:2.7rem}}

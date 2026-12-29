@@ -219,7 +219,7 @@ function HeroShader() {
     resize();window.addEventListener("resize",resize)
     const frame=(now:number)=>{if(!visible||document.hidden){running=false;return}
       gl.uniform1f(uT,now/1000);gl.uniform2f(uR,canvas.width,canvas.height)
-      gl.uniform1f(uDark,document.documentElement.dataset.theme==="dark"?1:0)
+      gl.uniform1f(uDark,1)
       gl.drawArrays(gl.TRIANGLES,0,3);raf=requestAnimationFrame(frame)}
     const start=()=>{if(!running){running=true;raf=requestAnimationFrame(frame)}}
     const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)start()},{threshold:0})
@@ -244,44 +244,13 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       /* ---------- Hero entrance (above the fold, runs immediately) ---------- */
       // Hero cards keep a slight mockup rotation at rest (data-v4-base-rot);
       // entrance and hover return to it, never to 0.
-      gsap.set("[data-v4-hero-card]", {
-        rotation: (_i: number, t: HTMLElement) => Number(t.dataset.v4BaseRot || 0),
-      })
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
         .from("[data-v4-badge]", { y: 16, duration: 0.5, clearProps: "transform" })
         .from("[data-v4-word]", { yPercent: 115, duration: 0.85, stagger: 0.07, clearProps: "transform" }, "-=0.25")
         .from("[data-v4-hero-sub]", { y: 24, duration: 0.6, clearProps: "transform" }, "-=0.45")
         .from("[data-v4-hero-cta] > *", { y: 20, duration: 0.5, stagger: 0.09, clearProps: "transform" }, "-=0.35")
-        .from("[data-v4-hero-card]", { y: 44, rotation: (_i: number, t: HTMLElement) => Number(t.dataset.v4BaseRot || 0) + 2.5, duration: 0.9, stagger: 0.14 }, "-=0.55")
-
-      /* ---------- Hero chart: line draws itself, dot rides it, loops ----------
-         Path is fully drawn in JSX, so no-JS / reduced-motion shows it static. */
-      const chartPath = el.querySelector<SVGPathElement>("[data-v4-chart-path]")
-      const chartDot = el.querySelector<SVGCircleElement>("[data-v4-chart-dot]")
-      const chartArea = el.querySelector<SVGPathElement>("[data-v4-chart-area]")
-      if (chartPath && chartDot) {
-        const len = chartPath.getTotalLength()
-        const draw = { p: 0 }
-        const placeDot = () => {
-          const pt = chartPath.getPointAtLength(draw.p * len)
-          chartDot.setAttribute("cx", String(pt.x))
-          chartDot.setAttribute("cy", String(pt.y))
-        }
-        gsap.set(chartPath, { strokeDasharray: len })
-        gsap
-          .timeline({ repeat: -1, repeatDelay: 0.9, defaults: { ease: "power2.inOut" } })
-          .set(chartPath, { strokeDashoffset: len })
-          .set(chartDot, { opacity: 1 })
-          .fromTo(draw, { p: 0 }, { p: 1, duration: 2.6, onUpdate: placeDot }, 0)
-          .to(chartPath, { strokeDashoffset: 0, duration: 2.6 }, 0)
-          .fromTo(chartArea, { opacity: 0.04 }, { opacity: 0.18, duration: 2.6 }, 0)
-          .to(chartDot, { scale: 1.6, transformOrigin: "center", duration: 0.28, yoyo: true, repeat: 1 })
-          .to({}, { duration: 0.7 })
-          .to([chartPath, chartDot, chartArea], { opacity: 0, duration: 0.45 })
-          .set([chartPath, chartArea], { opacity: 1 })
-          .set(chartDot, { scale: 1 })
-      }
+        .from("[data-v4-hero-avatars]", { y: 16, duration: 0.5, clearProps: "transform" }, "-=0.3")
 
       /* ---------- Reveals: NEVER stay invisible ----------
          immediateRender:false means nothing is hidden before its trigger;
@@ -345,8 +314,6 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
         scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.3 } })
       gsap.to("[data-v4-hero-copy]", { y: -36, ease: "none",
         scrollTrigger: { trigger: "[data-v4-hero]", start: "top top", end: "bottom top", scrub: true } })
-      gsap.to("[data-v4-hero-stage]", { y: 44, ease: "none",
-        scrollTrigger: { trigger: "[data-v4-hero]", start: "top top", end: "bottom top", scrub: true } })
 
       /* ---------- Process line scrub ----------
          Process stays in normal flow; the line scrubs scaleX only and
@@ -375,7 +342,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           // +-10deg X); grid cards stay subtler. Perspective lives on the
           // parent wrapper (.v4-tilt-wrap) + preserve-3d chain in v4.css,
           // float animation is on a separate wrapper so it never fights tilt.
-          const heroCard = card.hasAttribute("data-v4-hero-card")
+          const heroCard = false
           const maxY = heroCard ? 24 : 12
           const maxX = heroCard ? 20 : 12
           gsap.set(card, { transformPerspective: 1200 })
@@ -406,21 +373,6 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
             if (heroCard) delete el.dataset.v4CardHover
           })
         })
-        const hero = el.querySelector<HTMLElement>("[data-v4-hero]")
-        const chips = gsap.utils.toArray<HTMLElement>("[data-v4-parallax]").map((chip) => ({
-          depth: Number(chip.dataset.depth || 16),
-          x: gsap.quickTo(chip, "x", { duration: 0.7, ease: "power3.out" }),
-          y: gsap.quickTo(chip, "y", { duration: 0.7, ease: "power3.out" }),
-        }))
-        hero?.addEventListener("mousemove", (e) => {
-          // Parallax shifting wrappers under the cursor caused enter/leave
-          // loops between overlapping cards; freeze it while a card is hovered.
-          if (el.dataset.v4CardHover) return
-          const r = hero.getBoundingClientRect()
-          const nx = (e.clientX - r.left) / r.width - 0.5
-          const ny = (e.clientY - r.top) / r.height - 0.5
-          chips.forEach((c) => { c.x(nx * c.depth); c.y(ny * c.depth) })
-        }, { passive: true })
       }
 
       function activateSteps(steps: HTMLElement[], progress: number) {
@@ -529,264 +481,54 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
   return (
     <div ref={root} className="v4-root overflow-x-clip">
       <div aria-hidden data-v4-scroll-progress className="v4-scroll-progress" />
-      {/* ================= HERO (mockup 1: light, stacked floating cards) ================= */}
-      <section
-        data-v4-hero
-        className="v4-hero relative overflow-hidden px-5 pb-14 sm:px-8 pt-28 text-foreground sm:pb-20 sm:pt-32"
-      >
-        <div aria-hidden className="v4-pixels absolute inset-0 opacity-[0.13]" />
+      {/* ================= HERO V4: full-screen dark WebGL, centered ================= */}
+      <section data-v4-hero className="v4-hero relative flex min-h-[100svh] flex-col overflow-hidden px-5 pt-32 text-white sm:px-8 sm:pt-36">
         <HeroShader />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* ---- Left: badge, headline, sub, buttons, avatars (6 of 12 cols) ---- */}
-          <div data-v4-hero-copy className="lg:col-span-6">
-            <p
-              data-v4-badge
-              className="inline-flex items-center gap-2 rounded-full border border-[#d9ccf7] bg-white/80 px-4 py-1.5 text-sm font-semibold text-[#4c1d95] dark:border-white/15 dark:bg-white/10 dark:text-[#c4b5fd] shadow-sm"
-            >
-              <Sparkles className="h-4 w-4 text-[#7c3aed]" aria-hidden />
-              {t(UI.heroBadge)}
-            </p>
-            <h1
-              className="mt-6 font-display text-5xl font-extrabold leading-[1.12] tracking-tight sm:text-6xl lg:text-7xl"
-              aria-label={t(UI.heroTitle)}
-            >
-              <span aria-hidden>
-                <MaskedWords text={t(UI.heroTitle)} violetIndex={ar ? 1 : 4} />
-              </span>
-            </h1>
-            <p data-v4-hero-sub className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {t(UI.heroSub)}
-            </p>
-            <div data-v4-hero-cta className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={waLink(t(UI.waHero))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#6d28d9] px-7 font-semibold text-white shadow-lg shadow-[#6d28d9]/30 transition hover:bg-[#5b21b6]"
-              >
-                <MessageCircle className="h-5 w-5" aria-hidden />
-                {t(UI.heroCta)}
-              </a>
-              <a
-                href="#/services"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d9ccf7] bg-white px-7 font-semibold text-[#17102e] shadow-sm transition hover:border-[#7c3aed] dark:border-white/15 dark:bg-surface dark:text-foreground"
-              >
-                {t(UI.heroCta2)}
-                <ArrowUpRight className="flip h-4 w-4 text-[#7c3aed]" aria-hidden />
-              </a>
-            </div>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <span className="flex -space-x-3 rtl:space-x-reverse">
-                {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
-                  <img
-                    key={tm.name}
-                    src={AVATARS[tm.name]}
-                    alt=""
-                    width={44}
-                    height={44}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-11 w-11 rounded-full border-2 border-white object-cover dark:border-background shadow"
-                  />
-                ))}
-              </span>
-              <span>
-                <span aria-hidden className="flex gap-0.5 text-[#7c3aed]">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
-                </span>
-              </span>
-            </div>
+        <div aria-hidden className="v4-pixels absolute inset-0 opacity-20" />
+        <div data-v4-hero-copy className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center pb-16 text-center">
+          <p data-v4-badge className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-[#ddd3f7]">
+            <Sparkles className="h-4 w-4 text-[#c4b5fd]" aria-hidden />{t(UI.heroBadge)}
+          </p>
+          <h1 className="mt-7 font-display font-extrabold tracking-tight" aria-label={t(UI.heroTitle)}>
+            <span aria-hidden><MaskedWords text={t(UI.heroTitle)} violetIndex={ar ? 1 : 4} /></span>
+          </h1>
+          <p data-v4-hero-sub className="mt-6 max-w-2xl text-lg leading-relaxed text-[#d8d0ef]">{t(UI.heroSub)}</p>
+          <div data-v4-hero-cta className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <a href={waLink(t(UI.waHero))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#7c3aed] px-8 font-semibold text-white shadow-lg shadow-[#7c3aed]/40 transition hover:bg-[#6d28d9]">
+              <MessageCircle className="h-5 w-5" aria-hidden />{t(UI.heroCta)}
+            </a>
+            <a href="#/services" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 bg-white/5 px-8 font-semibold text-white transition hover:border-[#a78bfa]">
+              {t(UI.heroCta2)}<ArrowUpRight className="flip h-4 w-4 text-[#c4b5fd]" aria-hidden />
+            </a>
           </div>
-
-          {/* ---- Right: stacked overlapping floating cards ---- */}
-          <div data-v4-hero-stage className="v4-hero-stage relative mx-auto h-[760px] w-full max-w-[620px] sm:h-[790px] lg:col-span-6 lg:h-[810px]">
-            {/* Big violet card 01: Website Development & SEO + animated chart */}
-            <div data-v4-parallax data-depth="10" className="v4-tilt-wrap pointer-events-none absolute start-0 top-0 z-10 w-[82%] sm:w-[78%]">
-              <div className="v4-float pointer-events-none">
-                <article
-                  data-v4-hero-card
-                  data-v4-base-rot="-1.5"
-                  data-v4-tilt
-                  className="v4-tilt pointer-events-auto group relative rounded-[1.75rem] bg-gradient-to-br from-[#4c1d95] via-[#6d28d9] to-[#7c3aed] p-6 text-white shadow-2xl shadow-[#6d28d9]/40 sm:p-7"
-                >
-                  <span aria-hidden className="v4-spot" />
-                  <div className="v4-depth-2 relative flex items-start justify-between gap-4">
-                    <span className="flex items-center gap-3">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/15">
-                        <Globe className="h-6 w-6" aria-hidden />
-                      </span>
-                      <span>
-                        <span className="block font-display text-lg font-bold leading-tight">{t(SERVICES[3].title)}</span>
-                        <span className="mt-0.5 block text-sm text-violet-200">{t(SERVICES[3].headline)}</span>
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 items-center rounded-full bg-white/15 p-2">
-                      <ArrowUpRight className="flip h-4 w-4" aria-hidden />
-                    </span>
-                  </div>
-                  <svg
-                    aria-hidden
-                    viewBox="0 0 320 140"
-                    className="v4-depth-1 relative mt-5 h-28 w-full [direction:ltr] sm:h-32"
-                    fill="none"
-                  >
-                    {[20, 55, 90, 125].map((y) => (
-                      <line key={y} x1="0" y1={y} x2="320" y2={y} stroke="rgba(255,255,255,.16)" strokeDasharray="3 5" />
-                    ))}
-                    {[64, 128, 192, 256].map((x) => (
-                      <line key={x} x1={x} y1="0" x2={x} y2="140" stroke="rgba(255,255,255,.10)" strokeDasharray="3 5" />
-                    ))}
-                    <path
-                      data-v4-chart-area
-                      d="M0,118 C40,112 55,92 85,96 C115,100 140,70 170,74 C200,78 235,38 265,42 C290,45 305,28 320,14 L320,140 L0,140 Z"
-                      fill="rgba(255,255,255,.16)"
-                    />
-                    <path
-                      data-v4-chart-path
-                      d="M0,118 C40,112 55,92 85,96 C115,100 140,70 170,74 C200,78 235,38 265,42 C290,45 305,28 320,14"
-                      stroke="#ffffff"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                    <circle data-v4-chart-dot cx="0" cy="118" r="6" fill="#ffffff" stroke="#6d28d9" strokeWidth="3" />
-                  </svg>
-                  <div className="v4-depth-3 relative mt-4 flex flex-wrap gap-2 pe-[34%] sm:pe-[38%]">
-                    {SERVICES[3].items[lang].slice(0, 3).map((item) => (
-                      <span key={item} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="v4-depth-3 relative mt-5 border-t border-white/20 pe-[34%] pt-4 sm:pe-[38%]">
-                    <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium">
-                      {SERVICES[3].items[lang][3]}
-                    </span>
-                  </div>
-                </article>
+          <div data-v4-hero-avatars className="mt-10 flex items-center gap-4">
+            <span className="flex -space-x-3 rtl:space-x-reverse">
+              {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
+                <img key={tm.name} src={AVATARS[tm.name]} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 rounded-full border-2 border-[#1b0b3d] object-cover" />
+              ))}
+            </span>
+            <span aria-hidden className="flex gap-0.5 text-[#c4b5fd]">{[0,1,2,3,4].map((i)=>(<Star key={i} className="h-4 w-4 fill-current" />))}</span>
+          </div>
+        </div>
+        <div className="v4-mq relative -mx-5 border-t border-white/15 py-5 sm:-mx-8" dir="ltr" aria-hidden="true">
+          <div className="v4-mq-track">
+            {[0,1].map((half)=>(
+              <div key={half} className="flex items-center ps-5 sm:ps-8">
+                {[...SERVICES.map((sv)=>t(sv.title)), ar?"التصوير":"Photography", ar?"الفيديو":"Videography"].map((label)=>(
+                  <span key={`${half}-${label}`} className="flex items-center gap-6 pe-6 font-display text-lg font-semibold text-[#ddd3f7]">{label}<span className="h-2 w-2 shrink-0 bg-[#a78bfa]" /></span>
+                ))}
               </div>
-            </div>
-
-            {/* White card 02 overlapping bottom-end: Social Media Marketing */}
-            <div data-v4-parallax data-depth="22" className="v4-tilt-wrap pointer-events-none absolute bottom-44 end-0 z-20 w-[78%] sm:bottom-48 sm:w-[66%]">
-              <div className="v4-float pointer-events-none" style={{ animationDelay: "0.8s" }}>
-                <article
-                  data-v4-hero-card
-                  data-v4-base-rot="1.5"
-                  data-v4-tilt
-                  className="v4-tilt pointer-events-auto group relative rounded-[1.75rem] border border-[#e6defa] bg-white p-5 text-[#17102e] shadow-2xl shadow-[#6d28d9]/20 sm:p-6 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
-                >
-                  <span aria-hidden className="v4-spot" />
-                  <div className="v4-depth-2 relative flex items-start justify-between gap-3">
-                    <span className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#ede9fe] text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
-                        <MessagesSquare className="h-5 w-5" aria-hidden />
-                      </span>
-                      <span>
-                        <span className="block font-display font-bold leading-tight">{t(SERVICES[4].title)}</span>
-                        <span className="mt-0.5 block text-sm text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[4].headline)}</span>
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 items-center rounded-full bg-[#ede9fe] p-2 text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
-                      <ArrowUpRight className="flip h-4 w-4" aria-hidden />
-                    </span>
-                  </div>
-                  <div className="v4-depth-3 relative mt-5 grid gap-2.5">
-                    {SERVICES[4].items[lang].map((item) => (
-                      <span key={item} className="flex items-center gap-2.5 rounded-2xl bg-[#f3efff] px-4 py-3 text-sm font-medium text-[#4c1d95] dark:bg-white/5 dark:text-[#c4b5fd]">
-                        <Check className="h-4 w-4 shrink-0 text-[#7c3aed] dark:text-[#a78bfa]" aria-hidden />
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              </div>
-            </div>
-
-            {/* Card 03 bottom-start: Multimedia = photography / videography */}
-            <div data-v4-parallax data-depth="16" className="v4-tilt-wrap pointer-events-none absolute bottom-0 start-0 z-20 w-[72%] sm:w-[56%]">
-              <div className="v4-float pointer-events-none" style={{ animationDelay: "1.6s" }}>
-                <article
-                  data-v4-hero-card
-                  data-v4-base-rot="-2"
-                  data-v4-tilt
-                  className="v4-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-[#f3efff] p-4 text-[#17102e] shadow-xl shadow-[#6d28d9]/15 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
-                >
-                  <span aria-hidden className="v4-spot" />
-                  <div className="v4-depth-2 relative flex items-center gap-3">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-[#6d28d9] shadow-sm dark:bg-white/10 dark:text-[#c4b5fd]">
-                      <Camera className="h-5 w-5" aria-hidden />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-display font-bold leading-tight">{t(SERVICES[2].title)}</span>
-                      <span className="mt-0.5 block text-sm text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[2].headline)}</span>
-                    </span>
-                  </div>
-                  <div className="v4-depth-1 relative mt-3 flex items-center gap-3">
-                    <img src={IMG_MULTIMEDIA} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-14 w-20 shrink-0 rounded-2xl object-cover" />
-                    <span className="flex flex-wrap content-start items-start gap-1.5">
-                      {(lang === "ar" ? ["التصوير", "الفيديو"] : ["Photography", "Videography"]).map((item) => (
-                        <span key={item} className="inline-flex w-fit whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-medium leading-none text-[#4c1d95] dark:bg-white/10 dark:text-[#c4b5fd]">{item}</span>
-                      ))}
-                    </span>
-                  </div>
-                </article>
-              </div>
-            </div>
-
-            {/* Small card 04 bottom-end: Paid Advertising stays in hero */}
-            <div data-v4-parallax data-depth="26" className="v4-tilt-wrap pointer-events-none absolute bottom-0 end-0 z-10 w-[52%] sm:w-[40%]">
-              <div className="v4-float pointer-events-none" style={{ animationDelay: "2.2s" }}>
-                <article
-                  data-v4-hero-card
-                  data-v4-base-rot="2"
-                  data-v4-tilt
-                  className="v4-tilt pointer-events-auto group relative rounded-[1.5rem] border border-[#e6defa] bg-white p-4 text-[#17102e] shadow-xl shadow-[#6d28d9]/15 dark:border-white/10 dark:bg-[#1a1428] dark:text-foreground"
-                >
-                  <span aria-hidden className="v4-spot" />
-                  <div className="v4-depth-2 relative flex items-center gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#ede9fe] text-[#6d28d9] dark:bg-white/10 dark:text-[#c4b5fd]">
-                      <Target className="h-5 w-5" aria-hidden />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-display text-sm font-bold leading-tight">{t(SERVICES[5].title)}</span>
-                      <span className="mt-0.5 block text-xs text-[#554e6b] dark:text-muted-foreground">{t(SERVICES[5].headline)}</span>
-                    </span>
-                  </div>
-                </article>
-              </div>
-            </div>
-
+            ))}
           </div>
         </div>
       </section>
-
-      {/* Services marquee */}
-      <div className="v4-mq border-y border-border py-5" dir="ltr" aria-hidden="true">
-        <div className="v4-mq-track">
-          {[0, 1].map((half) => (
-            <div key={half} className="flex items-center ps-5 sm:ps-8">
-              {SERVICES.map((s) => (
-                <span
-                  key={`${half}-${s.slug}`}
-                  className="flex items-center gap-6 pe-6 font-display text-lg font-semibold text-muted-foreground"
-                >
-                  {t(s.title)}
-                  <span className="h-2 w-2 shrink-0 bg-brand" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* ================= STATS: lavender band, centered, no splitting lines ================= */}
       <section className="v4-stats">
         <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-14 sm:px-8 text-center sm:py-20 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label.en} data-reveal className="text-center">
-              <dd className="v4-stat-num whitespace-nowrap font-display text-4xl font-extrabold sm:text-5xl">
+              <dd className="v4-stat-num whitespace-nowrap font-display text-5xl font-extrabold sm:text-6xl lg:text-7xl">
                 <span data-v4-count={s.value}>{s.value}</span>
                 {s.suffix}
               </dd>
@@ -799,42 +541,21 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= SERVICES: normal grid cards, hover tilt/spotlight ================= */}
       <section data-v4-services className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
-        <div data-reveal-group className="v4-htrack">
+        <div data-reveal-group className="border-t border-border">
           {SERVICES.map((sv, i) => {
             const Icon = SERVICE_ICONS[sv.icon]
             return (
-              <a
-                key={sv.slug}
-                href={`#/services/${sv.slug}`}
-                data-v4-tilt
-                className="v4-card v4-svc group relative flex flex-col overflow-hidden rounded-[2rem] border border-border bg-surface shadow-sm"
-              >
-                <span aria-hidden className="v4-spot" />
-                <span className="relative block overflow-hidden">
-                  <img
-                    src={SERVICE_IMG[sv.slug]}
-                    alt={t(sv.title)}
-                    width={1280}
-                    height={800}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
-                  <span className="absolute start-4 top-4 rounded-full bg-background/85 px-3 py-1 font-display text-sm font-extrabold text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+              <a key={sv.slug} href={`#/services/${sv.slug}`} className="v4-svc-row group grid items-center gap-6 border-b border-border py-8 sm:py-10 lg:grid-cols-12">
+                <span className="font-display text-5xl font-extrabold text-[#c4b5fd] lg:col-span-1">{String(i+1).padStart(2,"0")}</span>
+                <span className="lg:col-span-6">
+                  <span className="flex items-center gap-3"><Icon className="h-6 w-6 text-accent" aria-hidden /><span className="font-display text-2xl font-bold sm:text-3xl">{t(sv.title)}</span></span>
+                  <span className="mt-2 block font-medium text-accent">{t(sv.headline)}</span>
+                  <span className="mt-2 block max-w-xl leading-relaxed text-muted-foreground">{t(sv.desc)}</span>
+                  <span className="mt-4 flex flex-wrap gap-2">{sv.items[lang].map((item)=>(<span key={item} className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-accent">{item}</span>))}</span>
+                  <span className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent">{ar?"اكتشف الخدمة":"Explore service"}<ArrowUpRight className="v4-arrow h-4 w-4" aria-hidden /></span>
                 </span>
-                <span className="relative flex flex-1 flex-col p-6">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
-                    <Icon className="h-5 w-5" aria-hidden />
-                  </span>
-                  <span className="mt-4 font-display text-xl font-bold">{t(sv.title)}</span>
-                  <span className="mt-1 font-medium text-accent">{t(sv.headline)}</span>
-                  <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(sv.desc)}</span>
-                  <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-semibold text-accent">
-                    {ar ? "اكتشف الخدمة" : "Explore service"}
-                    <ArrowUpRight className="v4-arrow h-4 w-4" aria-hidden />
-                  </span>
+                <span className="relative block overflow-hidden rounded-[1.75rem] lg:col-span-5">
+                  <img src={SERVICE_IMG[sv.slug]} alt={t(sv.title)} width={1280} height={800} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105" />
                 </span>
               </a>
             )
