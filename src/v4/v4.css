@@ -131,3 +131,48 @@
 .v4-hero-stage .v4-float{animation:none}
 .v4-hero-stage .v4-depth-1,.v4-hero-stage .v4-depth-2,.v4-hero-stage .v4-depth-3{transform:none}
 }
+
+/* ===== WOW editorial sections ===== */
+.v4-root h2.v4-display{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.03em}
+.v4-headclip h2::before{width:4.5rem;height:.45rem}
+/* dark violet bands (work + testimonials) both themes */
+.v4-band{background:linear-gradient(160deg,#1b0b3d,#0d0522 60%,#170a38);color:#f6f4fb}
+.v4-band .text-muted-foreground{color:#c4bce0!important}
+.v4-band .border-border{border-color:rgba(167,139,250,.28)!important}
+.v4-band .bg-surface{background:rgba(255,255,255,.06)!important}
+.v4-band .v4-headclip h2 span{color:#a78bfa!important}
+.v4-case img{aspect-ratio:16/10}
+.v4-case:hover img{transform:scale(1.08)}
+.v4-tm-card{font-size:1.05rem;backdrop-filter:none}
+.v4-tm-card blockquote{font-size:1.15rem;line-height:1.7}
+/* services asymmetric 12-col + hover fill */
+@media(min-width:1024px){
+.v4-htrack>*:nth-child(1),.v4-htrack>*:nth-child(4){grid-column:span 7}
+.v4-htrack>*:nth-child(2),.v4-htrack>*:nth-child(5){grid-column:span 5}
+.v4-htrack>*:nth-child(3),.v4-htrack>*:nth-child(6){grid-column:span 6}
+.v4-svc img{aspect-ratio:16/8}
+}
+.v4-svc{transition:background-color .45s ease,color .45s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine){
+.v4-svc:hover{background:#5b21b6;color:#fff}
+.v4-svc:hover .text-muted-foreground,.v4-svc:hover .text-accent{color:#e9e2fb!important}
+.v4-sector:hover{background:#6d28d9;color:#fff}
+.v4-sector:hover .text-accent{color:#fff!important}
+.v4-client:hover{border-color:#7c3aed}
+.v4-faq:hover{border-color:#7c3aed}
+}
+/* process timeline cards, big ghost numbers */
+.v4-step{overflow:hidden;transition:border-color .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.v4-step:hover{transform:translateY(-6px);border-color:#7c3aed}
+.v4-step .v4-step-num{width:3.5rem;height:3.5rem;border-radius:1.1rem;font-size:1.5rem}
+.v4-step h3{font-size:1.35rem}
+/* clientele elegant */
+.v4-client{min-height:9.5rem;border-radius:1.75rem}
+.v4-faq summary{font-size:1.1rem}
+.v4-sector{font-size:1.05rem;transition:background-color .35s ease,color .35s ease,transform .35s ease}
+/* CTA big violet */
+.v4-cta{background:linear-gradient(150deg,#6d28d9,#3b0f7a 65%,#1b0b3d);color:#fff;border:0}
+.v4-cta .text-muted-foreground{color:#ddd3f7!important}
+.v4-cta .v4-pixels{opacity:.35}
+.v4-cta .v4-fade{display:none}
+@media(max-width:639px){.v4-root h2.v4-display{font-size:2.3rem}.v4-client{min-height:8rem}}

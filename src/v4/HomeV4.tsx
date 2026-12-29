@@ -110,10 +110,11 @@ function MaskedWords({ text, violetIndex }: { text: string; violetIndex: number 
 /** Heading that slides in inside an overflow clip (data-reveal="head"). */
 function SectionHead({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="v4-headclip mb-10 max-w-2xl sm:mb-14">
+    <div className="v4-headclip mb-10 max-w-4xl sm:mb-14">
       <div data-reveal="head">
-        <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-          {title}
+        <h2 className="v4-display font-display font-extrabold tracking-tight">
+          {title.split(" ").slice(0,-1).join(" ")}{" "}
+          <span className="text-[#6d28d9] dark:text-[#a78bfa]">{title.split(" ").slice(-1)}</span>
         </h2>
         {sub ? <p className="mt-4 text-lg text-muted-foreground">{sub}</p> : null}
       </div>
@@ -154,7 +155,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
       <div className="mx-auto max-w-2xl text-center">
         <div className="v4-headclip">
-          <h2 data-reveal="head" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 data-reveal="head" className="v4-display font-display font-extrabold tracking-tight">
             {lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}
           </h2>
         </div>
@@ -806,7 +807,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
                 key={sv.slug}
                 href={`#/services/${sv.slug}`}
                 data-v4-tilt
-                className="v4-card group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-sm"
+                className="v4-card v4-svc group relative flex flex-col overflow-hidden rounded-[2rem] border border-border bg-surface shadow-sm"
               >
                 <span aria-hidden className="v4-spot" />
                 <span className="relative block overflow-hidden">
@@ -894,13 +895,14 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       <WhyChooseUs lang={lang} />
 
       {/* ================= WORK / CASES ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section className="v4-band mt-14 sm:mt-20">
+        <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
         <SectionHead title={t(UI.workTitle)} />
         <div data-reveal-group className="grid gap-5 md:grid-cols-2">
           {CASES.map((c, i) => (
             <article
               key={c.client}
-              data-v4-tilt className="v4-card group relative overflow-hidden rounded-[1.75rem] border border-border bg-surface"
+              data-v4-tilt className="v4-card v4-case group relative overflow-hidden rounded-[2rem] border border-border bg-surface"
             >
               <div className="overflow-hidden">
                 <img
@@ -934,6 +936,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           {ar ? "شاهد أعمالنا" : "See our work"}
           <ArrowUpRight className="flip h-4 w-4" aria-hidden />
         </a>
+        </div>
       </section>
 
       {/* ================= CLIENTELE LOGOS ================= */}
@@ -945,7 +948,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           {CLIENT_LOGOS.map((logo) => (
             <li
               key={logo.name}
-              className="v4-logo flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5 dark:bg-surface"
+              className="v4-logo v4-client flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5 dark:bg-surface"
             >
               {/* Logos are drawn for white: in dark mode keep only a small
                   white plate behind the logo, not a whole white tile. */}
@@ -959,7 +962,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= TESTIMONIALS (auto-moving) ================= */}
-      <section className="w-full pt-14 sm:pt-20" aria-label={t(UI.testimonialsTitle)}>
+      <section className="v4-band mt-14 w-full pb-14 sm:mt-20 sm:pb-20" aria-label={t(UI.testimonialsTitle)}>
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
@@ -970,7 +973,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
                 {TESTIMONIALS.map((tm) => (
                   <figure
                     key={`${half}-${tm.name}`}
-                    className="flex w-[85vw] max-w-md shrink-0 flex-col rounded-[1.75rem] border border-border bg-surface p-7"
+                    className="v4-tm-card flex w-[85vw] max-w-md shrink-0 flex-col rounded-[2rem] border border-border bg-surface p-7 sm:p-9"
                     dir={ar ? "rtl" : "ltr"}
                   >
                     <span role="img" className="flex gap-1 text-accent" aria-label="5 stars">
@@ -1009,7 +1012,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
           </div>
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
             {PROCESS.map((step, i) => (
-              <li key={step.title.en} data-v4-step>
+              <li key={step.title.en} data-v4-step className="v4-step relative rounded-[1.75rem] border border-border bg-surface p-6">
                 <span
                   aria-hidden
                   className="v4-step-num grid h-11 w-11 place-items-center bg-brand font-display text-lg font-extrabold text-white shadow-[0_0_20px_var(--glow)]"
@@ -1039,7 +1042,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
             <a
               key={en}
               href="#/portfolio"
-              className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-full border border-border bg-surface px-4 py-3 text-center font-display text-sm font-bold transition hover:border-brand/60 sm:gap-3 sm:px-6 sm:text-base"
+              className="v4-sector group flex min-h-16 w-full items-center justify-center gap-2 rounded-[1.5rem] border border-border bg-surface px-4 py-4 text-center font-display text-sm font-bold transition hover:border-brand/60 sm:gap-3 sm:px-6 sm:text-base"
             >
               {ar ? arName : en}
               <ArrowUpRight className="flip h-4 w-4 shrink-0 text-accent transition group-hover:brightness-125" aria-hidden />
@@ -1053,7 +1056,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
         <SectionHead title={t(UI.faqTitle)} />
         <div data-reveal-group className="mx-auto max-w-3xl space-y-3">
           {FAQS.map((f) => (
-            <details key={f.q.en} name="faq-v4" className="group rounded-3xl border border-border bg-surface px-6 py-2">
+            <details key={f.q.en} name="faq-v4" className="v4-faq group rounded-[1.75rem] border border-border bg-surface px-6 py-2 sm:px-8">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display font-semibold [&::-webkit-details-marker]:hidden">
                 {t(f.q)}
                 <ChevronDown className="h-5 w-5 shrink-0 text-accent transition group-open:rotate-180" aria-hidden />
@@ -1080,12 +1083,12 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 pb-14 sm:pt-20 sm:pb-20">
         <div
           data-reveal
-          className="relative overflow-hidden rounded-[2rem] border border-border bg-surface px-5 py-14 text-center sm:px-12 sm:py-20"
+          className="v4-cta relative overflow-hidden rounded-[2.5rem] px-5 py-16 text-center sm:px-12 sm:py-24"
         >
           <div aria-hidden className="v4-pixels absolute inset-0 opacity-25" />
           <div aria-hidden className="v4-fade absolute inset-0" />
           <div className="relative">
-            <h2 className="mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="v4-display mx-auto max-w-3xl font-display font-extrabold tracking-tight">
               {t(UI.contactTitle)}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">{t(UI.contactSub)}</p>
