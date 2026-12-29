@@ -1356,8 +1356,15 @@ function ContactForm({ lang }: { lang: Lang }) {
 }
 
 function parseRoute(): string {
-  const h = window.location.hash.replace(/^#\/?/, "").replace(/\/$/, "")
-  return h
+  // Hash routes always win, so in-page links from a variant (e.g.
+  // /v4#/services/...) and the logo's #/ home link keep working.
+  if (window.location.hash) {
+    return window.location.hash.replace(/^#\/?/, "").replace(/\/$/, "")
+  }
+  // Clean variant URLs stay clean: /v2, /v3, /v4 (with or without a
+  // trailing slash) render that variant without redirecting to #/vN.
+  const variant = window.location.pathname.match(/\/(v[234])\/?$/)
+  return variant ? variant[1] : ""
 }
 
 export default function App() {
