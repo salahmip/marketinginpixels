@@ -131,7 +131,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl lg:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
+        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight sm:text-3xl lg:text-4xl lg:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
         <p className="mt-5 text-lg text-muted-foreground">
           {lang === "ar"
             ? "لدينا سجل يفوق 85% من العملاء العائدين. نقاط تميزنا تضعنا في المقدمة في سوق دائم النمو."
@@ -156,8 +156,8 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
 
 function SectionHead({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div data-v2-reveal className="mb-10 max-w-2xl sm:mb-14">
-      <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+    <div data-v2-reveal className="v2-head mb-10 max-w-2xl sm:mb-14">
+      <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {sub ? <p className="mt-4 text-lg text-muted-foreground">{sub}</p> : null}
@@ -395,6 +395,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </section>
 
+      <div className="v2-body">
       {/* Services marquee */}
       <div className="v2-mq border-y border-border py-5" dir="ltr" aria-hidden="true">
         <div className="v2-mq-track">
@@ -432,7 +433,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= SERVICES ================= */}
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
-        <div data-v2-group className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-v2-group className="flex flex-col gap-5">
           {SERVICES.map((s, i) => {
             const Icon = SERVICE_ICONS[s.icon]
             return (
@@ -440,9 +441,9 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               key={s.slug}
               href={`#/services/${s.slug}`}
               data-v2-tilt
-              className="v2-card group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60"
+              className="v2-card v2-glass group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface transition-colors hover:border-brand/60 sm:flex-row"
             >
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden sm:w-2/5 sm:shrink-0">
                 <img
                   src={SERVICE_IMG[s.slug]}
                   alt={t(s.title)}
@@ -450,7 +451,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
                   height={800}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] h-full w-full object-cover sm:aspect-auto sm:min-h-56"
                 />
                 <span className="absolute start-4 top-4 rounded-full bg-background/85 px-3 py-1 font-display text-sm font-extrabold text-accent">
                   {String(i + 1).padStart(2, "0")}
@@ -487,7 +488,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               height={1029}
               loading="lazy"
               decoding="async"
-              className="mx-auto aspect-[1248/1029] w-full max-w-md object-contain dark:hidden"
+              className="hidden"
             />
             <img
               src="/marketinginpixels/images/venn-dark.webp"
@@ -496,7 +497,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
               height={1029}
               loading="lazy"
               decoding="async"
-              className="mx-auto hidden aspect-[1248/1029] w-full max-w-md object-contain dark:block"
+              className="mx-auto aspect-[1248/1029] w-full max-w-md object-contain"
             />
           </div>
           <div>
@@ -540,7 +541,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
           {CASES.map((c, i) => (
             <article
               key={c.client}
-              className="group overflow-hidden rounded-[1.75rem] border border-border bg-surface"
+              className="v2-glass group overflow-hidden rounded-[1.75rem] border border-border bg-surface"
             >
               <div data-v2-clip className="overflow-hidden">
                 <img
@@ -585,9 +586,9 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
         </p>
         <ul data-v2-group className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {CLIENT_LOGOS.map((logo) => (
-            <li key={logo.name} className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5">
-              <img src={logo.src} alt={`${logo.name} logo`} loading="lazy" decoding="async" className="h-14 w-full object-contain" />
-              <span className="text-center text-xs font-medium text-[#5b5470]">{logo.name}</span>
+            <li key={logo.name} className="v2-glass flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-surface px-4 py-5">
+              <img src={logo.src} alt={`${logo.name} logo`} loading="lazy" decoding="async" className="h-14 w-full rounded-2xl bg-white object-contain p-2" />
+              <span className="text-center text-xs font-medium text-muted-foreground">{logo.name}</span>
             </li>
           ))}
         </ul>
@@ -601,7 +602,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             {[0, 1].map((half) => (
               <div key={half} className="flex gap-5 pe-5" aria-hidden={half === 1}>
                 {TESTIMONIALS.map((tm) => (
-                  <figure key={`${half}-${tm.name}`} className="flex w-[calc(100vw-2.5rem)] max-w-md shrink-0 flex-col rounded-[1.75rem] border border-border bg-surface p-7" dir={ar ? "rtl" : "ltr"}>
+                  <figure key={`${half}-${tm.name}`} className="v2-glass flex w-[calc(100vw-2.5rem)] max-w-md shrink-0 flex-col rounded-[1.75rem] border border-border bg-surface p-7" dir={ar ? "rtl" : "ltr"}>
                     <span role="img" className="flex gap-1 text-accent" aria-label="5 stars">
                       {[0, 1, 2, 3, 4].map((i) => (
                         <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
@@ -675,7 +676,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             <a
               key={en}
               href="#/portfolio"
-              className="group flex min-h-16 items-center justify-between gap-3 rounded-3xl border border-border bg-surface px-5 py-4 font-display font-bold transition hover:border-brand/60"
+              className="v2-glass group flex min-h-16 items-center justify-between gap-3 rounded-3xl border border-border bg-surface px-5 py-4 font-display font-bold transition hover:border-brand/60"
             >
               {ar ? arName : en}
               <ArrowUpRight
@@ -695,7 +696,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
             <details
               key={f.q.en}
               name="faq-v2"
-              className="group rounded-3xl border border-border bg-surface px-6 py-2"
+              className="v2-glass group rounded-3xl border border-border bg-surface px-6 py-2"
             >
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display font-semibold [&::-webkit-details-marker]:hidden">
                 {t(f.q)}
@@ -726,7 +727,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
         <div
           data-v2-reveal
-          className="relative overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-14 text-center sm:px-12"
+          className="v2-glass relative overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-14 text-center sm:px-12"
         >
           <div aria-hidden className="v2-pixels absolute inset-0 opacity-25" />
           <div aria-hidden className="v2-fade absolute inset-0" />
@@ -766,6 +767,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
           </a>
         </p>
       </section>
+      </div>
     </div>
   )
 }

@@ -44,3 +44,9 @@
 
 .v2-tm-track{animation-duration:55s}
 .v2-mq:hover .v2-tm-track{animation-play-state:paused}
+
+/* V2 identity: cinematic dark glass below hero, both themes */
+.v2-body{--background:#0a0618;--foreground:#f6f4fb;--surface:rgba(255,255,255,.055);--muted-foreground:#c9c0e0;--border:rgba(255,255,255,.13);--accent:#c4b5fd;--glow:rgba(139,92,246,.45);background:radial-gradient(60rem 30rem at 85% 0%,rgba(124,58,237,.28),transparent 60%),radial-gradient(50rem 26rem at 0% 45%,rgba(124,58,237,.18),transparent 60%),linear-gradient(180deg,#0d0722,#08051a 40%,#0d0722);color:var(--foreground)}
+.v2-glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 50px -28px rgba(0,0,0,.75)}
+.v2-head{border-inline-start:4px solid var(--brand);padding-inline-start:1.25rem}
+.v2-body .v2-fade{background:radial-gradient(circle at 50% 40%,transparent 0%,rgba(10,6,24,.72) 78%)}
