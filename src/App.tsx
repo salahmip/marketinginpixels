@@ -222,16 +222,18 @@ function PageHero({
   image,
   imageAlt,
   visual,
+  compact,
 }: {
   title: string
   sub?: string
   image?: string
   imageAlt?: string
   visual?: ReactNode
+  compact?: boolean
   crumb: string
 }) {
   return (
-    <section className="relative overflow-hidden px-5 pb-12 pt-32 sm:pb-16 sm:pt-44">
+    <section className={`relative overflow-hidden px-5 pt-32 sm:pt-44 ${compact ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16"}`}>
       <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
       <div className="relative mx-auto max-w-3xl text-center">
@@ -960,8 +962,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
             ? "شاهد كيف نحوّل العلامات إلى محتوى يجذب الانتباه ويجلب العملاء."
             : "See how we turn brands into content that gets noticed, remembered and chosen."
         }
-        image={IMG_BRANDING}
-        imageAlt="Branding work by Marketing in Pixels"
+        compact
       />
       {REEL_SECTIONS.map((sec) => (
         <section key={sec.title} className="mx-auto w-full max-w-6xl px-5 pb-14">
