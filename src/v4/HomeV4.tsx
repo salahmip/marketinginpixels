@@ -152,7 +152,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20">
+    <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 sm:pt-20">
       <div className="mx-auto max-w-2xl text-center">
         <div className="v4-headclip">
           <h2 data-reveal="head" className="v4-display font-display font-extrabold tracking-tight">
@@ -484,7 +484,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       <section data-v4-hero className="v4-hero relative flex min-h-[100svh] flex-col overflow-hidden pt-32 text-white sm:pt-36">
         <HeroShader />
         <div aria-hidden className="v4-pixels absolute inset-0 opacity-20" />
-        <div data-v4-hero-copy className="relative mx-auto flex w-full max-w-6xl px-6 sm:px-10 lg:px-12 flex-1 flex-col items-center justify-center pb-16 text-center">
+        <div data-v4-hero-copy className="relative mx-auto flex w-full max-w-5xl px-6 sm:px-8 flex-1 flex-col items-center justify-center pb-16 text-center">
           <p data-v4-badge className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-[#ddd3f7]">
             <Sparkles className="h-4 w-4 text-[#c4b5fd]" aria-hidden />{t(UI.heroBadge)}
           </p>
@@ -516,7 +516,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= STATS: lavender band, centered, no splitting lines ================= */}
       <section className="v4-stats">
-        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-6 sm:px-10 lg:px-12 py-14 text-center sm:py-20 lg:grid-cols-4">
+        <dl className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-x-4 gap-y-10 px-6 sm:px-8 py-14 text-center sm:py-20 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label.en} data-reveal className="text-center">
               <dd className="v4-stat-num whitespace-nowrap font-display text-5xl font-extrabold sm:text-6xl lg:text-7xl">
@@ -530,7 +530,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= SERVICES: normal grid cards, hover tilt/spotlight ================= */}
-      <section data-v4-services className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20">
+      <section data-v4-services className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
         <div data-reveal-group className="border-t border-border">
           {SERVICES.map((sv, i) => {
@@ -555,7 +555,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= ABOUT / VALUES (Venn, no box) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.aboutTitle)} sub={t(UI.aboutSub)} />
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div data-reveal>
@@ -608,7 +608,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= WORK / CASES ================= */}
       <section className="v4-band mt-14 sm:mt-20">
-        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
+        <div className="mx-auto w-full max-w-5xl px-6 sm:px-8 py-14 sm:py-20">
         <SectionHead title={t(UI.workTitle)} />
         <div data-reveal-group className="grid gap-5 md:grid-cols-2">
           {CASES.map((c, i) => (
@@ -652,7 +652,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CLIENTELE LOGOS ================= */}
-      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 sm:pt-20">
         <p data-reveal className="mb-10 text-center text-sm sm:mb-14 font-semibold uppercase tracking-wide text-muted-foreground">
           {t(UI.clienteleTitle)}
         </p>
@@ -675,10 +675,10 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= TESTIMONIALS (auto-moving) ================= */}
       <section className="v4-band mt-14 w-full pb-14 sm:mt-20 sm:pb-20" aria-label={t(UI.testimonialsTitle)}>
-        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
+        <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
-        <div data-v4-tm-viewport className="v4-mq v4-tm-viewport mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12" dir="ltr">
+        <div data-v4-tm-viewport className="v4-mq v4-tm-viewport mx-auto w-full max-w-5xl px-6 sm:px-8" dir="ltr">
           <div data-v4-tm-track className="v4-mq-track v4-tm-track">
             {[0, 1].map((half) => (
               <div key={half} className="flex gap-5 pe-5 ps-5 sm:pe-8 sm:ps-8" aria-hidden={half === 1}>
@@ -716,7 +716,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= PROCESS (normal flow, steps activate on scroll) ================= */}
-      <section data-v4-process className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20">
+      <section data-v4-process className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 sm:pt-20">
         <div>
           <SectionHead title={t(UI.processTitle)} />
           <div aria-hidden className="relative mb-10 h-1 rounded-full bg-border sm:mb-14">
@@ -740,7 +740,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= INDUSTRIES (pills) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 sm:pt-20">
         <SectionHead
           title={ar ? "قطاعات نعرف كيف نخاطب جمهورها." : "Sectors whose audiences we know how to reach."}
           sub={
@@ -764,7 +764,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 sm:pt-20">
         <SectionHead title={t(UI.faqTitle)} />
         <div data-reveal-group className="mx-auto max-w-3xl space-y-3">
           {FAQS.map((f) => (
@@ -792,7 +792,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CONTACT CTA ================= */}
-      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pt-14 pb-14 sm:pt-20 sm:pb-20">
+      <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-14 pb-14 sm:pt-20 sm:pb-20">
         <div
           data-reveal
           className="v4-cta relative overflow-hidden rounded-[2.5rem] px-5 py-16 text-center sm:px-12 sm:py-24"

@@ -359,7 +359,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO V5: full-screen dark WebGL, centered ================= */}
       <section data-v5-hero className="v5-hero relative flex h-[100svh] flex-col overflow-hidden pb-6 pt-24 text-[#120e1d] dark:text-white sm:pt-28">
         <div aria-hidden className="v5-pixels absolute inset-0 opacity-20" />
-        <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-6xl px-6 sm:px-10 lg:px-12 flex-1 flex-col items-center justify-center gap-[clamp(12px,2vh,20px)] text-center">
+        <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-5xl px-6 sm:px-8 flex-1 flex-col items-center justify-center gap-[clamp(12px,2vh,20px)] text-center">
           <p data-v5-badge className="text-sm font-semibold leading-5 text-[#7c3aed] dark:text-[#c4b5fd] sm:text-base">
             {ar ? "وكالة تسويق رقمي · أبوظبي، الإمارات" : "Digital marketing agency · Abu Dhabi, UAE"}
           </p>
@@ -382,7 +382,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
 
 <StatsStrip stats={STATS} t={t} />
 
-      <div className="mq-viewport mx-auto w-full max-w-6xl overflow-hidden border-b border-border px-6 sm:px-10 lg:px-12 py-5" dir="ltr" aria-hidden="true">
+      <div className="mq-viewport mx-auto w-full max-w-5xl overflow-hidden border-b border-border px-6 sm:px-8 py-5" dir="ltr" aria-hidden="true">
         <div className="mq-track" style={{ "--mq-duration": "30s" } as React.CSSProperties}>
           {[0, 1].map((half) => (
             <div key={half} className="mq-half">
@@ -405,7 +405,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </Section>
 
-      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 sm:pb-20">
+      <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 pb-14 sm:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <AboutVenn lang={lang} />
           <div className="rv">
@@ -463,7 +463,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
       <IndustriesSection lang={lang} />
 
       <section className="py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
-        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
+        <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
           <h2 className="rv mb-10 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.testimonialsTitle)}</h2>
         </div>
         <Testimonials lang={lang} />
