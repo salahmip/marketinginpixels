@@ -51,7 +51,7 @@ function PixelWord({ ar }: { ar: boolean }) {
     const pointer = { x: -9999, y: -9999 }
     type P = { x: number; y: number; tx: number; ty: number; vx: number; vy: number; s: number; c: string }
     let parts: P[] = []
-    const colors = ["#c400e6", "#bf00ff", "#a21caf", "#9333ea", "#d400f5"]
+    const grad = (x:number)=>{const t=W?x/W:0;const r=Math.round(124+(212-124)*t),g=Math.round(58+(0-58)*t),b=Math.round(237+(245-237)*t);return `rgb(${r},${g},${b})`}
     function targets(word: string) {
       const off = document.createElement("canvas"); off.width = W; off.height = H
       const o = off.getContext("2d"); if (!o) return []
@@ -64,7 +64,7 @@ function PixelWord({ ar }: { ar: boolean }) {
       o.fillText(word, W / 2, H / 2)
       const data = o.getImageData(0, 0, W, H).data
       const pts: [number, number][] = []
-      const gap = W < 480 ? 4 : 5
+      const gap = 4
       for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap)
         if (data[(y * W + x) * 4 + 3] > 140) pts.push([x, y])
       const cap = 3200
@@ -73,9 +73,9 @@ function PixelWord({ ar }: { ar: boolean }) {
     }
     function setWord(word: string, scatter: boolean) {
       const pts = targets(word)
-      while (parts.length < pts.length) parts.push({ x: Math.random() * W, y: Math.random() * H, tx: 0, ty: 0, vx: 0, vy: 0, s: (W < 480 ? 3.4 : 4.3) + Math.random() * 0.5, c: colors[Math.floor(Math.random() * colors.length)] })
+      while (parts.length < pts.length) parts.push({ x: Math.random() * W, y: Math.random() * H, tx: 0, ty: 0, vx: 0, vy: 0, s: 3.5 + Math.random() * 0.4, c: "#a100e8" })
       parts = parts.slice(0, Math.max(pts.length, 1))
-      pts.forEach(([x, y], i) => { parts[i].tx = x; parts[i].ty = y; parts[i].s = (W < 480 ? 3.4 : 4.3) + (i % 5) * 0.12; if (scatter) { parts[i].vx += (Math.random() - .5) * 7; parts[i].vy += (Math.random() - .5) * 7 } })
+      pts.forEach(([x, y], i) => { parts[i].tx = x; parts[i].ty = y; parts[i].c = grad(x); parts[i].s = 3.5 + (i % 5) * 0.1; if (scatter) { parts[i].vx += (Math.random() - .5) * 7; parts[i].vy += (Math.random() - .5) * 7 } })
     }
     function resize() {
       const r = canvas!.getBoundingClientRect()
@@ -106,7 +106,7 @@ function PixelWord({ ar }: { ar: boolean }) {
     resize(); raf = requestAnimationFrame(frame)
     return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerdown", move); canvas.removeEventListener("pointerleave", leave) }
   }, [ar])
-  return <canvas ref={ref} aria-hidden className="v5-pixel-word mx-auto block h-[clamp(150px,30vh,300px)] w-[min(1120px,96vw)] max-w-none touch-none" />
+  return <canvas ref={ref} aria-hidden className="v5-pixel-word mx-auto block touch-none" />
 }
 
 
@@ -361,19 +361,19 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
     <div ref={root} className="v5-root overflow-x-clip">
       <div aria-hidden data-v5-scroll-progress className="v5-scroll-progress" />
       {/* ================= HERO V5: full-screen dark WebGL, centered ================= */}
-      <section data-v5-hero className="v5-hero relative flex h-[100svh] flex-col overflow-hidden px-5 pt-24 text-[#120e1d] dark:text-white sm:px-8 sm:pt-28">
+      <section data-v5-hero className="v5-hero relative flex h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-24 text-[#120e1d] dark:text-white sm:px-8 sm:pt-28">
         <div aria-hidden className="v5-pixels absolute inset-0 opacity-20" />
-        <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center pb-6 text-center">
-          <p data-v5-badge className="text-base font-semibold text-[#7c3aed] dark:text-[#c4b5fd] sm:text-lg">
+        <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-[clamp(12px,2vh,20px)] text-center">
+          <p data-v5-badge className="text-sm font-semibold leading-5 text-[#7c3aed] dark:text-[#c4b5fd] sm:text-base">
             {ar ? "وكالة تسويق رقمي · أبوظبي، الإمارات" : "Digital marketing agency · Abu Dhabi, UAE"}
           </p>
-          <h1 className="mt-4 font-display font-extrabold tracking-tight" aria-label={t(UI.heroTitle)}>
-            <span aria-hidden className="block text-[clamp(2.2rem,6.2vh,5rem)] leading-none">{ar ? "نحوّل" : "We bring your"}</span>
+          <h1 className="flex flex-col items-center gap-[clamp(12px,2vh,20px)] font-display font-extrabold tracking-tight" aria-label={t(UI.heroTitle)}>
+            <span aria-hidden className="block v5-hero-line leading-none">{ar ? "نحوّل" : "We bring your"}</span>
             <PixelWord ar={ar} />
-            <span aria-hidden className="block text-[clamp(2.2rem,6.2vh,5rem)] leading-none">{ar ? "إلى حياة" : "to life."}</span>
+            <span aria-hidden className="block v5-hero-line leading-none">{ar ? "إلى حياة" : "to life."}</span>
           </h1>
-          <p data-v5-hero-sub className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-[#554e6b] dark:text-[#d8d0ef] sm:text-xl">{t(UI.heroSub)}</p>
-          <div data-v5-hero-cta className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <p data-v5-hero-sub className="max-w-2xl text-[15px] leading-[1.55] text-[#554e6b] dark:text-[#d8d0ef] sm:text-base">{t(UI.heroSub)}</p>
+          <div data-v5-hero-cta className="flex flex-wrap items-center justify-center gap-3">
             <a href={waLink(t(UI.waHero))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#7c3aed] px-8 font-semibold text-white shadow-lg shadow-[#7c3aed]/40 transition hover:bg-[#6d28d9]">
               <MessageCircle className="h-5 w-5" aria-hidden />{t(UI.heroCta)}
             </a>
@@ -381,24 +381,13 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
               {t(UI.heroCta2)}<ArrowUpRight className="flip h-4 w-4 text-[#c4b5fd]" aria-hidden />
             </a>
           </div>
-          <div data-v5-hero-avatars className="mt-5 flex items-center gap-4">
+          <div data-v5-hero-avatars className="flex items-center gap-4">
             <span className="flex -space-x-3 rtl:space-x-reverse">
               {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
                 <img key={tm.name} src={AVATARS[tm.name]} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 rounded-full border-2 border-white dark:border-[#1b0b3d] object-cover" />
               ))}
             </span>
             <span aria-hidden className="flex gap-0.5 text-[#c4b5fd]">{[0,1,2,3,4].map((i)=>(<Star key={i} className="h-4 w-4 fill-current" />))}</span>
-          </div>
-        </div>
-        <div className="v5-mq relative -mx-5 border-t border-[#120e1d]/10 py-5 dark:border-white/15 sm:-mx-8" dir="ltr" aria-hidden="true">
-          <div className="v5-mq-track">
-            {[0,1].map((half)=>(
-              <div key={half} className="flex items-center ps-5 sm:ps-8">
-                {[...SERVICES.map((sv)=>t(sv.title)), ar?"التصوير":"Photography", ar?"الفيديو":"Videography"].map((label)=>(
-                  <span key={`${half}-${label}`} className="flex items-center gap-6 pe-6 font-display text-lg font-semibold text-[#554e6b] dark:text-[#ddd3f7]">{label}<span className="h-2 w-2 shrink-0 bg-[#a78bfa]" /></span>
-                ))}
-              </div>
-            ))}
           </div>
         </div>
       </section>

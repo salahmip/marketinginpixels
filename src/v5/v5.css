@@ -1,16 +1,11 @@
 /* V5: hero only. Below-hero is exact V1 markup/components/styles. */
 .v5-root{background:var(--background);color:var(--foreground);overflow-x:clip}
-/* Below-hero V1 .rv reveal observer runs before lazy V5 mounts, so .rv
-   would stay opacity:0 forever. V5 content is visible by default. */
 .v5-root .rv{opacity:1!important;transform:none!important}
 .v5-hero{height:100svh;min-height:100svh;max-height:100svh;background:linear-gradient(180deg,#fbfaff 0%,#ede9fe 45%,#f5f3ff 100%);color:#120e1d}
 [data-theme=dark] .v5-hero{background:linear-gradient(160deg,#150b2e,#08070c 55%,#100826);color:#fff}
-.v5-hero h1{font-size:clamp(2.4rem,7vh,5.5rem);line-height:1.05;max-width:100%;overflow-wrap:break-word}
-.v5-hero canvas.v5-pixel-word{height:clamp(150px,30vh,300px)!important;width:min(1120px,96vw);max-width:96vw;filter:drop-shadow(0 0 10px rgba(217,0,255,.65)) drop-shadow(0 0 28px rgba(168,0,255,.45))}
+.v5-hero-line{font-size:clamp(2rem,min(11vw,8.5vh),5.5rem)}
+.v5-hero canvas.v5-pixel-word{height:clamp(84px,16vh,150px);width:min(400px,76vw);filter:drop-shadow(0 0 6px rgba(168,0,232,.45)) drop-shadow(0 0 16px rgba(124,58,237,.3))}
 .v5-pixels{background-image:radial-gradient(circle,var(--brand) 1.5px,transparent 1.6px);background-size:30px 30px}
-.v5-mq{overflow:hidden}
-.v5-mq-track{display:flex;width:max-content;animation:v5-mq 26s linear infinite;will-change:transform}
-@keyframes v5-mq{to{transform:translateX(-50%)}}
 .v5-scroll-progress{position:fixed;inset-inline-start:0;top:0;height:3px;width:100%;z-index:60;background:#7c3aed;transform:scaleX(0);transform-origin:left;pointer-events:none}
 [dir=rtl] .v5-scroll-progress{transform-origin:right}
-@media(max-height:700px){.v5-hero canvas.v5-pixel-word{height:clamp(120px,26vh,190px)!important}.v5-hero h1{font-size:2.2rem}}
+@media(max-height:700px){.v5-hero canvas.v5-pixel-word{height:clamp(72px,15vh,110px)}.v5-hero-line{font-size:clamp(1.8rem,7.5vh,3rem)}}
