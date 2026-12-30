@@ -473,11 +473,11 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO (mockup 1: light, stacked floating cards) ================= */}
       <section
         data-v3-hero
-        className="v3-hero relative overflow-hidden px-5 pb-14 pt-28 text-foreground sm:pb-20 sm:pt-32"
+        className="v3-hero relative overflow-hidden pb-14 pt-28 text-foreground sm:pb-20 sm:pt-32"
       >
         <div aria-hidden className="v3-pixels absolute inset-0 opacity-[0.13]" />
         <div aria-hidden className="absolute -end-32 top-10 h-96 w-96 rounded-full bg-[#ddd0fb] opacity-60 dark:bg-[#2a1060] dark:opacity-25 blur-3xl" />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-10">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center px-5 gap-12 lg:grid-cols-2 lg:gap-10">
           {/* ---- Left: badge, headline, sub, buttons, avatars ---- */}
           <div>
             <p
@@ -681,7 +681,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* Services marquee */}
-      <div className="v3-mq border-y border-border py-5" dir="ltr" aria-hidden="true">
+      <div className="v3-mq mx-auto w-full max-w-6xl overflow-hidden border-y border-border px-5 py-5" dir="ltr" aria-hidden="true">
         <div className="v3-mq-track">
           {[0, 1].map((half) => (
             <div key={half} className="flex items-center ps-5 sm:ps-8">
@@ -882,7 +882,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
         <div className="mx-auto w-full max-w-6xl px-5">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
-        <div data-v3-tm-viewport className="v3-mq v3-tm-viewport" dir="ltr">
+        <div data-v3-tm-viewport className="v3-mq v3-tm-viewport mx-auto w-full max-w-6xl px-5" dir="ltr">
           <div data-v3-tm-track className="v3-mq-track v3-tm-track">
             {[0, 1].map((half) => (
               <div key={half} className="flex gap-5 pe-5 ps-5 sm:pe-8 sm:ps-8" aria-hidden={half === 1}>

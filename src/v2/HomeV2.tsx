@@ -314,7 +314,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO ================= */}
       <section
         data-v2-hero
-        className="relative flex min-h-svh items-center overflow-hidden px-5 pb-20 pt-32 text-white sm:pt-36"
+        className="relative flex min-h-svh items-center overflow-hidden pb-20 pt-32 text-white sm:pt-36"
       >
         <div aria-hidden className="absolute inset-0">
           {[IMG_STUDIO, IMG_SOCIAL, IMG_BRANDING, IMG_WEBSITE, IMG_ADS].map((src, i) => (
@@ -335,7 +335,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
           <div className="v2-pixels absolute inset-0 opacity-25" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-6xl">
+        <div className="relative mx-auto w-full max-w-6xl px-5">
           <div>
             <p
               data-v2-badge
@@ -397,7 +397,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
 
       <div className="v2-body">
       {/* Services marquee */}
-      <div className="v2-mq border-y border-border py-5" dir="ltr" aria-hidden="true">
+      <div className="v2-mq mx-auto w-full max-w-6xl overflow-hidden border-y border-border px-5 py-5" dir="ltr" aria-hidden="true">
         <div className="v2-mq-track">
           {[0, 1].map((half) => (
             <div key={half} className="flex items-center">

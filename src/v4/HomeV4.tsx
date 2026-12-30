@@ -481,10 +481,10 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
     <div ref={root} className="v4-root overflow-x-clip">
       <div aria-hidden data-v4-scroll-progress className="v4-scroll-progress" />
       {/* ================= HERO V4: full-screen dark WebGL, centered ================= */}
-      <section data-v4-hero className="v4-hero relative flex min-h-[100svh] flex-col overflow-hidden px-5 pt-32 text-white sm:pt-36">
+      <section data-v4-hero className="v4-hero relative flex min-h-[100svh] flex-col overflow-hidden pt-32 text-white sm:pt-36">
         <HeroShader />
         <div aria-hidden className="v4-pixels absolute inset-0 opacity-20" />
-        <div data-v4-hero-copy className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center pb-16 text-center">
+        <div data-v4-hero-copy className="relative mx-auto flex w-full max-w-6xl px-5 flex-1 flex-col items-center justify-center pb-16 text-center">
           <p data-v4-badge className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-[#ddd3f7]">
             <Sparkles className="h-4 w-4 text-[#c4b5fd]" aria-hidden />{t(UI.heroBadge)}
           </p>
@@ -678,7 +678,7 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
         <div className="mx-auto w-full max-w-6xl px-5">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
-        <div data-v4-tm-viewport className="v4-mq v4-tm-viewport" dir="ltr">
+        <div data-v4-tm-viewport className="v4-mq v4-tm-viewport mx-auto w-full max-w-6xl px-5" dir="ltr">
           <div data-v4-tm-track className="v4-mq-track v4-tm-track">
             {[0, 1].map((half) => (
               <div key={half} className="flex gap-5 pe-5 ps-5 sm:pe-8 sm:ps-8" aria-hidden={half === 1}>

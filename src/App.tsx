@@ -234,10 +234,10 @@ function PageHero({
   crumb: string
 }) {
   return (
-    <section className={`relative overflow-hidden px-5 pt-32 sm:pt-44 ${compact ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16"}`}>
+    <section className={`relative overflow-hidden pt-32 sm:pt-44 ${compact ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16"}`}>
       <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
-      <div className="relative mx-auto max-w-3xl text-center">
+      <div className="relative mx-auto w-full max-w-6xl px-5 text-center"><div className="mx-auto max-w-3xl">
         <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent backdrop-blur">
           <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
           {crumb}
@@ -250,8 +250,8 @@ function PageHero({
             {sub}
           </p>
         ) : null}
-      </div>
-      {visual ? <div className="hero-rv relative mx-auto mt-12 w-full max-w-5xl" style={{ "--d": "240ms" } as React.CSSProperties}>{visual}</div> : null}
+      </div></div>
+      {visual ? <div className="hero-rv relative mx-auto mt-12 w-full max-w-6xl px-5" style={{ "--d": "240ms" } as React.CSSProperties}>{visual}</div> : null}
       {image ? (
         <div className="hero-rv relative mx-auto mt-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-border" style={{ "--d": "240ms" } as React.CSSProperties}>
           <BlurImg src={image} alt={imageAlt ?? ""} eager className="aspect-[16/9]" />
@@ -400,7 +400,7 @@ export function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
   const three = stats.length === 3
   return (
     <div className="border-y border-border bg-surface/60">
-      <dl className={`mx-auto grid max-w-6xl ${three ? "grid-cols-3" : "grid-cols-2"} gap-x-3 gap-y-8 px-5 py-10 sm:gap-6 sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]`} style={{ "--cols": stats.length } as React.CSSProperties}>
+      <dl className={`mx-auto grid w-full max-w-6xl ${three ? "grid-cols-3" : "grid-cols-2"} gap-x-3 gap-y-8 px-5 py-10 sm:gap-6 sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]`} style={{ "--cols": stats.length } as React.CSSProperties}>
         {stats.map((s) => (
           <div key={s.label.en} className="rv text-center">
             <dd>
@@ -508,10 +508,10 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
 
   return (
     <>
-      <section className="relative flex h-[100svh] items-center justify-center overflow-hidden px-5 pb-16 pt-28">
+      <section className="relative flex h-[100svh] items-center justify-center overflow-hidden pb-16 pt-28">
           <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
-        <div className="relative mx-auto max-w-3xl text-center">
+        <div className="relative mx-auto w-full max-w-6xl px-5 text-center"><div className="mx-auto max-w-3xl">
           <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium backdrop-blur">
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
             {t(UI.heroBadge)}
@@ -542,12 +542,12 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
             <Download className="h-4 w-4" aria-hidden />
             {t(UI.brochure)}
           </a>
-        </div>
+        </div></div>
       </section>
 
       <StatsStrip stats={STATS} t={t} />
 
-      <div className="mq-viewport border-b border-border py-5" dir="ltr" aria-hidden="true">
+      <div className="mq-viewport mx-auto w-full max-w-6xl overflow-hidden border-b border-border px-5 py-5" dir="ltr" aria-hidden="true">
         <div className="mq-track" style={{ "--mq-duration": "30s" } as React.CSSProperties}>
           {[0, 1].map((half) => (
             <div key={half} className="mq-half">
@@ -1187,7 +1187,7 @@ export function Testimonials({ lang }: { lang: Lang }) {
 
   return (
     <div
-      className="tst-viewport overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+      className="tst-viewport mx-auto w-full max-w-6xl overflow-hidden px-5 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
       dir="ltr"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
@@ -1205,7 +1205,7 @@ export function Testimonials({ lang }: { lang: Lang }) {
       onPointerUp={() => (drag.current = null)}
       onPointerCancel={() => (drag.current = null)}
     >
-      <div ref={trackRef} className="tst-track gap-4 px-2">
+      <div ref={trackRef} className="tst-track gap-4">
         {[0, 1].map((half) =>
           TESTIMONIALS.map((item) => (
             <figure
@@ -1475,7 +1475,7 @@ export default function App() {
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-brand rtl:origin-right" ref={progressRef} style={{ transform: "scaleX(0)" }} />
 
       <header className="fixed inset-x-0 top-3 z-50 px-5 sm:top-4">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-border bg-background/95 py-2 pe-2 ps-4 shadow-lg shadow-black/10">
+        <div className="mx-auto flex w-full max-w-[69.5rem] items-center justify-between gap-3 rounded-full border border-border bg-background/95 py-2 pe-2 ps-4 shadow-lg shadow-black/10">
           <a href="#/" aria-label="Marketing in Pixels" className="flex min-h-11 shrink-0 items-center">
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto sm:h-9" />
           </a>
@@ -1556,7 +1556,7 @@ export default function App() {
           </div>
         </div>
         {menu ? (
-          <nav aria-label="Menu" className="mx-auto mt-2 max-h-[78svh] max-w-6xl overflow-y-auto rounded-3xl border border-border bg-background p-3 shadow-xl lg:hidden">
+          <nav aria-label="Menu" className="mx-auto mt-2 max-h-[78svh] w-full max-w-[69.5rem] overflow-y-auto rounded-3xl border border-border bg-background p-3 shadow-xl lg:hidden">
             {navLinks.map(([r, label]) => (
               <a key={r || "home"} href={r === "" ? "#/" : `#/${r}`} className={cn("block rounded-2xl px-4 py-3 font-display text-lg font-semibold transition hover:bg-surface", isActive(r) && "text-accent")}>
                 {t(label)}
@@ -1577,7 +1577,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-white/10 bg-[#0b0814] text-white [&_.text-muted-foreground]:text-white/60">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:gap-10 md:py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-10 sm:gap-10 md:py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto brightness-0 invert" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(UI.footerLine)}</p>
@@ -1632,7 +1632,7 @@ export default function App() {
           </div>
         </div>
         <div className="border-t border-border">
-          <p className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-5 py-5 text-sm text-muted-foreground">
+          <p className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-5 py-5 text-sm text-muted-foreground">
             © 2026 Marketing in Pixels. {t(UI.rights)}
           </p>
         </div>
