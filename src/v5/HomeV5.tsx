@@ -6,7 +6,6 @@ import {
   Check,
   
   MessageCircle,
-  Star,
 } from "lucide-react"
 import {
   
@@ -15,13 +14,11 @@ import {
   
   SERVICES,
   STATS,
-  TESTIMONIALS,
   UI,
   VALUES,
   waLink,
   type Lang,
 } from "../data/content"
-import { AVATARS } from "../data/images"
 import {
   IMG_MAESTROS,
   IMG_ROSEWATER,
@@ -129,7 +126,6 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
         .from("[data-v5-word]", { yPercent: 115, duration: 0.85, stagger: 0.07, clearProps: "transform" }, "-=0.25")
         .from("[data-v5-hero-sub]", { y: 24, duration: 0.6, clearProps: "transform" }, "-=0.45")
         .from("[data-v5-hero-cta] > *", { y: 20, duration: 0.5, stagger: 0.09, clearProps: "transform" }, "-=0.35")
-        .from("[data-v5-hero-avatars]", { y: 16, duration: 0.5, clearProps: "transform" }, "-=0.3")
 
       /* ---------- Reveals: NEVER stay invisible ----------
          immediateRender:false means nothing is hidden before its trigger;
@@ -380,14 +376,6 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
             <a href="#/services" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#120e1d]/15 bg-white/60 px-8 font-semibold text-[#120e1d] transition hover:border-[#a78bfa] dark:border-white/25 dark:bg-white/5 dark:text-white">
               {t(UI.heroCta2)}<ArrowUpRight className="flip h-4 w-4 text-[#c4b5fd]" aria-hidden />
             </a>
-          </div>
-          <div data-v5-hero-avatars className="flex items-center gap-4">
-            <span className="flex -space-x-3 rtl:space-x-reverse">
-              {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
-                <img key={tm.name} src={AVATARS[tm.name]} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 rounded-full border-2 border-white dark:border-[#1b0b3d] object-cover" />
-              ))}
-            </span>
-            <span aria-hidden className="flex gap-0.5 text-[#c4b5fd]">{[0,1,2,3,4].map((i)=>(<Star key={i} className="h-4 w-4 fill-current" />))}</span>
           </div>
         </div>
       </section>
