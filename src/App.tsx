@@ -106,7 +106,7 @@ function useReveal(dep: unknown) {
   }, [dep])
 }
 
-function Counter({
+export function Counter({
   value,
   prefix = "",
   suffix = "",
@@ -154,7 +154,7 @@ function Counter({
   )
 }
 
-function BlurImg({
+export function BlurImg({
   src,
   alt,
   className,
@@ -186,7 +186,7 @@ function BlurImg({
   )
 }
 
-function AboutVenn({ lang }: { lang: Lang }) {
+export function AboutVenn({ lang }: { lang: Lang }) {
   const alt = lang === "ar" ? "الهوية، التسويق، الإبداع" : "Branding, Marketing, Awesomeness"
   return (
     <div className="rv relative mx-auto w-full max-w-md">
@@ -196,7 +196,7 @@ function AboutVenn({ lang }: { lang: Lang }) {
   )
 }
 
-function Section({
+export function Section({
   title,
   sub,
   children,
@@ -261,7 +261,7 @@ function PageHero({
   )
 }
 
-function CtaBand({ lang, t }: { lang: Lang; t: T }) {
+export function CtaBand({ lang, t }: { lang: Lang; t: T }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 pb-20">
       <div className="rv relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-center text-white sm:px-12">
@@ -295,7 +295,7 @@ const CLIENT_LINKS: Record<string, string> = {
   "Rosewater Fine Dining": "https://www.hilton.com/en/hotels/auhetci-conrad-abu-dhabi-etihad-towers/dining/",
 }
 
-function Clientele({ lang, t }: { lang: Lang; t: T }) {
+export function Clientele({ lang, t }: { lang: Lang; t: T }) {
   return (
     <div>
       <p className="rv mb-6 text-center text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -396,7 +396,7 @@ function Lightbox({
   )
 }
 
-function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
+export function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
   const three = stats.length === 3
   return (
     <div className="border-y border-border bg-surface/60">
@@ -419,7 +419,7 @@ function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
   )
 }
 
-function ServiceCard({ s, lang, t }: { s: Service; lang: Lang; t: T }) {
+export function ServiceCard({ s, lang, t }: { s: Service; lang: Lang; t: T }) {
   const Icon = SERVICE_ICONS[s.icon]
   return (
     <article className="rv group hover-lift flex flex-col overflow-hidden rounded-3xl border border-border bg-surface">
@@ -445,7 +445,7 @@ function ServiceCard({ s, lang, t }: { s: Service; lang: Lang; t: T }) {
 }
 
 
-function WhyChooseUs({ lang }: { lang: Lang }) {
+export function WhyChooseUs({ lang }: { lang: Lang }) {
   const points: { icon: typeof Target; title: Record<Lang, string>; sub: Record<Lang, string> }[] = [
     { icon: MessagesSquare, title: { en: "One-stop shop", ar: "كل شيء في مكان واحد" }, sub: { en: "for all your digital marketing solutions", ar: "لكل حلول التسويق الرقمي" } },
     { icon: Target, title: { en: "Prioritizing business needs", ar: "أولوية لاحتياجات عملك" }, sub: { en: "and meeting deadlines", ar: "واحترام المواعيد" } },
@@ -643,7 +643,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
   )
 }
 
-function ProcessSection({ lang, t }: { lang: Lang; t: T }) {
+export function ProcessSection({ lang, t }: { lang: Lang; t: T }) {
   void lang
   return (
     <Section title={t(UI.processTitle)}>
@@ -660,7 +660,7 @@ function ProcessSection({ lang, t }: { lang: Lang; t: T }) {
   )
 }
 
-function IndustriesSection({ lang }: { lang: Lang }) {
+export function IndustriesSection({ lang }: { lang: Lang }) {
   const items: [string, string][] = [
     ["Restaurants & Cafes", "مطاعم ومقاهي"],
     ["Clinics & Beauty", "عيادات وتجميل"],
@@ -686,7 +686,7 @@ function IndustriesSection({ lang }: { lang: Lang }) {
   )
 }
 
-function FaqList({ lang, t }: { lang: Lang; t: T }) {
+export function FaqList({ lang, t }: { lang: Lang; t: T }) {
   void lang
   return (
     <div className="mx-auto max-w-3xl space-y-3">
@@ -1153,7 +1153,7 @@ function ContactPage({ lang, t }: { lang: Lang; t: T }) {
   )
 }
 
-function Testimonials({ lang }: { lang: Lang }) {
+export function Testimonials({ lang }: { lang: Lang }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const offset = useRef(0)
   const paused = useRef(false)

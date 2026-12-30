@@ -3,26 +3,16 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import {
   ArrowUpRight,
-  Camera,
   Check,
-  ChevronDown,
-  Fingerprint,
-  Globe,
-  Lightbulb,
-  MapPin,
+  
   MessageCircle,
-  MessagesSquare,
-  PenTool,
-  ShieldCheck,
-  Sparkles,
   Star,
-  Target,
 } from "lucide-react"
 import {
-  BROCHURE_URL,
+  
   CASES,
-  FAQS,
-  PROCESS,
+  
+  
   SERVICES,
   STATS,
   TESTIMONIALS,
@@ -30,127 +20,22 @@ import {
   VALUES,
   waLink,
   type Lang,
-  type Service,
 } from "../data/content"
-import { AVATARS, CLIENT_LOGOS } from "../data/images"
+import { AVATARS } from "../data/images"
 import {
-  IMG_ADS,
-  IMG_BRANDING,
-  IMG_GRAPHIC,
   IMG_MAESTROS,
-  IMG_MULTIMEDIA,
   IMG_ROSEWATER,
-  IMG_SOCIAL,
-  IMG_WHY_LIGHT,
-  IMG_WEBSITE,
 } from "../assets/generated"
 import "./v5.css"
+import { AboutVenn, BlurImg, Clientele, Counter, CtaBand, FaqList, IndustriesSection, ProcessSection, Section, ServiceCard, StatsStrip, Testimonials, WhyChooseUs } from "../App"
 
 gsap.registerPlugin(ScrollTrigger)
 
 type T = (v: Record<Lang, string>) => string
 
-const SERVICE_IMG: Record<string, string> = {
-  "branding-rebranding": IMG_BRANDING,
-  "graphic-design": IMG_GRAPHIC,
-  "multimedia-content-creation": IMG_MULTIMEDIA,
-  "website-development-seo": IMG_WEBSITE,
-  "social-media-marketing": IMG_SOCIAL,
-  "paid-advertising-services": IMG_ADS,
-}
 
-const INDUSTRIES: [string, string][] = [
-  ["Restaurants & Cafes", "مطاعم ومقاهي"],
-  ["Clinics & Beauty", "عيادات وتجميل"],
-  ["Real Estate", "عقارات"],
-  ["Education", "تعليم"],
-  ["Sports & Fitness", "رياضة ولياقة"],
-  ["Events & Venues", "فعاليات وأماكن"],
-]
 
-const SERVICE_ICONS: Record<Service["icon"], typeof Fingerprint> = {
-  branding: Fingerprint,
-  design: PenTool,
-  media: Camera,
-  web: Globe,
-  social: MessagesSquare,
-  ads: Target,
-}
 
-/** Heading that slides in inside an overflow clip (data-reveal="head"). */
-function SectionHead({ title, sub }: { title: string; sub?: string }) {
-  return (
-    <div className="v5-headclip mb-10 max-w-4xl sm:mb-14">
-      <div data-reveal="head">
-        <h2 className="v5-display font-display font-extrabold tracking-tight">
-          {title.split(" ").slice(0,-1).join(" ")}{" "}
-          <span className="text-[#6d28d9] dark:text-[#a78bfa]">{title.split(" ").slice(-1)}</span>
-        </h2>
-        {sub ? <p className="mt-4 text-lg text-muted-foreground">{sub}</p> : null}
-      </div>
-    </div>
-  )
-}
-
-/** Same 7 points, icons, center image and EN+AR text as V1/V2 WhyChooseUs. */
-function WhyChooseUs({ lang }: { lang: Lang }) {
-  const points: { icon: typeof Target; title: Record<Lang, string>; sub: Record<Lang, string> }[] = [
-    { icon: MessagesSquare, title: { en: "One-stop shop", ar: "كل شيء في مكان واحد" }, sub: { en: "for all your digital marketing solutions", ar: "لكل حلول التسويق الرقمي" } },
-    { icon: Target, title: { en: "Prioritizing business needs", ar: "أولوية لاحتياجات عملك" }, sub: { en: "and meeting deadlines", ar: "واحترام المواعيد" } },
-    { icon: MapPin, title: { en: "Operations based in Abu Dhabi", ar: "عملياتنا من أبوظبي" }, sub: { en: "serving the UAE and beyond", ar: "نخدم الإمارات وخارجها" } },
-    { icon: Lightbulb, title: { en: "Creativity and precision", ar: "إبداع ودقة" }, sub: { en: "a hallmark of our work", ar: "علامة مميزة لعملنا" } },
-    { icon: Globe, title: { en: "Multiplying returning clients", ar: "عملاء يعودون ويتزايدون" }, sub: { en: "all around the globe", ar: "من كل أنحاء العالم" } },
-    { icon: Sparkles, title: { en: "Always updated", ar: "دائماً محدّثون" }, sub: { en: "with the latest trends and best software", ar: "بأحدث الاتجاهات وأفضل الأدوات" } },
-    { icon: ShieldCheck, title: { en: "Quality assured", ar: "جودة مضمونة" }, sub: { en: "services across all domains", ar: "خدمات في كل المجالات" } },
-  ]
-  const side = (list: typeof points, align: "start" | "end") => (
-    <ul className="flex flex-col justify-center gap-7">
-      {list.map((pt) => {
-        const Icon = pt.icon
-        return (
-          <li key={pt.title.en} data-reveal className={`why-point flex items-start gap-4 ${align === "end" ? "lg:flex-row-reverse lg:text-end" : ""}`}>
-            <span className="why-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
-              <Icon className="h-6 w-6" aria-hidden />
-            </span>
-            <span>
-              <span className="block font-display text-lg font-extrabold uppercase tracking-tight text-accent">{pt.title[lang]}</span>
-              <span className="mt-0.5 block text-muted-foreground">{pt.sub[lang]}</span>
-            </span>
-          </li>
-        )
-      })}
-    </ul>
-  )
-  return (
-    <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
-      <div className="mx-auto max-w-2xl text-center">
-        <div className="v5-headclip">
-          <h2 data-reveal="head" className="v5-display font-display font-extrabold tracking-tight">
-            {lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}
-          </h2>
-        </div>
-        <p data-reveal className="mt-5 text-lg text-muted-foreground">
-          {lang === "ar"
-            ? "لدينا سجل يفوق 85% من العملاء العائدين. نقاط تميزنا تضعنا في المقدمة في سوق دائم النمو."
-            : "We have a track record of over 85% returning clients. Our unique selling points set us apart in this ever-growing market."}
-        </p>
-      </div>
-      <div className="mt-10 grid items-center gap-10 sm:mt-14 lg:grid-cols-[1fr_auto_1fr]">
-        {side(points.slice(0, 3), "end")}
-        <div data-reveal className="relative mx-auto w-full max-w-sm">
-          <img
-            src={IMG_WHY_LIGHT}
-            alt={lang === "ar" ? "إبداع بألوان الهوية" : "Creative mind in brand violet"}
-            loading="lazy"
-            decoding="async"
-            className="relative w-full object-contain"
-          />
-        </div>
-        {side(points.slice(3), "start")}
-      </div>
-    </section>
-  )
-}
 
 
 
@@ -166,7 +51,7 @@ function PixelWord({ ar }: { ar: boolean }) {
     const pointer = { x: -9999, y: -9999 }
     type P = { x: number; y: number; tx: number; ty: number; vx: number; vy: number; s: number; c: string }
     let parts: P[] = []
-    const colors = ["#c026d3", "#a21caf", "#9333ea", "#d946ef"]
+    const colors = ["#c400e6", "#bf00ff", "#a21caf", "#9333ea", "#d400f5"]
     function targets(word: string) {
       const off = document.createElement("canvas"); off.width = W; off.height = H
       const o = off.getContext("2d"); if (!o) return []
@@ -473,19 +358,19 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
     <div ref={root} className="v5-root overflow-x-clip">
       <div aria-hidden data-v5-scroll-progress className="v5-scroll-progress" />
       {/* ================= HERO V5: full-screen dark WebGL, centered ================= */}
-      <section data-v5-hero className="v5-hero relative flex min-h-[100svh] flex-col overflow-hidden px-5 pt-32 text-[#120e1d] dark:text-white sm:px-8 sm:pt-36">
+      <section data-v5-hero className="v5-hero relative flex h-[100svh] flex-col overflow-hidden px-5 pt-24 text-[#120e1d] dark:text-white sm:px-8 sm:pt-28">
         <div aria-hidden className="v5-pixels absolute inset-0 opacity-20" />
-        <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center pb-16 text-center">
+        <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center pb-6 text-center">
           <p data-v5-badge className="text-base font-semibold text-[#7c3aed] dark:text-[#c4b5fd] sm:text-lg">
             {ar ? "وكالة تسويق رقمي · أبوظبي، الإمارات" : "Digital marketing agency · Abu Dhabi, UAE"}
           </p>
-          <h1 className="mt-8 font-display font-extrabold tracking-tight" aria-label={t(UI.heroTitle)}>
-            <span aria-hidden className="block text-5xl sm:text-7xl lg:text-8xl">{ar ? "نحوّل" : "We bring your"}</span>
+          <h1 className="mt-4 font-display font-extrabold tracking-tight" aria-label={t(UI.heroTitle)}>
+            <span aria-hidden className="block text-[clamp(2.4rem,7vh,5.5rem)] leading-none">{ar ? "نحوّل" : "We bring your"}</span>
             <PixelWord ar={ar} />
-            <span aria-hidden className="block text-5xl sm:text-7xl lg:text-8xl">{ar ? "إلى حياة" : "to life."}</span>
+            <span aria-hidden className="block text-[clamp(2.4rem,7vh,5.5rem)] leading-none">{ar ? "إلى حياة" : "to life."}</span>
           </h1>
-          <p data-v5-hero-sub className="mt-8 max-w-3xl text-lg leading-relaxed text-[#554e6b] dark:text-[#d8d0ef] sm:text-xl">{t(UI.heroSub)}</p>
-          <div data-v5-hero-cta className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <p data-v5-hero-sub className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-[#554e6b] dark:text-[#d8d0ef] sm:text-xl">{t(UI.heroSub)}</p>
+          <div data-v5-hero-cta className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <a href={waLink(t(UI.waHero))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#7c3aed] px-8 font-semibold text-white shadow-lg shadow-[#7c3aed]/40 transition hover:bg-[#6d28d9]">
               <MessageCircle className="h-5 w-5" aria-hidden />{t(UI.heroCta)}
             </a>
@@ -493,7 +378,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
               {t(UI.heroCta2)}<ArrowUpRight className="flip h-4 w-4 text-[#c4b5fd]" aria-hidden />
             </a>
           </div>
-          <div data-v5-hero-avatars className="mt-10 flex items-center gap-4">
+          <div data-v5-hero-avatars className="mt-5 flex items-center gap-4">
             <span className="flex -space-x-3 rtl:space-x-reverse">
               {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
                 <img key={tm.name} src={AVATARS[tm.name]} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 rounded-full border-2 border-white dark:border-[#1b0b3d] object-cover" />
@@ -515,73 +400,39 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </section>
 
-      {/* ================= STATS: lavender band, centered, no splitting lines ================= */}
-      <section className="v5-stats">
-        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-14 sm:px-8 text-center sm:py-20 lg:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s.label.en} data-reveal className="text-center">
-              <dd className="v5-stat-num whitespace-nowrap font-display text-5xl font-extrabold sm:text-6xl lg:text-7xl">
-                <span data-v5-count={s.value}>{s.value}</span>
-                {s.suffix}
-              </dd>
-              <dt className="v5-stat-label mt-2">{t(s.label)}</dt>
+<StatsStrip stats={STATS} t={t} />
+
+      <div className="mq-viewport border-b border-border py-5" dir="ltr" aria-hidden="true">
+        <div className="mq-track" style={{ "--mq-duration": "30s" } as React.CSSProperties}>
+          {[0, 1].map((half) => (
+            <div key={half} className="mq-half">
+              {SERVICES.map((s) => (
+                <span key={`${half}-${s.slug}`} className="flex items-center gap-6 pe-6 font-display text-lg font-semibold text-muted-foreground">
+                  {t(s.title)}
+                  <span className="h-2 w-2 shrink-0 bg-brand" />
+                </span>
+              ))}
             </div>
           ))}
-        </dl>
-      </section>
-
-      {/* ================= SERVICES: normal grid cards, hover tilt/spotlight ================= */}
-      <section data-v5-services className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
-        <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
-        <div data-reveal-group className="border-t border-border">
-          {SERVICES.map((sv, i) => {
-            const Icon = SERVICE_ICONS[sv.icon]
-            return (
-              <a key={sv.slug} data-v5-tilt data-v5-base-rot={i%2?0.4:-0.4} href={`#/services/${sv.slug}`} className="v5-svc-row group grid items-center gap-6 border-b border-border py-8 sm:py-10 lg:grid-cols-12">
-                <span className="font-display text-5xl font-extrabold text-[#c4b5fd] lg:col-span-1">{String(i+1).padStart(2,"0")}</span>
-                <span className="lg:col-span-6">
-                  <span className="flex items-center gap-3"><Icon className="h-6 w-6 text-accent" aria-hidden /><span className="font-display text-2xl font-bold sm:text-3xl">{t(sv.title)}</span></span>
-                  <span className="mt-2 block font-medium text-accent">{t(sv.headline)}</span>
-                  <span className="mt-2 block max-w-xl leading-relaxed text-muted-foreground">{t(sv.desc)}</span>
-                  <span className="mt-4 flex flex-wrap gap-2">{sv.items[lang].map((item)=>(<span key={item} className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-accent">{item}</span>))}</span>
-                  <span className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent">{ar?"اكتشف الخدمة":"Explore service"}<ArrowUpRight className="v5-arrow h-4 w-4" aria-hidden /></span>
-                </span>
-                <span className="relative block overflow-hidden rounded-[1.75rem] lg:col-span-5">
-                  <img src={SERVICE_IMG[sv.slug]} alt={t(sv.title)} width={1280} height={800} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105" />
-                </span>
-              </a>
-            )
-          })}
         </div>
-      </section>
+      </div>
 
-      {/* ================= ABOUT / VALUES (Venn, no box) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
-        <SectionHead title={t(UI.aboutTitle)} sub={t(UI.aboutSub)} />
+      <Section title={t(UI.servicesTitle)} sub={t(UI.servicesSub)}>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((s) => (
+            <ServiceCard key={s.slug} s={s} lang={lang} t={t} />
+          ))}
+        </div>
+      </Section>
+
+      <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div data-reveal>
-            <img
-              src="/marketinginpixels/images/venn.webp"
-              alt=""
-              width={1248}
-              height={1029}
-              loading="lazy"
-              decoding="async"
-              className="mx-auto aspect-[1248/1029] w-full max-w-md object-contain dark:hidden"
-            />
-            <img
-              src="/marketinginpixels/images/venn-dark.webp"
-              alt=""
-              width={1248}
-              height={1029}
-              loading="lazy"
-              decoding="async"
-              className="mx-auto hidden aspect-[1248/1029] w-full max-w-md object-contain dark:block"
-            />
-          </div>
-          <div>
-            <ul data-reveal-group className="grid gap-5 sm:grid-cols-2">
-              {VALUES.map((v) => (
+          <AboutVenn lang={lang} />
+          <div className="rv">
+            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.aboutTitle)}</h2>
+            <p className="mt-4 text-lg text-muted-foreground">{t(UI.aboutSub)}</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {VALUES.slice(0, 3).map((v) => (
                 <li key={v.title.en} className="flex items-start gap-3">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/15 text-accent">
                     <Check className="h-3.5 w-3.5" aria-hidden />
@@ -593,12 +444,8 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
                 </li>
               ))}
             </ul>
-            <a
-              data-reveal
-              href="#/about"
-              className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 font-semibold transition hover:border-brand"
-            >
-              {ar ? "تعرف علينا أكثر" : "More about us"}
+            <a href="#/about" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-6 font-semibold transition hover:border-brand">
+              {lang === "ar" ? "تعرف علينا أكثر" : "More about us"}
               <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
             </a>
           </div>
@@ -607,231 +454,46 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
 
       <WhyChooseUs lang={lang} />
 
-      {/* ================= WORK / CASES ================= */}
-      <section className="v5-band mt-14 sm:mt-20">
-        <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <SectionHead title={t(UI.workTitle)} />
-        <div data-reveal-group className="grid gap-5 md:grid-cols-2">
+      <Section title={t(UI.workTitle)}>
+        <div className="grid gap-4 md:grid-cols-2">
           {CASES.map((c, i) => (
-            <article
-              key={c.client}
-              data-v5-tilt className="v5-card v5-case group relative overflow-hidden rounded-[2rem] border border-border bg-surface"
-            >
-              <div className="overflow-hidden">
-                <img
-                  src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER}
-                  alt={c.client}
-                  width={1280}
-                  height={720}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/9] w-full object-cover"
-                />
-              </div>
+            <article key={c.client} className="rv group hover-lift relative overflow-hidden rounded-3xl border border-border bg-surface">
+              <BlurImg src={i === 0 ? IMG_MAESTROS : IMG_ROSEWATER} alt={c.client} className="aspect-[16/9]" imgClassName="group-hover:scale-[1.04]" />
               <div className="p-7">
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">{t(c.tag)}</p>
                 <p className="mt-3 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
-                  {c.metric}
-                  <span className="ms-3 align-middle font-display text-xl font-semibold text-muted-foreground">
-                    {t(c.result)}
-                  </span>
+                  <Counter value={parseInt(c.metric, 10)} suffix="x" />
+                  <span className="ms-3 align-middle font-display text-xl font-semibold text-muted-foreground">{t(c.result)}</span>
                 </p>
                 <p className="mt-3 font-medium">{c.client}</p>
+                <a href="#/contact" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-accent transition hover:brightness-125">
+                  {lang === "ar" ? "ابدأ مشروعك" : "Start your project"}
+                  <ArrowUpRight className="flip h-4 w-4" aria-hidden />
+                </a>
               </div>
             </article>
           ))}
         </div>
-        <a
-          data-reveal
-          href="#/portfolio"
-          className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-7 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110"
-        >
-          {ar ? "شاهد أعمالنا" : "See our work"}
-          <ArrowUpRight className="flip h-4 w-4" aria-hidden />
-        </a>
+        <div className="mt-14">
+          <Clientele lang={lang} t={t} />
         </div>
+      </Section>
+
+      <ProcessSection lang={lang} t={t} />
+      <IndustriesSection lang={lang} />
+
+      <section className="py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
+        <div className="mx-auto w-full max-w-6xl px-5">
+          <h2 className="rv mb-10 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.testimonialsTitle)}</h2>
+        </div>
+        <Testimonials lang={lang} />
       </section>
 
-      {/* ================= CLIENTELE LOGOS ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
-        <p data-reveal className="mb-10 text-center text-sm sm:mb-14 font-semibold uppercase tracking-wide text-muted-foreground">
-          {t(UI.clienteleTitle)}
-        </p>
-        <ul data-reveal-group className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {CLIENT_LOGOS.map((logo) => (
-            <li
-              key={logo.name}
-              className="v5-logo v5-client flex flex-col items-center justify-center gap-2 rounded-3xl border border-border bg-white px-4 py-5 dark:bg-surface"
-            >
-              {/* Logos are drawn for white: in dark mode keep only a small
-                  white plate behind the logo, not a whole white tile. */}
-              <span className="flex w-full items-center justify-center rounded-2xl dark:h-16 dark:bg-white dark:px-3">
-                <img src={logo.src} alt={`${logo.name} logo`} loading="lazy" decoding="async" className="h-14 w-full object-contain" />
-              </span>
-              <span className="text-center text-xs font-medium text-[#5b5470] dark:text-muted-foreground">{logo.name}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Section title={t(UI.faqTitle)}>
+        <FaqList lang={lang} t={t} />
+      </Section>
 
-      {/* ================= TESTIMONIALS (auto-moving) ================= */}
-      <section className="v5-band mt-14 w-full pb-14 sm:mt-20 sm:pb-20" aria-label={t(UI.testimonialsTitle)}>
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-          <SectionHead title={t(UI.testimonialsTitle)} />
+      <CtaBand lang={lang} t={t} />
         </div>
-        <div data-v5-tm-viewport className="v5-mq v5-tm-viewport" dir="ltr">
-          <div data-v5-tm-track className="v5-mq-track v5-tm-track">
-            {[0, 1].map((half) => (
-              <div key={half} className="flex gap-5 pe-5 ps-5 sm:pe-8 sm:ps-8" aria-hidden={half === 1}>
-                {TESTIMONIALS.map((tm) => (
-                  <figure
-                    key={`${half}-${tm.name}`}
-                    className="v5-tm-card flex w-[85vw] max-w-md shrink-0 flex-col rounded-[2rem] border border-border bg-surface p-7 sm:p-9"
-                    dir={ar ? "rtl" : "ltr"}
-                  >
-                    <span role="img" className="flex gap-1 text-accent" aria-label="5 stars">
-                      {[0, 1, 2, 3, 4].map((i) => (
-                        <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
-                      ))}
-                    </span>
-                    <blockquote className="mt-4 flex-1 leading-relaxed">“{t(tm.quote)}”</blockquote>
-                    <figcaption className="mt-5 flex items-center gap-3">
-                      {AVATARS[tm.name] ? (
-                        <img src={AVATARS[tm.name]} alt="" loading="lazy" decoding="async" className="h-11 w-11 rounded-2xl object-cover" />
-                      ) : (
-                        <span aria-hidden className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 font-display font-bold text-accent">
-                          {tm.name.replace("Ms. ", "").charAt(0)}
-                        </span>
-                      )}
-                      <span>
-                        <span className="block font-display font-bold">{tm.name}</span>
-                        <span className="text-sm text-muted-foreground">{tm.role}</span>
-                      </span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= PROCESS (normal flow, steps activate on scroll) ================= */}
-      <section data-v5-process className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
-        <div>
-          <SectionHead title={t(UI.processTitle)} />
-          <div aria-hidden className="relative mb-10 h-1 rounded-full bg-border sm:mb-14">
-            <div data-v5-progress className="v5-progress absolute inset-0 rounded-full bg-brand" />
-          </div>
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-            {PROCESS.map((step, i) => (
-              <li key={step.title.en} data-v5-step className="v5-step relative rounded-[1.75rem] border border-border bg-surface p-6">
-                <span
-                  aria-hidden
-                  className="v5-step-num grid h-11 w-11 place-items-center bg-brand font-display text-lg font-extrabold text-white shadow-[0_0_20px_var(--glow)]"
-                >
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold">{t(step.title)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(step.desc)}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ================= INDUSTRIES (pills) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
-        <SectionHead
-          title={ar ? "قطاعات نعرف كيف نخاطب جمهورها." : "Sectors whose audiences we know how to reach."}
-          sub={
-            ar
-              ? "محتوى وإعلانات مبنية على طريقة شراء كل قطاع، لا قالب واحد للجميع."
-              : "Content and ads built around how each sector buys, not one template for everyone."
-          }
-        />
-        <div data-reveal-group className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          {INDUSTRIES.map(([en, arName]) => (
-            <a
-              key={en}
-              href="#/portfolio"
-              className="v5-sector group flex min-h-16 w-full items-center justify-center gap-2 rounded-[1.5rem] border border-border bg-surface px-4 py-4 text-center font-display text-sm font-bold transition hover:border-brand/60 sm:gap-3 sm:px-6 sm:text-base"
-            >
-              {ar ? arName : en}
-              <ArrowUpRight className="flip h-4 w-4 shrink-0 text-accent transition group-hover:brightness-125" aria-hidden />
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* ================= FAQ ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
-        <SectionHead title={t(UI.faqTitle)} />
-        <div data-reveal-group className="mx-auto max-w-3xl space-y-3">
-          {FAQS.map((f) => (
-            <details key={f.q.en} name="faq-v5" className="v5-faq group rounded-[1.75rem] border border-border bg-surface px-6 py-2 sm:px-8">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display font-semibold [&::-webkit-details-marker]:hidden">
-                {t(f.q)}
-                <ChevronDown className="h-5 w-5 shrink-0 text-accent transition group-open:rotate-180" aria-hidden />
-              </summary>
-              <p className="pb-5 text-sm leading-relaxed text-muted-foreground">
-                {t(f.a)}{" "}
-                {f.q.en.includes("brochure") ? (
-                  <a
-                    href={BROCHURE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-accent underline underline-offset-2 hover:brightness-125"
-                  >
-                    {t(UI.brochure)}
-                  </a>
-                ) : null}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      {/* ================= CONTACT CTA ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 pb-14 sm:pt-20 sm:pb-20">
-        <div
-          data-reveal
-          className="v5-cta relative overflow-hidden rounded-[2.5rem] px-5 py-16 text-center sm:px-12 sm:py-24"
-        >
-          <div aria-hidden className="v5-pixels absolute inset-0 opacity-25" />
-          <div aria-hidden className="v5-fade absolute inset-0" />
-          <div className="relative">
-            <h2 className="v5-display mx-auto max-w-3xl font-display font-extrabold tracking-tight">
-              {t(UI.contactTitle)}
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">{t(UI.contactSub)}</p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={waLink(t(UI.waHero))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-7 font-semibold text-white shadow-lg shadow-[var(--glow)] transition hover:brightness-110"
-              >
-                <MessageCircle className="h-5 w-5" aria-hidden />
-                {t(UI.heroCta)}
-              </a>
-              <a
-                href="#/contact"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-background px-7 font-semibold transition hover:border-brand"
-              >
-                {t(UI.nav.contact)}
-                <ArrowUpRight className="flip h-4 w-4 text-accent" aria-hidden />
-              </a>
-            </div>
-          </div>
-        </div>
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          {ar ? "هذه نسخة تجريبية (V5). " : "This is the experimental V5 homepage. "}
-          <a href="#/" className="font-semibold text-accent underline underline-offset-2">
-            {ar ? "العودة إلى النسخة الحالية" : "Back to the current homepage"}
-          </a>
-        </p>
-      </section>
-    </div>
   )
 }
