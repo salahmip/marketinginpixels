@@ -516,29 +516,6 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
                 <ArrowUpRight className="flip h-4 w-4 text-[#7c3aed]" aria-hidden />
               </a>
             </div>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <span className="flex -space-x-3 rtl:space-x-reverse">
-                {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
-                  <img
-                    key={tm.name}
-                    src={AVATARS[tm.name]}
-                    alt=""
-                    width={44}
-                    height={44}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-11 w-11 rounded-full border-2 border-white object-cover dark:border-background shadow"
-                  />
-                ))}
-              </span>
-              <span>
-                <span aria-hidden className="flex gap-0.5 text-[#7c3aed]">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
-                </span>
-              </span>
-            </div>
           </div>
 
           {/* ---- Right: stacked overlapping floating cards ---- */}

@@ -250,7 +250,6 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
         .from("[data-v4-word]", { yPercent: 115, duration: 0.85, stagger: 0.07, clearProps: "transform" }, "-=0.25")
         .from("[data-v4-hero-sub]", { y: 24, duration: 0.6, clearProps: "transform" }, "-=0.45")
         .from("[data-v4-hero-cta] > *", { y: 20, duration: 0.5, stagger: 0.09, clearProps: "transform" }, "-=0.35")
-        .from("[data-v4-hero-avatars]", { y: 16, duration: 0.5, clearProps: "transform" }, "-=0.3")
 
       /* ---------- Reveals: NEVER stay invisible ----------
          immediateRender:false means nothing is hidden before its trigger;
@@ -500,14 +499,6 @@ export default function HomeV4({ lang, t }: { lang: Lang; t: T }) {
             <a href="#/services" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 bg-white/5 px-8 font-semibold text-white transition hover:border-[#a78bfa]">
               {t(UI.heroCta2)}<ArrowUpRight className="flip h-4 w-4 text-[#c4b5fd]" aria-hidden />
             </a>
-          </div>
-          <div data-v4-hero-avatars className="mt-10 flex items-center gap-4">
-            <span className="flex -space-x-3 rtl:space-x-reverse">
-              {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
-                <img key={tm.name} src={AVATARS[tm.name]} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 rounded-full border-2 border-[#1b0b3d] object-cover" />
-              ))}
-            </span>
-            <span aria-hidden className="flex gap-0.5 text-[#c4b5fd]">{[0,1,2,3,4].map((i)=>(<Star key={i} className="h-4 w-4 fill-current" />))}</span>
           </div>
         </div>
         <div className="v4-mq relative -mx-5 border-t border-white/15 py-5 sm:-mx-8" dir="ltr" aria-hidden="true">
