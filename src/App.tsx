@@ -80,6 +80,7 @@ type T = (v: Record<Lang, string>) => string
 const HomeV2 = lazy(() => import("./v2/HomeV2"))
 const HomeV3 = lazy(() => import("./v3/HomeV3"))
 const HomeV4 = lazy(() => import("./v4/HomeV4"))
+const HomeV5 = lazy(() => import("./v5/HomeV5"))
 
 function useReveal(dep: unknown) {
   useEffect(() => {
@@ -1362,9 +1363,9 @@ function parseRoute(): string {
   if (window.location.hash) {
     return window.location.hash.replace(/^#\/?/, "").replace(/\/$/, "")
   }
-  // Clean variant URLs stay clean: /v2, /v3, /v4 (with or without a
+  // Clean variant URLs stay clean: /v2, /v3, /v4, /v5 (with or without a
   // trailing slash) render that variant without redirecting to #/vN.
-  const variant = window.location.pathname.match(/\/(v[234])\/?$/)
+  const variant = window.location.pathname.match(/\/(v[2345])\/?$/)
   return variant ? variant[1] : ""
 }
 
@@ -1455,6 +1456,7 @@ export default function App() {
   if (route === "v2") page = (<Suspense fallback={variantFallback}><HomeV2 lang={lang} t={t} /></Suspense>)
   else if (route === "v3") page = (<Suspense fallback={variantFallback}><HomeV3 lang={lang} t={t} /></Suspense>)
   else if (route === "v4") page = (<Suspense fallback={variantFallback}><HomeV4 lang={lang} t={t} /></Suspense>)
+  else if (route === "v5") page = (<Suspense fallback={variantFallback}><HomeV5 lang={lang} t={t} /></Suspense>)
   else if (route === "" ) page = <HomePage lang={lang} t={t} />
   else if (route === "about") page = <AboutPage lang={lang} t={t} />
   else if (route === "services") page = <ServicesPage lang={lang} t={t} />
