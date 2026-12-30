@@ -357,7 +357,7 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
     <div ref={root} className="v5-root overflow-x-clip">
       <div aria-hidden data-v5-scroll-progress className="v5-scroll-progress" />
       {/* ================= HERO V5: full-screen dark WebGL, centered ================= */}
-      <section data-v5-hero className="v5-hero relative flex h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-24 text-[#120e1d] dark:text-white sm:px-8 sm:pt-28">
+      <section data-v5-hero className="v5-hero relative flex h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-24 text-[#120e1d] dark:text-white sm:pt-28">
         <div aria-hidden className="v5-pixels absolute inset-0 opacity-20" />
         <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-[clamp(12px,2vh,20px)] text-center">
           <p data-v5-badge className="text-sm font-semibold leading-5 text-[#7c3aed] dark:text-[#c4b5fd] sm:text-base">

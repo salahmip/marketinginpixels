@@ -840,7 +840,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
       />
       {stats ? <StatsStrip stats={stats} t={t} /> : null}
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl">
+        <div>
           <div className="rv">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
               <Icon className="h-6 w-6" aria-hidden />
@@ -1069,7 +1069,7 @@ function ArticlePage({ slug, lang, t }: { slug: string; lang: Lang; t: T }) {
   return (
     <>
       <PageHero crumb={lang === "ar" ? "المدونة" : "Blog"} title={t(a.title)} sub={t(a.excerpt)} image={a.image} imageAlt={t(a.title)} />
-      <article className="mx-auto w-full max-w-3xl px-5 pb-14 text-start sm:pb-20" dir={lang === "ar" ? "rtl" : "ltr"}>
+      <article className="mx-auto w-full max-w-6xl px-5 pb-14 text-start sm:pb-20" dir={lang === "ar" ? "rtl" : "ltr"}>
         {(lang === "ar" ? a.bodyAr : a.body).map((para, i) => (
           <p key={i} className={cn("rv leading-relaxed text-muted-foreground", i === 0 ? "text-lg text-foreground" : "mt-5")}>
             {para}
@@ -1474,7 +1474,7 @@ export default function App() {
       </button>
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-brand rtl:origin-right" ref={progressRef} style={{ transform: "scaleX(0)" }} />
 
-      <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-5">
+      <header className="fixed inset-x-0 top-3 z-50 px-5 sm:top-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-border bg-background/95 py-2 pe-2 ps-4 shadow-lg shadow-black/10">
           <a href="#/" aria-label="Marketing in Pixels" className="flex min-h-11 shrink-0 items-center">
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto sm:h-9" />

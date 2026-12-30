@@ -151,7 +151,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+    <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
       <div className="mx-auto max-w-2xl text-center">
         <div className="v3-headclip">
           <h2 data-reveal="head" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
@@ -473,7 +473,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       {/* ================= HERO (mockup 1: light, stacked floating cards) ================= */}
       <section
         data-v3-hero
-        className="v3-hero relative overflow-hidden px-5 pb-14 sm:px-8 pt-28 text-foreground sm:pb-20 sm:pt-32"
+        className="v3-hero relative overflow-hidden px-5 pb-14 pt-28 text-foreground sm:pb-20 sm:pt-32"
       >
         <div aria-hidden className="v3-pixels absolute inset-0 opacity-[0.13]" />
         <div aria-hidden className="absolute -end-32 top-10 h-96 w-96 rounded-full bg-[#ddd0fb] opacity-60 dark:bg-[#2a1060] dark:opacity-25 blur-3xl" />
@@ -724,7 +724,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= STATS: lavender band, centered, no splitting lines ================= */}
       <section className="v3-stats">
-        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-14 sm:px-8 text-center sm:py-20 lg:grid-cols-4">
+        <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-14 text-center sm:py-20 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label.en} data-reveal className="text-center">
               <dd className="v3-stat-num whitespace-nowrap font-display text-4xl font-extrabold sm:text-5xl">
@@ -738,7 +738,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= SERVICES: normal grid cards, hover tilt/spotlight ================= */}
-      <section data-v3-services className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section data-v3-services className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
         <div data-reveal-group className="v3-htrack">
           {SERVICES.map((sv, i) => {
@@ -784,7 +784,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= ABOUT / VALUES (Venn, no box) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.aboutTitle)} sub={t(UI.aboutSub)} />
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div data-reveal>
@@ -836,7 +836,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       <WhyChooseUs lang={lang} />
 
       {/* ================= WORK / CASES ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.workTitle)} />
         <div data-reveal-group className="grid gap-5 md:grid-cols-2">
           {CASES.map((c, i) => (
@@ -879,7 +879,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CLIENTELE LOGOS ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <p data-reveal className="mb-10 text-center text-sm sm:mb-14 font-semibold uppercase tracking-wide text-muted-foreground">
           {t(UI.clienteleTitle)}
         </p>
@@ -902,7 +902,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= TESTIMONIALS (auto-moving) ================= */}
       <section className="w-full pt-14 sm:pt-20" aria-label={t(UI.testimonialsTitle)}>
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="mx-auto w-full max-w-6xl px-5">
           <SectionHead title={t(UI.testimonialsTitle)} />
         </div>
         <div data-v3-tm-viewport className="v3-mq v3-tm-viewport" dir="ltr">
@@ -943,7 +943,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= PROCESS (normal flow, steps activate on scroll) ================= */}
-      <section data-v3-process className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section data-v3-process className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <div>
           <SectionHead title={t(UI.processTitle)} />
           <div aria-hidden className="relative mb-10 h-1 rounded-full bg-border sm:mb-14">
@@ -967,7 +967,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= INDUSTRIES (pills) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead
           title={ar ? "قطاعات نعرف كيف نخاطب جمهورها." : "Sectors whose audiences we know how to reach."}
           sub={
@@ -991,7 +991,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <SectionHead title={t(UI.faqTitle)} />
         <div data-reveal-group className="mx-auto max-w-3xl space-y-3">
           {FAQS.map((f) => (
@@ -1019,7 +1019,7 @@ export default function HomeV3({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CONTACT CTA ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 sm:px-8 pt-14 pb-14 sm:pt-20 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 pb-14 sm:pt-20 sm:pb-20">
         <div
           data-reveal
           className="relative overflow-hidden rounded-[2rem] border border-border bg-surface px-5 py-14 text-center sm:px-12 sm:py-20"
