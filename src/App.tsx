@@ -206,7 +206,7 @@ export function Section({
   children: ReactNode
 }) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+    <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
       <div className="rv mb-10 max-w-2xl">
         <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{title}</h2>
         {sub ? <p className="mt-3 text-base text-muted-foreground sm:text-lg">{sub}</p> : null}
@@ -237,7 +237,7 @@ function PageHero({
     <section className={`relative overflow-hidden pt-32 sm:pt-44 ${compact ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16"}`}>
       <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
-      <div className="relative mx-auto w-full max-w-6xl px-5 text-center"><div className="mx-auto max-w-3xl">
+      <div className="relative mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 text-center"><div className="mx-auto max-w-3xl">
         <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent backdrop-blur">
           <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
           {crumb}
@@ -251,7 +251,7 @@ function PageHero({
           </p>
         ) : null}
       </div></div>
-      {visual ? <div className="hero-rv relative mx-auto mt-12 w-full max-w-6xl px-5" style={{ "--d": "240ms" } as React.CSSProperties}>{visual}</div> : null}
+      {visual ? <div className="hero-rv relative mx-auto mt-12 w-full max-w-6xl px-6 sm:px-10 lg:px-12" style={{ "--d": "240ms" } as React.CSSProperties}>{visual}</div> : null}
       {image ? (
         <div className="hero-rv relative mx-auto mt-10 w-full max-w-3xl overflow-hidden rounded-3xl border border-border" style={{ "--d": "240ms" } as React.CSSProperties}>
           <BlurImg src={image} alt={imageAlt ?? ""} eager className="aspect-[16/9]" />
@@ -263,7 +263,7 @@ function PageHero({
 
 export function CtaBand({ lang, t }: { lang: Lang; t: T }) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 pb-20">
+    <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-20">
       <div className="rv relative overflow-hidden rounded-3xl bg-brand px-6 py-12 text-center text-white sm:px-12">
         <h2 className="relative font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
           {lang === "ar" ? "لنصنع شيئاً استثنائياً." : "Let's create something extraordinary."}
@@ -400,7 +400,7 @@ export function StatsStrip({ stats, t }: { stats: typeof STATS; t: T }) {
   const three = stats.length === 3
   return (
     <div className="border-y border-border bg-surface/60">
-      <dl className={`mx-auto grid w-full max-w-6xl ${three ? "grid-cols-3" : "grid-cols-2"} gap-x-3 gap-y-8 px-5 py-10 sm:gap-6 sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]`} style={{ "--cols": stats.length } as React.CSSProperties}>
+      <dl className={`mx-auto grid w-full max-w-6xl ${three ? "grid-cols-3" : "grid-cols-2"} gap-x-3 gap-y-8 px-6 sm:px-10 lg:px-12 py-10 sm:gap-6 sm:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]`} style={{ "--cols": stats.length } as React.CSSProperties}>
         {stats.map((s) => (
           <div key={s.label.en} className="rv text-center">
             <dd>
@@ -474,7 +474,7 @@ export function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+    <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
       <div className="rv mx-auto max-w-2xl text-center">
         <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl lg:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
                 <p className="mt-5 text-lg text-muted-foreground">
@@ -511,7 +511,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
       <section className="relative flex h-[100svh] items-center justify-center overflow-hidden pb-16 pt-28">
           <div aria-hidden className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(circle, var(--brand) 1.5px, transparent 1.6px)", backgroundSize: "30px 30px" }} />
       <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 42%, transparent 0%, var(--background) 72%)" }} />
-        <div className="relative mx-auto w-full max-w-6xl px-5 text-center"><div className="mx-auto max-w-3xl">
+        <div className="relative mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 text-center"><div className="mx-auto max-w-3xl">
           <p className="hero-rv inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium backdrop-blur">
             <span aria-hidden className="h-2 w-2 animate-pulse bg-brand shadow-[0_0_10px_var(--glow)]" />
             {t(UI.heroBadge)}
@@ -547,7 +547,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
 
       <StatsStrip stats={STATS} t={t} />
 
-      <div className="mq-viewport mx-auto w-full max-w-6xl overflow-hidden border-b border-border px-5 py-5" dir="ltr" aria-hidden="true">
+      <div className="mq-viewport mx-auto w-full max-w-6xl overflow-hidden border-b border-border px-6 sm:px-10 lg:px-12 py-5" dir="ltr" aria-hidden="true">
         <div className="mq-track" style={{ "--mq-duration": "30s" } as React.CSSProperties}>
           {[0, 1].map((half) => (
             <div key={half} className="mq-half">
@@ -570,7 +570,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </Section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 sm:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <AboutVenn lang={lang} />
           <div className="rv">
@@ -628,7 +628,7 @@ function HomePage({ lang, t }: { lang: Lang; t: T }) {
       <IndustriesSection lang={lang} />
 
       <section className="py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
-        <div className="mx-auto w-full max-w-6xl px-5">
+        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
           <h2 className="rv mb-10 max-w-2xl font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.testimonialsTitle)}</h2>
         </div>
         <Testimonials lang={lang} />
@@ -737,7 +737,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
         visual={<AboutVenn lang={lang} />}
       />
       <StatsStrip stats={ABOUT_STATS} t={t} />
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <div className="rv">
             <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
@@ -794,7 +794,7 @@ function AboutPage({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </Section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 sm:pb-20">
         <Clientele lang={lang} t={t} />
       </section>
       <CtaBand lang={lang} t={t} />
@@ -810,7 +810,7 @@ function ServicesPage({ lang, t }: { lang: Lang; t: T }) {
         title={lang === "ar" ? "كل ما تحتاجه علامتك لتنمو." : "Everything your brand needs to grow."}
         sub={t(UI.servicesSub)}
       />
-      <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 sm:pb-20">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
             <ServiceCard key={s.slug} s={s} lang={lang} t={t} />
@@ -839,7 +839,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
         image={SERVICE_IMG[s.slug]} imageAlt={t(s.title)}
       />
       {stats ? <StatsStrip stats={stats} t={t} /> : null}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <div>
           <div className="rv">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/15 text-accent shadow-[0_0_24px_var(--glow)]">
@@ -966,7 +966,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
         compact
       />
       {REEL_SECTIONS.map((sec) => (
-        <section key={sec.title} className="mx-auto w-full max-w-6xl px-5 pb-14">
+        <section key={sec.title} className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14">
           <h2 className="rv mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{sec.title}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {sec.videos.map((src) => (
@@ -976,7 +976,7 @@ function PortfolioPage({ lang, t }: { lang: Lang; t: T }) {
         </section>
       ))}
 
-      <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 sm:pb-20">
         <h2 className="rv mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{lang === "ar" ? "تصميم الشعار" : "Logo design"}</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" key={cat}>
           {shown.map((item, i) => (
@@ -1037,7 +1037,7 @@ function BlogPage({ lang, t }: { lang: Lang; t: T }) {
             : "Practical advice from a team that builds brands, content and campaigns every day."
         }
       />
-      <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 sm:pb-20">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ARTICLES.map((a) => (
             <article key={a.slug} className="rv group hover-lift flex flex-col overflow-hidden rounded-3xl border border-border bg-surface">
@@ -1069,7 +1069,7 @@ function ArticlePage({ slug, lang, t }: { slug: string; lang: Lang; t: T }) {
   return (
     <>
       <PageHero crumb={lang === "ar" ? "المدونة" : "Blog"} title={t(a.title)} sub={t(a.excerpt)} image={a.image} imageAlt={t(a.title)} />
-      <article className="mx-auto w-full max-w-6xl px-5 pb-14 text-start sm:pb-20" dir={lang === "ar" ? "rtl" : "ltr"}>
+      <article className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 text-start sm:pb-20" dir={lang === "ar" ? "rtl" : "ltr"}>
         {(lang === "ar" ? a.bodyAr : a.body).map((para, i) => (
           <p key={i} className={cn("rv leading-relaxed text-muted-foreground", i === 0 ? "text-lg text-foreground" : "mt-5")}>
             {para}
@@ -1103,7 +1103,7 @@ function ContactPage({ lang, t }: { lang: Lang; t: T }) {
         title={t(UI.contactTitle)}
         sub={t(UI.contactSub)}
       />
-      <section className="mx-auto w-full max-w-6xl px-5 pb-14 sm:pb-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 pb-14 sm:pb-20">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
           <div className="rv space-y-4">
             <a href={waLink(t(UI.waHero))} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 rounded-3xl border border-border bg-surface p-5 transition hover:border-brand/60">
@@ -1140,12 +1140,12 @@ function ContactPage({ lang, t }: { lang: Lang; t: T }) {
         </div>
       </section>
       <section className="py-6" aria-label={t(UI.testimonialsTitle)}>
-        <div className="mx-auto w-full max-w-6xl px-5">
+        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
           <h2 className="rv mb-10 font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">{t(UI.testimonialsTitle)}</h2>
         </div>
         <Testimonials lang={lang} />
       </section>
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <Clientele lang={lang} t={t} />
       </section>
       <CtaBand lang={lang} t={t} />
@@ -1187,7 +1187,7 @@ export function Testimonials({ lang }: { lang: Lang }) {
 
   return (
     <div
-      className="tst-viewport mx-auto w-full max-w-6xl overflow-hidden px-5 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+      className="tst-viewport mx-auto w-full max-w-6xl overflow-hidden px-6 sm:px-10 lg:px-12 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
       dir="ltr"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
@@ -1474,8 +1474,8 @@ export default function App() {
       </button>
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-brand rtl:origin-right" ref={progressRef} style={{ transform: "scaleX(0)" }} />
 
-      <header className="fixed inset-x-0 top-3 z-50 px-5 sm:top-4">
-        <div className="mx-auto flex w-full max-w-[69.5rem] items-center justify-between gap-3 rounded-full border border-border bg-background/95 py-2 pe-2 ps-4 shadow-lg shadow-black/10">
+      <header className="fixed inset-x-0 top-3 z-50 sm:top-4"><div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
+        <div className="flex w-full items-center justify-between gap-3 rounded-full border border-border bg-background/95 py-2 pe-2 ps-4 shadow-lg shadow-black/10">
           <a href="#/" aria-label="Marketing in Pixels" className="flex min-h-11 shrink-0 items-center">
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto sm:h-9" />
           </a>
@@ -1556,7 +1556,7 @@ export default function App() {
           </div>
         </div>
         {menu ? (
-          <nav aria-label="Menu" className="mx-auto mt-2 max-h-[78svh] w-full max-w-[69.5rem] overflow-y-auto rounded-3xl border border-border bg-background p-3 shadow-xl lg:hidden">
+          <nav aria-label="Menu" className="mt-2 max-h-[78svh] w-full overflow-y-auto rounded-3xl border border-border bg-background p-3 shadow-xl lg:hidden">
             {navLinks.map(([r, label]) => (
               <a key={r || "home"} href={r === "" ? "#/" : `#/${r}`} className={cn("block rounded-2xl px-4 py-3 font-display text-lg font-semibold transition hover:bg-surface", isActive(r) && "text-accent")}>
                 {t(label)}
@@ -1570,6 +1570,7 @@ export default function App() {
             ))}
           </nav>
         ) : null}
+        </div>
       </header>
 
       <main id="main" tabIndex={-1} key={route} className="hero-rv outline-none">
@@ -1577,7 +1578,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-white/10 bg-[#0b0814] text-white [&_.text-muted-foreground]:text-white/60">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-10 sm:gap-10 md:py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 sm:px-10 lg:px-12 py-10 sm:gap-10 md:py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <img src={LOGO_FULL} alt="Marketing in Pixels" className="h-8 w-auto brightness-0 invert" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(UI.footerLine)}</p>
@@ -1632,7 +1633,7 @@ export default function App() {
           </div>
         </div>
         <div className="border-t border-border">
-          <p className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-5 py-5 text-sm text-muted-foreground">
+          <p className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-6 sm:px-10 lg:px-12 py-5 text-sm text-muted-foreground">
             © 2026 Marketing in Pixels. {t(UI.rights)}
           </p>
         </div>

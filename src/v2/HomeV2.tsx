@@ -129,7 +129,7 @@ function WhyChooseUs({ lang }: { lang: Lang }) {
     </ul>
   )
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+    <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight sm:text-3xl lg:text-4xl lg:text-5xl">{lang === "ar" ? "لماذا تختارنا؟" : "Why choose us?"}</h2>
         <p className="mt-5 text-lg text-muted-foreground">
@@ -335,7 +335,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
           <div className="v2-pixels absolute inset-0 opacity-25" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-6xl px-5">
+        <div className="relative mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
           <div>
             <p
               data-v2-badge
@@ -397,7 +397,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
 
       <div className="v2-body">
       {/* Services marquee */}
-      <div className="v2-mq mx-auto w-full max-w-6xl overflow-hidden border-y border-border px-5 py-5" dir="ltr" aria-hidden="true">
+      <div className="v2-mq mx-auto w-full max-w-6xl overflow-hidden border-y border-border px-6 sm:px-10 lg:px-12 py-5" dir="ltr" aria-hidden="true">
         <div className="v2-mq-track">
           {[0, 1].map((half) => (
             <div key={half} className="flex items-center">
@@ -417,7 +417,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
 
       {/* ================= STATS ================= */}
       <section className="border-y border-border bg-surface/60">
-        <dl data-v2-group className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-5 py-10 sm:py-14 lg:grid-cols-4">
+        <dl data-v2-group className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-10 px-6 sm:px-10 lg:px-12 py-10 sm:py-14 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label.en} className="text-center">
               <dd className="whitespace-nowrap font-display text-4xl font-extrabold text-accent sm:text-5xl">
@@ -431,7 +431,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= SERVICES ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <SectionHead title={t(UI.servicesTitle)} sub={t(UI.servicesSub)} />
         <div data-v2-group className="flex flex-col gap-5">
           {SERVICES.map((s, i) => {
@@ -478,7 +478,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= ABOUT / VALUES ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div data-v2-reveal>
             <img
@@ -535,7 +535,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       <WhyChooseUs lang={lang} />
 
       {/* ================= PORTFOLIO TEASER ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <SectionHead title={t(UI.workTitle)} />
         <div data-v2-group className="grid gap-5 md:grid-cols-2">
           {CASES.map((c, i) => (
@@ -580,7 +580,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CLIENTELE (same as V1 home) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <p data-v2-reveal className="mb-8 text-center text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           {t(UI.clienteleTitle)}
         </p>
@@ -595,7 +595,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= TESTIMONIALS (same as V1 home) ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20" aria-label={t(UI.testimonialsTitle)}>
         <SectionHead title={t(UI.testimonialsTitle)} />
         <div className="v2-mq" dir="ltr">
           <div className="v2-mq-track v2-tm-track">
@@ -631,7 +631,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section data-v2-process className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section data-v2-process className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <SectionHead title={t(UI.processTitle)} />
         <div aria-hidden className="relative mb-10 h-1 rounded-full bg-border">
           <div
@@ -658,7 +658,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= INDUSTRIES ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <SectionHead
           title={
             ar
@@ -689,7 +689,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <SectionHead title={t(UI.faqTitle)} />
         <div data-v2-group className="mx-auto max-w-3xl space-y-3">
           {FAQS.map((f) => (
@@ -724,7 +724,7 @@ export default function HomeV2({ lang, t }: { lang: Lang; t: T }) {
       </section>
 
       {/* ================= CONTACT CTA ================= */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+      <section className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12 py-14 sm:py-20">
         <div
           data-v2-reveal
           className="v2-glass relative overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-14 text-center sm:px-12"
