@@ -836,7 +836,7 @@ function ServiceDetailPage({ slug, lang, t }: { slug: string; lang: Lang; t: T }
         crumb={t(s.title)}
         title={t(s.headline)}
         sub={t(s.desc)}
-        image={SERVICE_IMG[s.slug]} imageAlt={t(s.title)}
+        compact
       />
       {stats ? <StatsStrip stats={stats} t={t} /> : null}
       <section className="mx-auto w-full max-w-5xl px-6 sm:px-8 py-14 sm:py-20">
