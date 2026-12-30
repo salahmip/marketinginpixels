@@ -95,7 +95,7 @@
 [data-reveal],[data-reveal-group]>*{will-change:transform}
 
 /* Hero background: lavender wash light, deep violet dark (no white/grey glow) */
-.v5-hero{background:linear-gradient(160deg,#f3efff 0%,#fbfaff 55%,#efe9fd 100%)}
+.v5-hero{background:linear-gradient(180deg,#fbfaff 0%,#ede9fe 45%,#f5f3ff 100%)}
 [data-theme=dark] .v5-hero{background:linear-gradient(160deg,#150b2e 0%,#08070c 55%,#100826 100%)}
 
 /* ===== V5 principles (@miftahul_islam_efaz) =====

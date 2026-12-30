@@ -161,12 +161,12 @@ function PixelWord({ ar }: { ar: boolean }) {
   useEffect(() => {
     const canvas = ref.current; if (!canvas) return
     const ctx = canvas.getContext("2d"); if (!ctx) return
-    const words = ar ? ["رؤية", "علامات", "محتوى", "نمو"] : ["vision", "brands", "content", "growth"]
+    const words = ar ? ["رؤية", "علامات", "محتوى", "نمو"] : ["ideas", "vision", "brands", "content"]
     let W = 0, H = 0, raf = 0, visible = true, wi = 0, lastSwitch = performance.now()
     const pointer = { x: -9999, y: -9999 }
     type P = { x: number; y: number; tx: number; ty: number; vx: number; vy: number; s: number; c: string }
     let parts: P[] = []
-    const colors = ["#ffffff", "#c4b5fd", "#a78bfa", "#7c3aed"]
+    const colors = ["#c026d3", "#a21caf", "#9333ea", "#d946ef"]
     function targets(word: string) {
       const off = document.createElement("canvas"); off.width = W; off.height = H
       const o = off.getContext("2d"); if (!o) return []
@@ -176,7 +176,7 @@ function PixelWord({ ar }: { ar: boolean }) {
       o.fillText(word, W / 2, H / 2)
       const data = o.getImageData(0, 0, W, H).data
       const pts: [number, number][] = []
-      const gap = W < 480 ? 4 : 5
+      const gap = W < 480 ? 6 : 8
       for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap)
         if (data[(y * W + x) * 4 + 3] > 140) pts.push([x, y])
       const cap = 1400
@@ -185,7 +185,7 @@ function PixelWord({ ar }: { ar: boolean }) {
     }
     function setWord(word: string, scatter: boolean) {
       const pts = targets(word)
-      while (parts.length < pts.length) parts.push({ x: Math.random() * W, y: Math.random() * H, tx: 0, ty: 0, vx: 0, vy: 0, s: 2 + Math.random() * 2.4, c: colors[Math.floor(Math.random() * colors.length)] })
+      while (parts.length < pts.length) parts.push({ x: Math.random() * W, y: Math.random() * H, tx: 0, ty: 0, vx: 0, vy: 0, s: (W < 480 ? 4.2 : 5.6) + Math.random() * 0.8, c: colors[Math.floor(Math.random() * colors.length)] })
       parts = parts.slice(0, Math.max(pts.length, 1))
       pts.forEach(([x, y], i) => { parts[i].tx = x; parts[i].ty = y; if (scatter) { parts[i].vx += (Math.random() - .5) * 7; parts[i].vy += (Math.random() - .5) * 7 } })
     }
@@ -218,56 +218,9 @@ function PixelWord({ ar }: { ar: boolean }) {
     resize(); raf = requestAnimationFrame(frame)
     return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerdown", move); canvas.removeEventListener("pointerleave", leave) }
   }, [ar])
-  return <canvas ref={ref} aria-hidden className="mx-auto block h-[110px] w-full max-w-[720px] touch-none sm:h-[150px]" />
+  return <canvas ref={ref} aria-hidden className="mx-auto block h-[130px] w-full max-w-[760px] touch-none sm:h-[190px]" />
 }
 
-/** Principle 5: lightweight WebGL hero shader (no three.js). One violet
-    accent only, DPR capped, paused offscreen/hidden, gradient fallback
-    (.v5-hero) shows if WebGL is unavailable. */
-function HeroShader() {
-  const ref = useRef<HTMLCanvasElement>(null)
-  useLayoutEffect(() => {
-    const canvas = ref.current
-    if (!canvas) return
-    const gl = canvas.getContext("webgl", { antialias: false, alpha: true, powerPreference: "low-power" })
-    if (!gl) return
-    const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"
-    const fs = `precision mediump float;uniform float uT;uniform vec2 uR;uniform float uDark;
-      float wave(vec2 q,float t){return sin(q.x*3.1+t)*.5+sin(q.y*4.3-t*1.3)*.35+sin((q.x+q.y)*2.2+t*.7)*.45;}
-      void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 q=uv;q.x*=uR.x/uR.y;
-      float w=wave(q,uT*.35)*.5+.5;float bands=smoothstep(.35,.95,w);
-      vec3 base=mix(vec3(.965,.945,1.),vec3(.035,.02,.09),uDark);
-      vec3 accent=mix(vec3(.486,.227,.929),vec3(.427,.157,.851),uDark);
-      vec3 col=mix(base,accent,bands*mix(.20,.42,uDark));
-      float glow=smoothstep(.9,.1,distance(uv,vec2(.82,.88)));
-      col+=accent*glow*mix(.10,.22,uDark);
-      gl_FragColor=vec4(col,1.);}`
-    const sh=(type:number,src:string)=>{const o=gl.createShader(type)!;gl.shaderSource(o,src);gl.compileShader(o);return o}
-    const prog=gl.createProgram()!
-    gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog)
-    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return
-    gl.useProgram(prog)
-    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf)
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
-    const loc=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)
-    const uT=gl.getUniformLocation(prog,"uT"),uR=gl.getUniformLocation(prog,"uR"),uDark=gl.getUniformLocation(prog,"uDark")
-    let raf=0,visible=true,running=false
-    const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,1.25);const r=canvas.getBoundingClientRect()
-      canvas.width=Math.max(2,Math.round(r.width*dpr*.6));canvas.height=Math.max(2,Math.round(r.height*dpr*.6));gl.viewport(0,0,canvas.width,canvas.height)}
-    resize();window.addEventListener("resize",resize)
-    const frame=(now:number)=>{if(!visible||document.hidden){running=false;return}
-      gl.uniform1f(uT,now/1000);gl.uniform2f(uR,canvas.width,canvas.height)
-      gl.uniform1f(uDark,1)
-      gl.drawArrays(gl.TRIANGLES,0,3);raf=requestAnimationFrame(frame)}
-    const start=()=>{if(!running){running=true;raf=requestAnimationFrame(frame)}}
-    const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)start()},{threshold:0})
-    io.observe(canvas);start()
-    const onVis=()=>{if(!document.hidden&&visible)start()}
-    document.addEventListener("visibilitychange",onVis)
-    return ()=>{cancelAnimationFrame(raf);io.disconnect();window.removeEventListener("resize",resize);document.removeEventListener("visibilitychange",onVis)}
-  },[])
-  return <canvas ref={ref} aria-hidden className="v5-shader absolute inset-0 h-full w-full" />
-}
 
 export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
   const root = useRef<HTMLDivElement>(null)
@@ -520,42 +473,41 @@ export default function HomeV5({ lang, t }: { lang: Lang; t: T }) {
     <div ref={root} className="v5-root overflow-x-clip">
       <div aria-hidden data-v5-scroll-progress className="v5-scroll-progress" />
       {/* ================= HERO V5: full-screen dark WebGL, centered ================= */}
-      <section data-v5-hero className="v5-hero relative flex min-h-[100svh] flex-col overflow-hidden px-5 pt-32 text-white sm:px-8 sm:pt-36">
-        <HeroShader />
+      <section data-v5-hero className="v5-hero relative flex min-h-[100svh] flex-col overflow-hidden px-5 pt-32 text-[#120e1d] dark:text-white sm:px-8 sm:pt-36">
         <div aria-hidden className="v5-pixels absolute inset-0 opacity-20" />
         <div data-v5-hero-copy className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center pb-16 text-center">
-          <p data-v5-badge className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-[#ddd3f7]">
-            <Sparkles className="h-4 w-4 text-[#c4b5fd]" aria-hidden />{t(UI.heroBadge)}
+          <p data-v5-badge className="text-base font-semibold text-[#7c3aed] dark:text-[#c4b5fd] sm:text-lg">
+            {ar ? "وكالة تسويق رقمي · أبوظبي، الإمارات" : "Digital marketing agency · Abu Dhabi, UAE"}
           </p>
-          <h1 className="mt-7 font-display font-extrabold tracking-tight" aria-label={t(UI.heroTitle)}>
-            <span aria-hidden className="block text-4xl sm:text-6xl">{ar ? "نحوّل" : "We bring your"}</span>
+          <h1 className="mt-8 font-display font-extrabold tracking-tight" aria-label={t(UI.heroTitle)}>
+            <span aria-hidden className="block text-5xl sm:text-7xl lg:text-8xl">{ar ? "نحوّل" : "We bring your"}</span>
             <PixelWord ar={ar} />
-            <span aria-hidden className="block text-4xl sm:text-6xl">{ar ? "إلى حياة" : "to life."}</span>
+            <span aria-hidden className="block text-5xl sm:text-7xl lg:text-8xl">{ar ? "إلى حياة" : "to life."}</span>
           </h1>
-          <p data-v5-hero-sub className="mt-6 max-w-2xl text-lg leading-relaxed text-[#d8d0ef]">{t(UI.heroSub)}</p>
+          <p data-v5-hero-sub className="mt-8 max-w-3xl text-lg leading-relaxed text-[#554e6b] dark:text-[#d8d0ef] sm:text-xl">{t(UI.heroSub)}</p>
           <div data-v5-hero-cta className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a href={waLink(t(UI.waHero))} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#7c3aed] px-8 font-semibold text-white shadow-lg shadow-[#7c3aed]/40 transition hover:bg-[#6d28d9]">
               <MessageCircle className="h-5 w-5" aria-hidden />{t(UI.heroCta)}
             </a>
-            <a href="#/services" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 bg-white/5 px-8 font-semibold text-white transition hover:border-[#a78bfa]">
+            <a href="#/services" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#120e1d]/15 bg-white/60 px-8 font-semibold text-[#120e1d] transition hover:border-[#a78bfa] dark:border-white/25 dark:bg-white/5 dark:text-white">
               {t(UI.heroCta2)}<ArrowUpRight className="flip h-4 w-4 text-[#c4b5fd]" aria-hidden />
             </a>
           </div>
           <div data-v5-hero-avatars className="mt-10 flex items-center gap-4">
             <span className="flex -space-x-3 rtl:space-x-reverse">
               {TESTIMONIALS.filter((tm) => AVATARS[tm.name]).slice(0, 4).map((tm) => (
-                <img key={tm.name} src={AVATARS[tm.name]} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 rounded-full border-2 border-[#1b0b3d] object-cover" />
+                <img key={tm.name} src={AVATARS[tm.name]} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 rounded-full border-2 border-white dark:border-[#1b0b3d] object-cover" />
               ))}
             </span>
             <span aria-hidden className="flex gap-0.5 text-[#c4b5fd]">{[0,1,2,3,4].map((i)=>(<Star key={i} className="h-4 w-4 fill-current" />))}</span>
           </div>
         </div>
-        <div className="v5-mq relative -mx-5 border-t border-white/15 py-5 sm:-mx-8" dir="ltr" aria-hidden="true">
+        <div className="v5-mq relative -mx-5 border-t border-[#120e1d]/10 py-5 dark:border-white/15 sm:-mx-8" dir="ltr" aria-hidden="true">
           <div className="v5-mq-track">
             {[0,1].map((half)=>(
               <div key={half} className="flex items-center ps-5 sm:ps-8">
                 {[...SERVICES.map((sv)=>t(sv.title)), ar?"التصوير":"Photography", ar?"الفيديو":"Videography"].map((label)=>(
-                  <span key={`${half}-${label}`} className="flex items-center gap-6 pe-6 font-display text-lg font-semibold text-[#ddd3f7]">{label}<span className="h-2 w-2 shrink-0 bg-[#a78bfa]" /></span>
+                  <span key={`${half}-${label}`} className="flex items-center gap-6 pe-6 font-display text-lg font-semibold text-[#554e6b] dark:text-[#ddd3f7]">{label}<span className="h-2 w-2 shrink-0 bg-[#a78bfa]" /></span>
                 ))}
               </div>
             ))}
